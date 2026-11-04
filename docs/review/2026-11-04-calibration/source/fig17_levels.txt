@@ -1,0 +1,4 @@
+2-bit panel: opaque pixels 235309, distinct p (rounded 0.005) 100
+  top histogram bins (p, count): [(np.float64(0.0005), 187417), (np.float64(0.0025), 119), (np.float64(0.1585), 120), (np.float64(0.1625), 151), (np.float64(0.1645), 228), (np.float64(0.1665), 25051), (np.float64(0.3265), 126), (np.float64(0.3285), 161), (np.float64(0.3305), 328), (np.float64(0.3325), 10371), (np.float64(0.4965), 188), (np.float64(0.4985), 3861)]
+64-bit panel: opaque pixels 235360, distinct p (rounded 0.005) 100
+  top histogram bins (p, count): [(np.float64(0.0005), 65446), (np.float64(0.0025), 25384), (np.float64(0.0045), 15898), (np.float64(0.0065), 8855), (np.float64(0.0085), 5120), (np.float64(0.0105), 7644), (np.float64(0.0125), 5039), (np.float64(0.0145), 5110), (np.float64(0.0165), 3668), (np.float64(0.0175), 3976), (np.float64(0.0235), 2996), (np.float64(0.0255), 2979)]

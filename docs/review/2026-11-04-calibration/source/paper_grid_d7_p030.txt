@@ -1,0 +1,15 @@
+d=7 p=0.03 shots=120000 seed=4112026 seconds=105
+hard  P_L 0.0805 +- 0.0008  ratio to cont 2.235  paired diff +0.0445 +- 0.0007
+cont  P_L 0.0360 +- 0.0005  ratio to cont 1.000  paired diff +0.0000 +- 0.0000
+ur1   P_L 0.0950 +- 0.0008  ratio to cont 2.639  paired diff +0.0590 +- 0.0008
+ur2   P_L 0.0632 +- 0.0007  ratio to cont 1.756  paired diff +0.0272 +- 0.0006
+ur3   P_L 0.0550 +- 0.0007  ratio to cont 1.526  paired diff +0.0190 +- 0.0006
+ur4   P_L 0.0429 +- 0.0006  ratio to cont 1.191  paired diff +0.0069 +- 0.0004
+ur6   P_L 0.0381 +- 0.0006  ratio to cont 1.059  paired diff +0.0021 +- 0.0003
+ur8   P_L 0.0367 +- 0.0005  ratio to cont 1.021  paired diff +0.0007 +- 0.0002
+pg1   P_L 0.3013 +- 0.0013  ratio to cont 8.366  paired diff +0.2652 +- 0.0014
+pg2   P_L 0.1323 +- 0.0010  ratio to cont 3.674  paired diff +0.0963 +- 0.0010
+pg3   P_L 0.0739 +- 0.0008  ratio to cont 2.052  paired diff +0.0379 +- 0.0006
+pg4   P_L 0.0517 +- 0.0006  ratio to cont 1.435  paired diff +0.0157 +- 0.0005
+pg6   P_L 0.0385 +- 0.0006  ratio to cont 1.069  paired diff +0.0025 +- 0.0002
+pg8   P_L 0.0365 +- 0.0005  ratio to cont 1.013  paired diff +0.0005 +- 0.0001

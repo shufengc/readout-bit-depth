@@ -1,0 +1,63 @@
+p = 0.03, sigma = 0.531690, continuous MI = 0.886514, hard MI = 0.805608
+b = 1: mi1 MI = 0.869510
+  ur      1: levels   2, MI 0.850144, zero-bin mass 0.9588, zero-bin weight 1.946 vs calibrated 4.149
+    |y| thresholds 0.1553
+    bin 0: q level 0.50000 stored 5.000e-01 weight   0.000 calibrated   0.545 mass 0.0412
+    bin 1: q level 0.00000 stored 1.250e-01 weight   1.946 calibrated   4.149 mass 0.9588
+  pg eps  1: levels   2, MI 0.850144, zero-bin mass 0.9588, zero-bin weight 36.044 vs calibrated 4.149
+    |y| thresholds 0.1553
+    bin 0: q level 0.50000 stored 5.000e-01 weight   0.000 calibrated   0.545 mass 0.0412
+    bin 1: q level 0.00000 stored 2.220e-16 weight  36.044 calibrated   4.149 mass 0.9588
+  pg 1e-121: levels   2, MI 0.850144, zero-bin mass 0.9588, zero-bin weight 27.631 vs calibrated 4.149
+b = 2: mi2 MI = 0.882508
+  ur      2: levels   3, MI 0.867484, zero-bin mass 0.9219, zero-bin weight 2.708 vs calibrated 4.708
+    |y| thresholds 0.0722, 0.2750
+    bin 0: q level 0.50000 stored 5.000e-01 weight   0.000 calibrated   0.255 mass 0.0186
+    bin 1: q level 0.25000 stored 2.500e-01 weight   1.099 calibrated   1.214 mass 0.0595
+    bin 2: q level 0.00000 stored 6.250e-02 weight   2.708 calibrated   4.708 mass 0.9219
+  pg eps  2: levels   4, MI 0.873618, zero-bin mass 0.8990, zero-bin weight 36.044 vs calibrated 5.020
+    |y| thresholds 0.0476, 0.1553, 0.3389
+    bin 0: q level 0.50000 stored 5.000e-01 weight   0.000 calibrated   0.168 mass 0.0122
+    bin 1: q level 0.33333 stored 3.333e-01 weight   0.693 calibrated   0.715 mass 0.0290
+    bin 2: q level 0.16667 stored 1.667e-01 weight   1.609 calibrated   1.731 mass 0.0598
+    bin 3: q level 0.00000 stored 2.220e-16 weight  36.044 calibrated   5.020 mass 0.8990
+  pg 1e-122: levels   4, MI 0.873618, zero-bin mass 0.8990, zero-bin weight 27.631 vs calibrated 5.020
+b = 3: mi3 MI = 0.885529
+  ur      3: levels   5, MI 0.876745, zero-bin mass 0.8818, zero-bin weight 3.434 vs calibrated 5.239
+    |y| thresholds 0.0355, 0.1114, 0.2073, 0.3828
+    bin 0: q level 0.50000 stored 5.000e-01 weight   0.000 calibrated   0.126 mass 0.0091
+    bin 1: q level 0.37500 stored 3.750e-01 weight   0.511 calibrated   0.519 mass 0.0199
+    bin 2: q level 0.25000 stored 2.500e-01 weight   1.099 calibrated   1.124 mass 0.0273
+    bin 3: q level 0.12500 stored 1.250e-01 weight   1.946 calibrated   2.068 mass 0.0618
+    bin 4: q level 0.00000 stored 3.125e-02 weight   3.434 calibrated   5.239 mass 0.8818
+  pg eps  3: levels   8, MI 0.880852, zero-bin mass 0.8454, zero-bin weight 36.044 vs calibrated 5.666
+    |y| thresholds 0.0202, 0.0615, 0.1056, 0.1553, 0.2157, 0.2997, 0.4659
+    bin 0: q level 0.50000 stored 5.000e-01 weight   0.000 calibrated   0.072 mass 0.0052
+    bin 1: q level 0.42857 stored 4.286e-01 weight   0.288 calibrated   0.289 mass 0.0107
+    bin 2: q level 0.35714 stored 3.571e-01 weight   0.588 calibrated   0.591 mass 0.0116
+    bin 3: q level 0.28571 stored 2.857e-01 weight   0.916 calibrated   0.922 mass 0.0137
+    bin 4: q level 0.21429 stored 2.143e-01 weight   1.299 calibrated   1.311 mass 0.0178
+    bin 5: q level 0.14286 stored 1.429e-01 weight   1.792 calibrated   1.819 mass 0.0277
+    bin 6: q level 0.07143 stored 7.143e-02 weight   2.565 calibrated   2.686 mass 0.0680
+    bin 7: q level 0.00000 stored 2.220e-16 weight  36.044 calibrated   5.666 mass 0.8454
+  pg 1e-123: levels   8, MI 0.880852, zero-bin mass 0.8454, zero-bin weight 27.631 vs calibrated 5.666
+b = 4: mi4 MI = 0.886269
+  ur      4: levels   9, MI 0.881549, zero-bin mass 0.8361, zero-bin weight 4.143 vs calibrated 5.768
+  pg eps  4: levels  16, MI 0.883861, zero-bin mass 0.7887, zero-bin weight 36.044 vs calibrated 6.253
+  pg 1e-124: levels  16, MI 0.883861, zero-bin mass 0.7887, zero-bin weight 27.631 vs calibrated 6.253
+b = 5: mi5 MI = nan
+  ur      5: levels  17, MI 0.884029, zero-bin mass 0.7835, zero-bin weight 4.844 vs calibrated 6.304
+  pg eps  5: levels  32, MI 0.885253, zero-bin mass 0.7270, zero-bin weight 36.044 vs calibrated 6.825
+  pg 1e-125: levels  32, MI 0.885253, zero-bin mass 0.7270, zero-bin weight 27.631 vs calibrated 6.825
+b = 6: mi6 MI = nan
+  ur      6: levels  33, MI 0.885295, zero-bin mass 0.7242, zero-bin weight 5.541 vs calibrated 6.851
+  pg eps  6: levels  64, MI 0.885919, zero-bin mass 0.6602, zero-bin weight 36.044 vs calibrated 7.397
+  pg 1e-126: levels  64, MI 0.885919, zero-bin mass 0.6602, zero-bin weight 27.631 vs calibrated 7.397
+b = 7: mi7 MI = nan
+  ur      7: levels  65, MI 0.885929, zero-bin mass 0.6586, zero-bin weight 6.236 vs calibrated 7.410
+  pg eps  7: levels 128, MI 0.886237, zero-bin mass 0.5892, zero-bin weight 36.044 vs calibrated 7.975
+  pg 1e-127: levels 128, MI 0.886237, zero-bin mass 0.5892, zero-bin weight 27.631 vs calibrated 7.975
+b = 8: mi8 MI = nan
+  ur      8: levels 129, MI 0.886240, zero-bin mass 0.5884, zero-bin weight 6.930 vs calibrated 7.981
+  pg eps  8: levels 256, MI 0.886388, zero-bin mass 0.5158, zero-bin weight 36.044 vs calibrated 8.561
+  pg 1e-128: levels 256, MI 0.886388, zero-bin mass 0.5158, zero-bin weight 27.631 vs calibrated 8.561

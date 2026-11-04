@@ -1,0 +1,8 @@
+ldpc==2.4.1
+matplotlib==3.11.2
+numpy==2.5.4
+PyMatching==2.4.0
+scipy==1.18.1
+sinter==1.16.0
+stim==1.16.0
+torch==2.15.0

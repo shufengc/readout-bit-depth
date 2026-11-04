@@ -1,0 +1,8 @@
+d=7 p=0.03 shots=120000 seed=4112026 seconds=46
+hard  P_L 0.0805 +- 0.0008  ratio to cont 2.235  paired diff +0.0445 +- 0.0007
+cont  P_L 0.0360 +- 0.0005  ratio to cont 1.000  paired diff +0.0000 +- 0.0000
+mi1   P_L 0.0436 +- 0.0006  ratio to cont 1.212  paired diff +0.0076 +- 0.0004
+mi2   P_L 0.0385 +- 0.0006  ratio to cont 1.069  paired diff +0.0025 +- 0.0003
+mi3   P_L 0.0364 +- 0.0005  ratio to cont 1.010  paired diff +0.0003 +- 0.0002
+ur5   P_L 0.0400 +- 0.0006  ratio to cont 1.110  paired diff +0.0040 +- 0.0003
+pz5   P_L 0.0381 +- 0.0006  ratio to cont 1.057  paired diff +0.0021 +- 0.0003

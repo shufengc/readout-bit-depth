@@ -1,0 +1,104 @@
+
+== surface p=0.025  cont 0.904601
+calibrated arms: max|GMI*-MI|=2.22e-16 max|s*-1|=3.82e-08
+ reach mi1 MI 0.889484: uc b=3 us b=1 ur GMI(1) b=5 ur GMI* b=3
+ reach mi2 MI 0.901073: uc b=5 us b=3 ur GMI(1) b=6 ur GMI* b=6
+ reach mi3 MI 0.903738: uc b=7 us b=4 ur GMI(1) b=8 ur GMI* b=8
+ b  gapfrac_cont: hard->x share; ur(1) loss split vs cont: binning, scale-fixable, per-bin calib; calib share
+ 1  ur(1) 0.744730 uc 0.871234  tot 0.159871 = bin 0.033367 + scale 0.124744 + perbin 0.001759; calib share 0.791; ur-uc gap 0.126503 of which scale 0.986 | mi1-ur1(1) 0.144754: levels 0.018251 calib 0.126503 (0.874)
+ 2  ur(1) 0.831806 uc 0.886961  tot 0.072795 = bin 0.017640 + scale 0.052189 + perbin 0.002966; calib share 0.758; ur-uc gap 0.055155 of which scale 0.946 | mi2-ur2(1) 0.069267: levels 0.014112 calib 0.055155 (0.796)
+ 3  ur(1) 0.871262 uc 0.895400  tot 0.033339 = bin 0.009201 + scale 0.021031 + perbin 0.003107; calib share 0.724; ur-uc gap 0.024138 of which scale 0.871 | mi3-ur3(1) 0.032476: levels 0.008338 calib 0.024138 (0.743)
+ 4  ur(1) 0.889384 uc 0.899838  tot 0.015217 = bin 0.004763 + scale 0.008003 + perbin 0.002451; calib share 0.687; ur-uc gap 0.010454 of which scale 0.766 | mi4-ur4(1) 0.015002: levels 0.004548 calib 0.010454 (0.697)
+ 5  ur(1) 0.897714 uc 0.902170  tot 0.006887 = bin 0.002431 + scale 0.002830 + perbin 0.001625; calib share 0.647; ur-uc gap 0.004455 of which scale 0.635
+ 6  ur(1) 0.901520 uc 0.903382  tot 0.003081 = bin 0.001219 + scale 0.000918 + perbin 0.000945; calib share 0.605; ur-uc gap 0.001863 of which scale 0.493
+ 7  ur(1) 0.903240 uc 0.904003  tot 0.001361 = bin 0.000598 + scale 0.000270 + perbin 0.000492; calib share 0.560; ur-uc gap 0.000763 of which scale 0.355
+ 8  ur(1) 0.904009 uc 0.904314  tot 0.000592 = bin 0.000287 + scale 0.000072 + perbin 0.000233; calib share 0.515; ur-uc gap 0.000305 of which scale 0.237
+ ur zero bin P, cal LLR; outer bin P, stored, cal
+  ur1 zero P=0.0340 cal=0.5457 | outer P=0.9660 sto=1.9459 cal=4.3314 | max P*|dw|=2.3044
+  ur2 zero P=0.0154 cal=0.2551 | outer P=0.9354 sto=2.7081 cal=4.8850 | max P*|dw|=2.0363
+  ur3 zero P=0.0075 cal=0.1256 | outer P=0.9018 sto=3.4340 cal=5.4099 | max P*|dw|=1.7819
+  ur4 zero P=0.0037 cal=0.0626 | outer P=0.8631 sto=4.1431 cal=5.9319 | max P*|dw|=1.5438
+  ur5 zero P=0.0019 cal=0.0313 | outer P=0.8180 sto=4.8442 cal=6.4609 | max P*|dw|=1.3225
+  ur6 zero P=0.0009 cal=0.0156 | outer P=0.7662 sto=5.5413 cal=7.0010 | max P*|dw|=1.1185
+  ur7 zero P=0.0005 cal=0.0078 | outer P=0.7080 sto=6.2364 cal=7.5534 | max P*|dw|=0.9324
+  ur8 zero P=0.0002 cal=0.0039 | outer P=0.6441 sto=6.9305 cal=8.1181 | max P*|dw|=0.7650
+ share of hard->cont MI gap, quantized MI: mi1:0.794 mi2:0.952 mi3:0.988 mi4:0.997 uc4:0.935 uc5:0.967 uc6:0.983 us2:0.946 us3:0.984 us4:0.995
+ share of hard->cont, ur GMI(1): ur1:-1.182 ur2:0.006 ur3:0.545 ur4:0.792 ur5:0.906 ur6:0.958 ur7:0.981 ur8:0.992
+
+== surface p=0.03  cont 0.886514
+calibrated arms: max|GMI*-MI|=2.22e-16 max|s*-1|=3.52e-08
+ reach mi1 MI 0.869510: uc b=3 us b=2 ur GMI(1) b=4 ur GMI* b=3
+ reach mi2 MI 0.882508: uc b=5 us b=3 ur GMI(1) b=6 ur GMI* b=5
+ reach mi3 MI 0.885529: uc b=7 us b=4 ur GMI(1) b=8 ur GMI* b=8
+ b  gapfrac_cont: hard->x share; ur(1) loss split vs cont: binning, scale-fixable, per-bin calib; calib share
+ 1  ur(1) 0.732303 uc 0.850144  tot 0.154211 = bin 0.036370 + scale 0.115712 + perbin 0.002129; calib share 0.764; ur-uc gap 0.117841 of which scale 0.982 | mi1-ur1(1) 0.137207: levels 0.019365 calib 0.117841 (0.859)
+ 2  ur(1) 0.817051 uc 0.867484  tot 0.069463 = bin 0.019030 + scale 0.047422 + perbin 0.003010; calib share 0.726; ur-uc gap 0.050433 of which scale 0.940 | mi2-ur2(1) 0.065457: levels 0.015024 calib 0.050433 (0.770)
+ 3  ur(1) 0.855102 uc 0.876745  tot 0.031412 = bin 0.009769 + scale 0.018573 + perbin 0.003069; calib share 0.689; ur-uc gap 0.021643 of which scale 0.858 | mi3-ur3(1) 0.030427: levels 0.008784 calib 0.021643 (0.711)
+ 4  ur(1) 0.872380 uc 0.881549  tot 0.014134 = bin 0.004965 + scale 0.006816 + perbin 0.002352; calib share 0.649; ur-uc gap 0.009168 of which scale 0.743 | mi4-ur4(1) 0.013888: levels 0.004720 calib 0.009168 (0.660)
+ 5  ur(1) 0.880218 uc 0.884029  tot 0.006296 = bin 0.002485 + scale 0.002306 + perbin 0.001505; calib share 0.605; ur-uc gap 0.003811 of which scale 0.605
+ 6  ur(1) 0.883745 uc 0.885295  tot 0.002769 = bin 0.001219 + scale 0.000710 + perbin 0.000839; calib share 0.560; ur-uc gap 0.001549 of which scale 0.458
+ 7  ur(1) 0.885314 uc 0.885929  tot 0.001200 = bin 0.000585 + scale 0.000198 + perbin 0.000417; calib share 0.512; ur-uc gap 0.000615 of which scale 0.321
+ 8  ur(1) 0.886002 uc 0.886240  tot 0.000512 = bin 0.000274 + scale 0.000050 + perbin 0.000188; calib share 0.464; ur-uc gap 0.000238 of which scale 0.209
+ ur zero bin P, cal LLR; outer bin P, stored, cal
+  ur1 zero P=0.0412 cal=0.5454 | outer P=0.9588 sto=1.9459 cal=4.1490 | max P*|dw|=2.1124
+  ur2 zero P=0.0186 cal=0.2550 | outer P=0.9219 sto=2.7081 cal=4.7084 | max P*|dw|=1.8441
+  ur3 zero P=0.0091 cal=0.1256 | outer P=0.8818 sto=3.4340 cal=5.2395 | max P*|dw|=1.5921
+  ur4 zero P=0.0045 cal=0.0626 | outer P=0.8361 sto=4.1431 cal=5.7680 | max P*|dw|=1.3585
+  ur5 zero P=0.0023 cal=0.0313 | outer P=0.7835 sto=4.8442 cal=6.3038 | max P*|dw|=1.1437
+  ur6 zero P=0.0011 cal=0.0156 | outer P=0.7242 sto=5.5413 cal=6.8507 | max P*|dw|=0.9483
+  ur7 zero P=0.0006 cal=0.0078 | outer P=0.6586 sto=6.2364 cal=7.4099 | max P*|dw|=0.7729
+  ur8 zero P=0.0003 cal=0.0039 | outer P=0.5884 sto=6.9305 cal=7.9813 | max P*|dw|=0.6183
+ share of hard->cont MI gap, quantized MI: mi1:0.790 mi2:0.950 mi3:0.988 mi4:0.997 uc4:0.939 uc5:0.969 uc6:0.985 us2:0.945 us3:0.984 us4:0.995
+ share of hard->cont, ur GMI(1): ur1:-0.906 ur2:0.141 ur3:0.612 ur4:0.825 ur5:0.922 ur6:0.966 ur7:0.985 ur8:0.994
+
+== surface p=0.035  cont 0.868665
+calibrated arms: max|GMI*-MI|=2.22e-16 max|s*-1|=3.26e-08
+ reach mi1 MI 0.849965: uc b=3 us b=1 ur GMI(1) b=4 ur GMI* b=3
+ reach mi2 MI 0.864223: uc b=5 us b=3 ur GMI(1) b=6 ur GMI* b=5
+ reach mi3 MI 0.867569: uc b=7 us b=4 ur GMI(1) b=7 ur GMI* b=7
+ b  gapfrac_cont: hard->x share; ur(1) loss split vs cont: binning, scale-fixable, per-bin calib; calib share
+ 1  ur(1) 0.719903 uc 0.829793  tot 0.148762 = bin 0.038871 + scale 0.107386 + perbin 0.002504; calib share 0.739; ur-uc gap 0.109891 of which scale 0.977 | mi1-ur1(1) 0.130062: levels 0.020171 calib 0.109891 (0.845)
+ 2  ur(1) 0.802368 uc 0.848516  tot 0.066297 = bin 0.020149 + scale 0.043138 + perbin 0.003010; calib share 0.696; ur-uc gap 0.046148 of which scale 0.935 | mi2-ur2(1) 0.061855: levels 0.015707 calib 0.046148 (0.746)
+ 3  ur(1) 0.839058 uc 0.858475  tot 0.029607 = bin 0.010190 + scale 0.016434 + perbin 0.002983; calib share 0.656; ur-uc gap 0.019417 of which scale 0.846 | mi3-ur3(1) 0.028511: levels 0.009093 calib 0.019417 (0.681)
+ 4  ur(1) 0.855529 uc 0.863574  tot 0.013136 = bin 0.005091 + scale 0.005822 + perbin 0.002223; calib share 0.612; ur-uc gap 0.008045 of which scale 0.724 | mi4-ur4(1) 0.012862: levels 0.004817 calib 0.008045 (0.625)
+ 5  ur(1) 0.862902 uc 0.866164  tot 0.005762 = bin 0.002501 + scale 0.001888 + perbin 0.001374; calib share 0.566; ur-uc gap 0.003262 of which scale 0.579
+ 6  ur(1) 0.866173 uc 0.867462  tot 0.002492 = bin 0.001203 + scale 0.000554 + perbin 0.000736; calib share 0.517; ur-uc gap 0.001289 of which scale 0.429
+ 7  ur(1) 0.867604 uc 0.868100  tot 0.001061 = bin 0.000565 + scale 0.000146 + perbin 0.000350; calib share 0.467; ur-uc gap 0.000496 of which scale 0.295
+ 8  ur(1) 0.868221 uc 0.868406  tot 0.000444 = bin 0.000259 + scale 0.000035 + perbin 0.000150; calib share 0.417; ur-uc gap 0.000185 of which scale 0.188
+ ur zero bin P, cal LLR; outer bin P, stored, cal
+  ur1 zero P=0.0485 cal=0.5451 | outer P=0.9515 sto=1.9459 cal=3.9942 | max P*|dw|=1.9490
+  ur2 zero P=0.0219 cal=0.2550 | outer P=0.9082 sto=2.7081 cal=4.5588 | max P*|dw|=1.6810
+  ur3 zero P=0.0107 cal=0.1256 | outer P=0.8617 sto=3.4340 cal=5.0954 | max P*|dw|=1.4317
+  ur4 zero P=0.0053 cal=0.0626 | outer P=0.8092 sto=4.1431 cal=5.6297 | max P*|dw|=1.2029
+  ur5 zero P=0.0027 cal=0.0313 | outer P=0.7497 sto=4.8442 cal=6.1714 | max P*|dw|=0.9950
+  ur6 zero P=0.0013 cal=0.0156 | outer P=0.6835 sto=5.5413 cal=6.7244 | max P*|dw|=0.8086
+  ur7 zero P=0.0007 cal=0.0078 | outer P=0.6117 sto=6.2364 cal=7.2895 | max P*|dw|=0.6442
+  ur8 zero P=0.0003 cal=0.0039 | outer P=0.5364 sto=6.9305 cal=7.8666 | max P*|dw|=0.5022
+ share of hard->cont MI gap, quantized MI: mi1:0.786 mi2:0.949 mi3:0.987 mi4:0.997 uc4:0.942 uc5:0.971 uc6:0.986 us2:0.944 us3:0.984 us4:0.995
+ share of hard->cont, ur GMI(1): ur1:-0.699 ur2:0.243 ur3:0.662 ur4:0.850 ur5:0.934 ur6:0.972 ur7:0.988 ur8:0.995
+
+== repetition sigma=0.6  cont 0.823997
+calibrated arms: max|GMI*-MI|=2.22e-16 max|s*-1|=3.17e-08
+ reach mi1 MI 0.801673: uc b=2 us b=1 ur GMI(1) b=4 ur GMI* b=3
+ reach mi2 MI 0.818601: uc b=4 us b=3 ur GMI(1) b=5 ur GMI* b=5
+ reach mi3 MI 0.822654: uc b=6 us b=4 ur GMI(1) b=7 ur GMI* b=7
+ b  gapfrac_cont: hard->x share; ur(1) loss split vs cont: binning, scale-fixable, per-bin calib; calib share
+ 1  ur(1) 0.688304 uc 0.780472  tot 0.135694 = bin 0.043525 + scale 0.088683 + perbin 0.003485; calib share 0.679; ur-uc gap 0.092169 of which scale 0.962 | mi1-ur1(1) 0.113369: levels 0.021201 calib 0.092169 (0.813)
+ 2  ur(1) 0.765125 uc 0.801904  tot 0.058873 = bin 0.022094 + scale 0.033898 + perbin 0.002881; calib share 0.625; ur-uc gap 0.036779 of which scale 0.922 | mi2-ur2(1) 0.053477: levels 0.016698 calib 0.036779 (0.688)
+ 3  ur(1) 0.798519 uc 0.813213  tot 0.025479 = bin 0.010785 + scale 0.012056 + perbin 0.002638; calib share 0.577; ur-uc gap 0.014694 of which scale 0.820 | mi3-ur3(1) 0.024136: levels 0.009442 calib 0.014694 (0.609)
+ 4  ur(1) 0.813079 uc 0.818825  tot 0.010918 = bin 0.005172 + scale 0.003916 + perbin 0.001830; calib share 0.526; ur-uc gap 0.005746 of which scale 0.681 | mi4-ur4(1) 0.010581: levels 0.004836 calib 0.005746 (0.543)
+ 5  ur(1) 0.819385 uc 0.821567  tot 0.004613 = bin 0.002431 + scale 0.001144 + perbin 0.001038; calib share 0.473; ur-uc gap 0.002182 of which scale 0.524
+ 6  ur(1) 0.822081 uc 0.822882  tot 0.001917 = bin 0.001115 + scale 0.000298 + perbin 0.000503; calib share 0.418; ur-uc gap 0.000801 of which scale 0.372
+ 7  ur(1) 0.823215 uc 0.823499  tot 0.000782 = bin 0.000498 + scale 0.000069 + perbin 0.000215; calib share 0.363; ur-uc gap 0.000284 of which scale 0.244
+ 8  ur(1) 0.823684 uc 0.823781  tot 0.000313 = bin 0.000217 + scale 0.000014 + perbin 0.000082; calib share 0.309; ur-uc gap 0.000097 of which scale 0.150
+ ur zero bin P, cal LLR; outer bin P, stored, cal
+  ur1 zero P=0.0676 cal=0.5444 | outer P=0.9324 sto=1.9459 cal=3.6793 | max P*|dw|=1.6162
+  ur2 zero P=0.0307 cal=0.2549 | outer P=0.8728 sto=2.7081 cal=4.2553 | max P*|dw|=1.3504
+  ur3 zero P=0.0150 cal=0.1256 | outer P=0.8101 sto=3.4340 cal=4.8040 | max P*|dw|=1.1099
+  ur4 zero P=0.0075 cal=0.0626 | outer P=0.7413 sto=4.1431 cal=5.3509 | max P*|dw|=0.8953
+  ur5 zero P=0.0037 cal=0.0313 | outer P=0.6659 sto=4.8442 cal=5.9055 | max P*|dw|=0.7067
+  ur6 zero P=0.0019 cal=0.0156 | outer P=0.5854 sto=5.5413 cal=6.4711 | max P*|dw|=0.5443
+  ur7 zero P=0.0009 cal=0.0078 | outer P=0.5021 sto=6.2364 cal=7.0488 | max P*|dw|=0.4079
+  ur8 zero P=0.0005 cal=0.0039 | outer P=0.4193 sto=6.9305 cal=7.6380 | max P*|dw|=0.2966
+ share of hard->cont MI gap, quantized MI: mi1:0.779 mi2:0.947 mi3:0.987 mi4:0.997 uc4:0.949 uc5:0.976 uc6:0.989 us2:0.941 us3:0.983 us4:0.995
+ share of hard->cont, ur GMI(1): ur1:-0.344 ur2:0.417 ur3:0.748 ur4:0.892 ur5:0.954 ur6:0.981 ur7:0.992 ur8:0.997
