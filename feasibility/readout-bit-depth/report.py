@@ -77,7 +77,10 @@ def main():
     sf, rp, cl = C.load_json("surface.json"), C.load_json("repetition.json"), C.load_json("classical.json")
     checks = C.load_json("checks.json")
     nm = len(C.MODES)
-    res = {"model": {"noise": "phenomenological bit flips, T = d flip layers each followed by a noisy round, plus one perfect final round of the same data state",
+    noise = ("phenomenological bit flips, T = d flip layers each followed by a noisy round, then one more flip layer "
+             "and one perfect final round" if C.FINAL_FLIP else
+             "phenomenological bit flips, T = d flip layers each followed by a noisy round, plus one perfect final round of the same data state")
+    res = {"model": {"noise": noise,
                      "readout": "y = (1 - 2 s) + sigma N(0,1); surface code sigma = 1/Q^-1(p); repetition sigma = 0.6",
                      "quantizer": "b reliability bits plus sign, MI-optimal thresholds on |y|, bin LLR log P(bin|correct)/P(bin|flipped)",
                      "modes": C.MODE_NAMES, "workers": C.WORKERS}}
@@ -159,7 +162,7 @@ def main():
     if start is not None:
         secs["total"] = time.time() - start
     res["seconds"] = secs
-    with open(os.path.join(C.HERE, "results.json"), "w") as fh:
+    with open(os.path.join(C.RESULTS, "results.json"), "w") as fh:
         json.dump(res, fh, indent=1)
     write_text(res)
     draw(res)
@@ -174,7 +177,9 @@ def write_text(res):
     w("")
     w("Model: " + res["model"]["noise"] + ". Readout: " + res["model"]["readout"] + ".")
     w("Quantizer: " + res["model"]["quantizer"] + ". Errors are one standard error; paired differences use the same shots.")
-    w("Every P_L is per memory experiment: d flip layers, d - 1 informative noisy rounds, one perfect final round.")
+    w("Every P_L is per memory experiment: d + 1 flip layers, d informative noisy rounds, one perfect final round."
+      if C.FINAL_FLIP else
+      "Every P_L is per memory experiment: d flip layers, d - 1 informative noisy rounds, one perfect final round.")
     w("")
     w("1. Surface code, hard-readout threshold, matching")
     th = res["surface_threshold"]
@@ -274,7 +279,7 @@ def write_text(res):
     w(f"   {len(res['checks']) - n_fail} PASS, {n_fail} FAIL")
     w("")
     w("Runtime: " + ", ".join(f"{k} {v:.0f} s" for k, v in res["seconds"].items()))
-    with open(os.path.join(C.HERE, "results.txt"), "w") as fh:
+    with open(os.path.join(C.RESULTS, "results.txt"), "w") as fh:
         fh.write("\n".join(L) + "\n")
 
 
@@ -389,7 +394,7 @@ def draw(res):
     dd.grid(alpha=0.25, lw=0.6)
     dd.legend(frameon=False, fontsize=8.5, loc="upper right")
     fig.tight_layout()
-    fig.savefig(os.path.join(C.HERE, "figure.png"), dpi=150, facecolor="white")
+    fig.savefig(os.path.join(C.RESULTS, "figure.png"), dpi=150, facecolor="white")
 
 
 if __name__ == "__main__":

@@ -5,4 +5,4 @@ PyMatching==2.4.0
 scipy==1.18.1
 sinter==1.16.0
 stim==1.16.0
-torch==2.15.0
+pytest==9.2.0

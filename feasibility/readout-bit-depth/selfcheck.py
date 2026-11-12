@@ -118,7 +118,7 @@ def invariants():
         flips, y, final, det, truth = C.sample(rng, HZ, lz, T, p, C.sigma_for_flip(p), 3000)
         e = np.bitwise_xor.accumulate(flips, axis=1)
         s_true = (e.astype(int) @ HZ.T.astype(int)) % 2
-        meas_flip = (y < 0).astype(int) ^ s_true
+        meas_flip = (y < 0).astype(int) ^ s_true[:, :T]
         fault = np.concatenate([flips.reshape(3000, -1), meas_flip.reshape(3000, -1)], axis=1)
         det_ok = np.array_equal((H @ fault.T % 2).T, det)
         obs_ok = np.array_equal((F @ fault.T % 2).ravel(), truth)
@@ -136,7 +136,7 @@ def invariants():
     _, y, _, det, _ = C.sample(rng, HZ, lz, T, p, s, 1)
     tab = C.quantizer(s, 2)[:2]
     L = np.abs(C.signed_llr(y, s, 2, tab)).reshape(-1)
-    w = np.concatenate([np.full(T * n, np.log((1 - p) / p)), L])
+    w = np.concatenate([np.full(H.shape[1] - L.size, np.log((1 - p) / p)), L])
     M = C.pymatching.Matching.from_check_matrix(H, weights=w, faults_matrix=F)
     worst = 0.0
     for t in range(T):
@@ -158,7 +158,7 @@ def invariants():
         if kind.startswith("hard"):
             q = 0.10
             e = np.bitwise_xor.accumulate(flips, axis=1)
-            st = (e.astype(int) @ HZ.T.astype(int)) % 2
+            st = ((e.astype(int) @ HZ.T.astype(int)) % 2)[:, :T]
             obs = st ^ (rng.random(st.shape) < q)
             L = (1 - 2 * obs) * np.log((1 - q) / q)
         elif kind.startswith("2-bit"):

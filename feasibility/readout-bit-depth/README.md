@@ -65,20 +65,28 @@ The last two metrics measure a shift in the noise parameter at a fixed error rat
 
 ## Commands
 
-Run from any directory. The script needs the project virtual environment with numpy, scipy, matplotlib, PyMatching 2.4 and ldpc 2.4.
+Run from any directory. The script needs an environment with the packages of the repository's `requirements.txt`. `PY` names the interpreter, and the environment variables below are read by `common.py`. The repository `README.md` lists the commands of the 2026-11-12 runs.
+
+| Variable | Default | Effect |
+|---|---|---|
+| `RBD_WORKERS` | 11 | Worker count of every step |
+| `RBD_SURFACE_WORKERS` | `RBD_WORKERS` | Worker count of `surface.py`, whose d = 11 chunks take about 1 GB each |
+| `RBD_OUT` | `out/` | Folder of the step outputs |
+| `RBD_RESULTS` | this folder | Folder of `results.json`, `results.txt` and `figure.png` |
+| `RBD_FINAL_FLIP` | 0 | 1 adds a flip layer before the perfect final round |
 
 ```bash
-sh /Users/shufengc/Desktop/ELEN6887/project/feasibility/readout-bit-depth/run.sh
+PY=/path/to/python sh feasibility/readout-bit-depth/run.sh
 ```
 
-The steps run in order and later steps read `out/`. A single step after a full run:
+With the defaults the run writes over the saved results in this folder. The steps run in order and later steps read the output folder. A single step after a full run:
 
 ```bash
-cd /Users/shufengc/Desktop/ELEN6887/project/feasibility/readout-bit-depth
-/Users/shufengc/Desktop/ELEN6887/project/.venv/bin/python -I -B selfcheck.py
+cd feasibility/readout-bit-depth
+/path/to/python -I -B selfcheck.py
 ```
 
-`run.sh` exits with status 1 when any check fails. The last full run took 568 s with a load average between 30 and 50 on 12 cores, and it reproduced every number of the run before it. The Desktop folder is synced, and the sync client sometimes renames a freshly written file with a `[conflicted N]` suffix. `load_json` in `common.py` moves the newest such copy back before reading and notes each restore in `run.log`. Steps write their JSON through a hidden temporary file and an atomic rename.
+`run.sh` exits with status 1 when any check fails. The 2026-11-02 run took 568 s with a load average between 30 and 50 on 12 cores, and it reproduced every number of the run before it. It ran in a synced Desktop folder, whose sync client sometimes renames a freshly written file with a `[conflicted N]` suffix. `load_json` in `common.py` moves the newest such copy back before reading and notes each restore in `run.log`. Steps write their JSON through a hidden temporary file and an atomic rename.
 
 ## Checks
 

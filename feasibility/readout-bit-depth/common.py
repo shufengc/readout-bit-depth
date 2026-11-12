@@ -3,9 +3,17 @@
 Readout model: a syndrome bit s is read as y = (1 - 2 s) + sigma * N(0, 1).
 Noise model: phenomenological bit flips. Before each of T noisy syndrome rounds every data
 qubit flips with probability p. A perfect final round reads the syndrome of the final data
-state, and the logical observable is computed from that final data state. No flip layer sits
-between the last noisy round and the final round, so the last noisy readout carries no
-information: T flip layers, T - 1 informative noisy rounds. Every P_L is per memory experiment.
+state, and the logical observable is computed from that final data state. Every P_L is per
+memory experiment.
+
+Round convention, set by RBD_FINAL_FLIP. With 0, the default and the 2026-11-02 baseline, no flip
+layer sits between the last noisy round and the final round, so the last noisy readout carries no
+information: T flip layers, T - 1 informative noisy rounds. With 1, one more flip layer precedes the
+final round, as the data readout error of a circuit-level memory does: T + 1 flip layers, T
+informative noisy rounds. The baseline with T rounds equals this convention with T - 1 rounds.
+
+RBD_OUT, RBD_RESULTS and RBD_WORKERS set the step output folder, the folder of results.json,
+results.txt and figure.png, and the worker count. Their defaults are those of the baseline run.
 """
 import json
 import os
@@ -20,8 +28,10 @@ from scipy.optimize import minimize
 from scipy.stats import norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "out")
-WORKERS = 11
+OUT = os.environ.get("RBD_OUT", os.path.join(HERE, "out"))
+RESULTS = os.environ.get("RBD_RESULTS", HERE)
+WORKERS = int(os.environ.get("RBD_WORKERS", "11"))
+FINAL_FLIP = os.environ.get("RBD_FINAL_FLIP", "0") == "1"
 MODES = [0, 1, 2, 3, "cont"]          # reliability bits b, then continuous readout
 MODE_NAMES = ["hard", "1 bit", "2 bits", "3 bits", "cont"]
 
@@ -87,6 +97,38 @@ def quantizer(sigma, bits):
 
 def readout_mi(sigma, mode):
     return continuous_mi(sigma) if mode == "cont" else quantizer(sigma, mode)[2]
+
+
+def bhattacharyya(sigma, thr):
+    """Bhattacharyya parameter Z = sum over outputs of sqrt(P(out | +1) P(out | -1)) of the channel
+    with outputs (sign, |y| bin). A pairwise error over w independent readouts has probability at most
+    Z^w, with the same exponent, so Z governs the logical error far below threshold."""
+    pc, pf = bin_probs(sigma, thr)
+    return float(2 * np.sum(np.sqrt(pc * pf)))
+
+
+def continuous_bhattacharyya(sigma):
+    """BI-AWGN Bhattacharyya parameter exp(-1/(2 sigma^2))."""
+    return float(np.exp(-0.5 / sigma ** 2))
+
+
+def quantizer_z(sigma, bits):
+    """Thresholds on |y| that minimize the Bhattacharyya parameter for 2^bits bins per sign, the
+    per-bin LLR table and the parameter."""
+    if bits == 0:
+        thr = np.array([])
+        return thr, bin_llr(sigma, thr), bhattacharyya(sigma, thr)
+    L = 2 ** bits
+    t_mi = quantizer(sigma, bits)[0]
+    starts = [t_mi, 1.3 * t_mi, np.linspace(0.0, 1.0 + 2.5 * sigma, L + 1)[1:-1]]
+    best = None
+    for x0 in starts:
+        r = minimize(lambda t: np.log(bhattacharyya(sigma, t)), x0, method="Nelder-Mead",
+                     options={"xatol": 1e-7, "fatol": 1e-14, "maxiter": 40000, "maxfev": 80000})
+        if best is None or r.fun < best.fun:
+            best = r
+    thr = np.sort(np.abs(best.x))
+    return thr, bin_llr(sigma, thr), bhattacharyya(sigma, thr)
 
 
 def signed_llr(y, sigma, mode, table=None):
@@ -182,37 +224,44 @@ def graph_distance(H, logical):
     return int(best)
 
 
-def spacetime(HZ, lz, T):
+def flip_layers(T, final_flip=None):
+    """Number of data flip layers: T, or T + 1 when a flip layer precedes the perfect final round."""
+    return T + 1 if (FINAL_FLIP if final_flip is None else final_flip) else T
+
+
+def spacetime(HZ, lz, T, final_flip=None):
     """Space-time check matrix for T noisy rounds plus one perfect final round.
-    Detector (t, c) is meas[t, c] xor meas[t-1, c]. Columns: data flip of qubit i before noisy
-    round t (detector round t only), then readout flip of check c in noisy round t (rounds t, t+1).
+    Detector (t, c) is meas[t, c] xor meas[t-1, c]. Columns: data flip of qubit i before round t
+    (detector round t only), for every flip layer, then readout flip of check c in noisy round t
+    (rounds t, t+1). With the final flip layer, round T is the perfect final round.
     F marks the columns that flip the observable lz . e_final."""
     mc, n = HZ.shape
+    nl = flip_layers(T, final_flip)
     rows, cols = [], []
     r, c = np.nonzero(HZ)
-    for t in range(T):
+    for t in range(nl):
         rows += list(t * mc + r)
         cols += list(t * n + c)
-    off = T * n
+    off = nl * n
     for t in range(T):
         for k in range(mc):
             rows += [t * mc + k, (t + 1) * mc + k]
             cols += [off + t * mc + k] * 2
-    H = sp.csc_matrix((np.ones(len(rows), np.uint8), (rows, cols)), shape=((T + 1) * mc, T * (n + mc)))
-    F = sp.csc_matrix(np.concatenate([np.tile(lz, T), np.zeros(T * mc, np.uint8)])[None, :])
+    H = sp.csc_matrix((np.ones(len(rows), np.uint8), (rows, cols)), shape=((T + 1) * mc, nl * n + T * mc))
+    F = sp.csc_matrix(np.concatenate([np.tile(lz, nl), np.zeros(T * mc, np.uint8)])[None, :])
     return H, F
 
 
 # ------------------------------------------------------------------ sampling
-def sample(rng, HZ, lz, T, p, sigma, shots):
+def sample(rng, HZ, lz, T, p, sigma, shots, final_flip=None):
     """Phenomenological sampling with analog readout.
-    Returns flips (shots, T, n), analog y (shots, T, mc), perfect final syndrome (shots, mc),
-    detectors (shots, (T+1) mc) and the true observable lz . e_final."""
+    Returns flips (shots, layers, n) with layers = flip_layers(T), analog y (shots, T, mc), perfect
+    final syndrome (shots, mc), detectors (shots, (T+1) mc) and the true observable lz . e_final."""
     mc, n = HZ.shape
-    flips = rng.random((shots, T, n)) < p
+    flips = rng.random((shots, flip_layers(T, final_flip), n)) < p
     e = np.bitwise_xor.accumulate(flips, axis=1)
     s_true = (e.astype(np.float32) @ HZ.T.astype(np.float32)).astype(np.int64) % 2
-    y = (1 - 2 * s_true) + sigma * rng.standard_normal((shots, T, mc))
+    y = (1 - 2 * s_true[:, :T]) + sigma * rng.standard_normal((shots, T, mc))
     hard = (y < 0).astype(np.uint8)
     final = s_true[:, -1, :].astype(np.uint8)
     meas = np.concatenate([hard, final[:, None, :]], axis=1)
@@ -224,7 +273,7 @@ def sample(rng, HZ, lz, T, p, sigma, shots):
 
 # ------------------------------------------------------------------ matching
 def matching_fixed(H, F, wdata, wmeas, T, n, mc):
-    w = np.concatenate([np.full(T * n, wdata), np.full(T * mc, wmeas)])
+    w = np.concatenate([np.full(H.shape[1] - T * mc, wdata), np.full(T * mc, wmeas)])
     return pymatching.Matching.from_check_matrix(H, weights=w, faults_matrix=F)
 
 
@@ -241,12 +290,13 @@ def matching_per_shot(H, F, wdata, abs_llr, det):
 
 
 # ------------------------------------------------------------------ exact ML on the repetition memory
-def trellis_ml(d, p, llr, final_syn, chunk=4096):
+def trellis_ml(d, p, llr, final_syn, chunk=4096, final_flip=None):
     """Exact ML for the repetition memory by the forward recursion over 2^d data states.
     llr: (shots, T, d-1) signed LLR of each noisy syndrome bit. final_syn: (shots, d-1) perfect
     final syndrome. Returns the log posterior odds that data bit 0 of the final state is 1.
     Each round applies d butterfly passes for the BSC(p) flips, then multiplies by
-    exp(sum_c L_c/2 * (1 - 2 s_c(state))), which is the likelihood of the readouts up to a constant."""
+    exp(sum_c L_c/2 * (1 - 2 s_c(state))), which is the likelihood of the readouts up to a constant.
+    With the final flip layer, one more set of butterfly passes precedes the final syndrome."""
     shots, T, _ = llr.shape
     ns = 2 ** d
     bits = (np.arange(ns)[:, None] >> np.arange(d)[None, :]) & 1
@@ -266,6 +316,10 @@ def trellis_ml(d, p, llr, final_syn, chunk=4096):
             ll -= ll.max(axis=1, keepdims=True)
             alpha *= np.exp(ll)
             alpha /= alpha.sum(axis=1, keepdims=True)
+        if flip_layers(T, final_flip) > T:
+            for i in range(d):
+                v = alpha.reshape(n, 2 ** (d - 1 - i), 2, 2 ** i)
+                v[:] = (1 - p) * v + p * v[:, :, ::-1, :]
         c = np.zeros((n, d), np.int64)
         c[:, 1:] = np.cumsum(final_syn[a:b], axis=1) % 2       # state with bit 0 = 0
         i0 = c @ pow2
@@ -275,14 +329,16 @@ def trellis_ml(d, p, llr, final_syn, chunk=4096):
     return out
 
 
-def brute_force_ml(d, T, p, llr, final_syn):
-    """Coset ML by enumerating all 2^(T d) data flip patterns. Each readout flip probability is
-    1/(1+exp(|L|)) and its observed bit is L < 0. Returns the log posterior odds of bit 0 = 1."""
-    nf = T * d
+def brute_force_ml(d, T, p, llr, final_syn, final_flip=None):
+    """Coset ML by enumerating all data flip patterns, 2^(layers d) with layers = flip_layers(T).
+    Each readout flip probability is 1/(1+exp(|L|)) and its observed bit is L < 0. Returns the log
+    posterior odds of bit 0 = 1."""
+    nl = flip_layers(T, final_flip)
+    nf = nl * d
     cfg = ((np.arange(2 ** nf)[:, None] >> np.arange(nf)[None, :]) & 1).astype(np.uint8)
-    f = cfg.reshape(-1, T, d)
+    f = cfg.reshape(-1, nl, d)
     e = np.bitwise_xor.accumulate(f, axis=1)
-    s = e[:, :, :-1] ^ e[:, :, 1:]                              # (cfg, T, d-1)
+    s = e[:, :, :-1] ^ e[:, :, 1:]                              # (cfg, layers, d-1)
     wf = cfg.sum(1)
     lp_data = wf * np.log(p) + (nf - wf) * np.log(1 - p)
     out = np.zeros(llr.shape[0])
@@ -290,7 +346,7 @@ def brute_force_ml(d, T, p, llr, final_syn):
         L = llr[k]
         obs = (L < 0).astype(np.uint8)
         log_q, log_1q = -np.logaddexp(0, np.abs(L)), -np.logaddexp(0, -np.abs(L))
-        m = s ^ obs[None]
+        m = s[:, :T] ^ obs[None]
         lp = lp_data + np.where(m == 1, log_q[None], log_1q[None]).sum((1, 2))
         ok = np.all(s[:, -1, :] == final_syn[k][None], axis=1)
         cls = e[:, -1, 0]
