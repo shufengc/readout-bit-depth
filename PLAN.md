@@ -12,9 +12,10 @@ Project 1 is selected. The group agreement, the repository assignment and the sh
 | Current inspection | Code and saved outputs inspected on 2026-11-04 |
 | Calibration review | Source audit and paired diagnostics on fresh seeds, 2026-11-04, in `docs/review/2026-11-04-calibration/` |
 | Specifications | `docs/spec-m1-baseline.md` for the audit and packaging, `docs/spec-m2-comparison.md` for the calibrated comparison |
-| Repository | github.com/shufengc/readout-bit-depth, private, empty on 2026-11-04 |
-| Repository setup | Created by the owner on GitHub. The baseline commit is pending |
-| Course deadline | Unconfirmed at the course-page check on 2026-11-03 |
+| Repository | github.com/shufengc/readout-bit-depth, private, baseline commit `02a9b67` |
+| Pull request 1 | Merged on 2026-11-12: a Linux reproduction of the baseline, a round convention switch and a distance scan of the repetition memory, described in `docs/results-2026-11-12.md` |
+| Course dates | Proposal due 2026-11-25. Presentation on 2026-12-08, 25 minutes, slides only, no report |
+| Team sync | Weekly on Thursday, next on 2026-11-19 |
 
 ## Research question
 
@@ -31,6 +32,8 @@ The existing surface-code result at distance 7 puts two optimized reliability bi
 
 The project result is therefore a decomposition of the gap at equal storage into calibration, quantization domain and level placement. Milestone 2 measures it.
 
+Pull request 1 adds a second axis. On the repetition memory with exact ML, the log of the ratio to continuous readout grows linearly with d for every quantizer, and each added bit divides the slope by 3 to 5. Thresholds chosen by the Bhattacharyya parameter change logical error by at most 1.6 percent against the MI-optimal ones. The talk carries two results: the decomposition at equal storage, and the growth of the penalty with distance for each bit count.
+
 ## Experiments
 
 | Order | Work | Completion evidence |
@@ -40,7 +43,7 @@ The project result is therefore a decomposition of the gap at equal storage into
 | 3 | Compare rounded probabilities, the same bins with calibrated likelihoods, a uniform quantizer using the full level budget, and the MI-optimized quantizer | Paired error counts and confidence intervals at equal storage budgets |
 | 4 | Repeat the comparison on repetition memory with exact inference and on the surface code with matching | Results at distances 5, 7 and 9 across several noise levels, with independent evaluation seeds |
 | 5 | Add noise-grid points around observed crossings for hard, one-bit, two-bit and continuous readout | Crossing estimates with uncertainty. Distance 11 is added only if smaller sizes leave the conclusion unresolved |
-| 6 | Assemble the report, presentation and reproduction instructions | Every headline figure regenerates from saved counts and documented settings |
+| 6 | Assemble the presentation and reproduction instructions | Every headline figure regenerates from saved counts and documented settings |
 
 Rows 1 and 2 are specified in `docs/spec-m1-baseline.md`. Rows 3 and 4 are specified in `docs/spec-m2-comparison.md`. The source comparison of row 2 is done in the calibration review.
 
@@ -48,9 +51,29 @@ For calibrated bins, use the log ratio of the two conditional bin probabilities.
 
 Use the same noise realizations across readout modes and report paired differences. Show both the physical storage budget and the number of usable reliability levels. Report per-memory logical failure rates with the number of rounds.
 
-The current protocol has a perfect final syndrome immediately after the last noisy readout. That last noisy readout supplies no additional information. Preserve this convention in the baseline reproduction and choose one explicit convention for all new experiments. If the protocol changes, rerun every comparison under the new convention.
+The current protocol has a perfect final syndrome immediately after the last noisy readout. That last noisy readout supplies no additional information. Preserve this convention in the baseline reproduction and choose one explicit convention for all new experiments. If the protocol changes, rerun every comparison under the new convention. Pull request 1 adds the other convention as `RBD_FINAL_FLIP=1`, a flip layer before the final round. Its full run shows every ratio to continuous readout within errors of the baseline convention.
 
 Sampling stops at a declared shot limit or a declared precision target. If an effect remains unresolved, report the interval and the shot limit. Tests verify the calculation and reference cases; the measured improvement is an experimental outcome.
+
+## Schedule
+
+| Dates | Work |
+|---|---|
+| Nov 12 to 18 | Every member runs the baseline on their own machine. A delivers the threshold and weight tables of the milestone 2 arms with their checks. B times one surface chunk at d = 5, 7 and 9 and runs the anchor. C sets up the repetition runs at sigma = 0.5, 0.6 and 0.7. D runs the LDPC code on the same tables. The proposal draft is circulated |
+| Nov 19 to 25 | The sync of Nov 19 settles the open decisions below. Full milestone 2 runs. Proposal submitted by Nov 25 |
+| Nov 26 to Dec 2 | Analysis and figures from saved counts. Extensions start only after the core runs: readout with T1 decay for A, the surface distance trend at d = 9 and 11 for B, a 4-bit arm at d = 11 for C, min-sum for D |
+| Dec 3 to 7 | Slides merged at the sync of Dec 3, then a dry run. About six minutes per member |
+| Dec 8 | Presentation |
+
+## Open decisions
+
+For the sync of 2026-11-19.
+
+| Decision | Proposed | Reason | Risk |
+|---|---|---|---|
+| Round convention of milestone 2 | The final flip layer for every new run. The regression at the anchor keeps the baseline convention | One convention across the talk, the last readout carries information, and the ratios agree between the two conventions | Absolute rates of the calibration review are no longer directly comparable |
+| Packaging into `src/` in milestone 1 | Drop it | Pull request 1 already gives a portable run script, configurable outputs and a reproduction on a second platform, and the deliverable is a talk | Entry points stay in the prototype folder |
+| Sync of 2026-11-26 | Move to 2026-11-25 | Nov 26 is Thanksgiving | Nov 25 is the proposal deadline |
 
 ## Scope
 
@@ -99,10 +122,13 @@ This recommendation follows the general practice of explicit verification and re
 
 ## Team work packages
 
+The team has four members and splits the work into four packages.
+
 | Package | Scope | Assignment |
 |---|---|---|
-| Quantization | Bin definitions, calibration, bit accounting and uniform baselines | Pending |
-| Decoding | Repetition-memory reference, surface-code runs and noise conventions | Pending |
-| Evaluation | Statistical analysis, plots, reproduction and presentation | Pending |
+| A, quantization and channel | Hard, uniform and MI-optimal quantizers, threshold optimization, mutual information, LLR calibration and bit accounting | Member 3 |
+| B, surface code | Surface-code simulation, PyMatching decoding, Monte Carlo over noise rate, distance and readout bits | Owner |
+| C, exact decoding | Repetition-code simulation, exact trellis ML decoding against matching, split of quantization loss and decoder loss | Member 2 |
+| D, classical LDPC | LDPC code over AWGN, BP decoding, BER and BLER under quantization and LLR calibration, min-sum as an extension | Member 4 |
 
-Each package includes explaining its equations and reproducing one result. Repository setup is already assigned to the owner. Remaining assignments are open.
+Each package includes explaining its equations and reproducing one result. Repository setup and integration stay with the owner. Statistics, figures and the presentation are shared at the end.
