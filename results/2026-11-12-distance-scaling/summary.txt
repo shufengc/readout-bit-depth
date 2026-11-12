@@ -1,0 +1,119 @@
+Readout quantizers against code distance, repetition memory, exact trellis ML
+Model: phenomenological bit flips, T = d noisy rounds, d + 1 flip layers, perfect final round; exact trellis ML. Seed 20261112. Errors are one standard error; ratios and differences are paired.
+
+Setting A: p = 0.06, sigma = 0.6, hard readout flip probability Q(1/sigma) = 0.0478
+  MI-optimal 1-bit threshold t_MI = 0.4605, Z-optimal t_Z = 0.6309
+  arm     thresholds                         MI       Z        ln(Z/Z_cont)
+  hard                                       0.72306  0.42664  0.53709
+  cont                                       0.82400  0.24935  0.00000
+  mi1     0.460                              0.80167  0.30443  0.19959
+  mi2     0.211 0.458 0.815                  0.81860  0.26653  0.06662
+  mi3     0.103 0.211 0.327 0.457 0.613 0.813 1.118  0.82265  0.25460  0.02084
+  z1      0.631                              0.79636  0.29650  0.17318
+  z2      0.309 0.651 1.091                  0.81676  0.26209  0.04980
+  z3      0.157 0.318 0.486 0.669 0.876 1.127 1.475  0.82210  0.25273  0.01345
+
+  P_L and ratio to continuous readout
+   d   shots     cont               hard           mi1            z1             mi2            z2             mi3            z3
+   3   2000000  0.057126+-0.000164  1.3395+-0.0029  1.0176+-0.0010  1.0266+-0.0012  1.0061+-0.0008  1.0171+-0.0011  1.0028+-0.0007  1.0009+-0.0006
+   5   2000000  0.026969+-0.000115  1.5448+-0.0054  1.0734+-0.0023  1.0902+-0.0025  1.0213+-0.0016  1.0312+-0.0020  1.0067+-0.0012  1.0062+-0.0012
+   7   2000000  0.012391+-0.000078  1.8485+-0.0102  1.1478+-0.0044  1.1587+-0.0047  1.0404+-0.0030  1.0447+-0.0033  1.0088+-0.0021  1.0077+-0.0022
+   9   2000000  0.005437+-0.000052  2.3494+-0.0205  1.2347+-0.0081  1.2440+-0.0084  1.0538+-0.0051  1.0643+-0.0054  1.0132+-0.0035  1.0092+-0.0037
+  11    600000  0.002467+-0.000064  2.8824+-0.0695  1.3041+-0.0247  1.2993+-0.0247  1.0649+-0.0146  1.0716+-0.0151  1.0074+-0.0103  1.0027+-0.0102
+  Exact ties of the ML posterior, decided as bit 0 = 0: largest share of shots over all arms
+  d=3: 0.00e+00   d=5: 0.00e+00   d=7: 0.00e+00   d=9: 0.00e+00   d=11: 0.00e+00
+
+  Z-optimal against MI-optimal at equal bits, same shots: P(z_b) - P(mi_b), z-score, ratio
+  d= 3  b=1: +0.000516+-0.000078 (+6.6 SE), 1.0089   b=2: +0.000632+-0.000073 (+8.6 SE), 1.0110   b=3: -0.000110+-0.000037 (-3.0 SE), 0.9981
+  d= 5  b=1: +0.000452+-0.000074 (+6.1 SE), 1.0156   b=2: +0.000267+-0.000063 (+4.2 SE), 1.0097   b=3: -0.000015+-0.000037 (-0.4 SE), 0.9994
+  d= 7  b=1: +0.000135+-0.000059 (+2.3 SE), 1.0095   b=2: +0.000053+-0.000049 (+1.1 SE), 1.0042   b=3: -0.000014+-0.000030 (-0.5 SE), 0.9989
+  d= 9  b=1: +0.000051+-0.000044 (+1.2 SE), 1.0075   b=2: +0.000057+-0.000036 (+1.6 SE), 1.0099   b=3: -0.000022+-0.000022 (-1.0 SE), 0.9960
+  d=11  b=1: -0.000012+-0.000058 (-0.2 SE), 0.9964   b=2: +0.000017+-0.000044 (+0.4 SE), 1.0063   b=3: -0.000012+-0.000030 (-0.4 SE), 0.9953
+
+  1-bit threshold scan, P_L(t) / P_L(t_MI); logical-optimal t* from a quadratic fit of ln P_L on t in [0.35, 0.8], 95 percent chunk bootstrap
+   d     0.30   0.35   0.40   0.45   0.50   0.55   0.60   0.65   0.70   0.75   0.80     t*      95% interval
+   3    1.053  1.028  1.012  1.001  0.997  0.998  1.004  1.013  1.024  1.038  1.055   0.529   [0.522, 0.536]
+   5    1.080  1.045  1.018  1.003  0.996  0.999  1.006  1.021  1.036  1.054  1.076   0.532   [0.524, 0.540]
+   7    1.103  1.061  1.028  1.005  0.995  0.992  1.001  1.017  1.037  1.060  1.085   0.547   [0.539, 0.555]
+   9    1.132  1.075  1.023  1.004  0.994  0.991  0.996  1.015  1.042  1.071  1.105   0.547   [0.536, 0.557]
+  11    1.167  1.105  1.054  1.011  0.995  0.998  0.992  0.997  1.039  1.085  1.116   0.563   [0.541, 0.583]
+
+  Which channel figure predicts ln(P_b/P_cont) over all quantized arms: slope through the origin and chi2/dof
+  d= 3  MI gap: kappa   1.547, chi2/dof   416.15   ln Z gap: kappa   0.199, chi2/dof   663.83
+  d= 5  MI gap: kappa   3.737, chi2/dof    56.66   ln Z gap: kappa   0.533, chi2/dof   202.20
+  d= 7  MI gap: kappa   6.026, chi2/dof    26.44   ln Z gap: kappa   0.893, chi2/dof    77.81
+  d= 9  MI gap: kappa   8.642, chi2/dof    19.27   ln Z gap: kappa   1.296, chi2/dof    46.14
+  d=11  MI gap: kappa  10.738, chi2/dof     5.58   ln Z gap: kappa   1.625, chi2/dof     8.05
+
+  Growth of ln(P_b/P_cont) with d, weighted linear fit
+  hard  slope +0.08566 +- 0.00100 per unit d
+  mi1   slope +0.02998 +- 0.00064 per unit d
+  z1    slope +0.03073 +- 0.00069 per unit d
+  mi2   slope +0.00788 +- 0.00048 per unit d
+  z2    slope +0.00701 +- 0.00055 per unit d
+  mi3   slope +0.00160 +- 0.00037 per unit d
+  z3    slope +0.00171 +- 0.00036 per unit d
+
+  Reliability bits needed for P_b/P_cont within the tolerance, 95 percent interval per b
+  d= 3  mi@1.05: 1 (point 1)   mi@1.02: 1 (point 1)   z@1.05: 1 (point 1)   z@1.02: 2 (point 2)
+  d= 5  mi@1.05: 2 (point 2)   mi@1.02: 3 (point 3)   z@1.05: 2 (point 2)   z@1.02: 3 (point 3)
+  d= 7  mi@1.05: 2 (point 2)   mi@1.02: 3 (point 3)   z@1.05: 3 (point 2)   z@1.02: 3 (point 3)
+  d= 9  mi@1.05: 3 (point 3)   mi@1.02: not reached (point 3)   z@1.05: 3 (point 3)   z@1.02: 3 (point 3)
+  d=11  mi@1.05: 3 (point 3)   mi@1.02: not reached (point 3)   z@1.05: 3 (point 3)   z@1.02: not reached (point 3)
+
+Setting B: p = 0.04, sigma = 0.6, hard readout flip probability Q(1/sigma) = 0.0478
+  MI-optimal 1-bit threshold t_MI = 0.4605, Z-optimal t_Z = 0.6309
+  arm     thresholds                         MI       Z        ln(Z/Z_cont)
+  hard                                       0.72306  0.42664  0.53709
+  cont                                       0.82400  0.24935  0.00000
+  mi1     0.460                              0.80167  0.30443  0.19959
+  mi2     0.211 0.458 0.815                  0.81860  0.26653  0.06662
+  mi3     0.103 0.211 0.327 0.457 0.613 0.813 1.118  0.82265  0.25460  0.02084
+  z1      0.631                              0.79636  0.29650  0.17318
+  z2      0.309 0.651 1.091                  0.81676  0.26209  0.04980
+  z3      0.157 0.318 0.486 0.669 0.876 1.127 1.475  0.82210  0.25273  0.01345
+
+  P_L and ratio to continuous readout
+   d   shots     cont               hard           mi1            z1             mi2            z2             mi3            z3
+   3   2000000  0.028646+-0.000118  1.4145+-0.0042  1.0416+-0.0019  1.0277+-0.0014  1.0201+-0.0016  1.0099+-0.0012  1.0021+-0.0008  1.0067+-0.0012
+   5   2000000  0.009717+-0.000069  1.7038+-0.0101  1.1245+-0.0047  1.1059+-0.0042  1.0348+-0.0033  1.0301+-0.0030  1.0070+-0.0021  1.0112+-0.0024
+   7   2000000  0.003288+-0.000040  2.0741+-0.0225  1.2135+-0.0099  1.2068+-0.0097  1.0551+-0.0063  1.0526+-0.0063  1.0161+-0.0041  1.0189+-0.0047
+   9   2000000  0.001027+-0.000023  2.7170+-0.0558  1.2932+-0.0209  1.3078+-0.0207  1.0697+-0.0128  1.0848+-0.0129  1.0151+-0.0082  1.0239+-0.0086
+  Exact ties of the ML posterior, decided as bit 0 = 0: largest share of shots over all arms
+  d=3: 0.00e+00   d=5: 0.00e+00   d=7: 0.00e+00   d=9: 0.00e+00
+
+  Z-optimal against MI-optimal at equal bits, same shots: P(z_b) - P(mi_b), z-score, ratio
+  d= 3  b=1: -0.000399+-0.000062 (-6.5 SE), 0.9866   b=2: -0.000292+-0.000055 (-5.3 SE), 0.9900   b=3: +0.000133+-0.000032 (+4.2 SE), 1.0046
+  d= 5  b=1: -0.000180+-0.000049 (-3.7 SE), 0.9835   b=2: -0.000046+-0.000040 (-1.1 SE), 0.9955   b=3: +0.000041+-0.000026 (+1.6 SE), 1.0041
+  d= 7  b=1: -0.000022+-0.000033 (-0.7 SE), 0.9945   b=2: -0.000008+-0.000026 (-0.3 SE), 0.9977   b=3: +0.000009+-0.000017 (+0.5 SE), 1.0027
+  d= 9  b=1: +0.000015+-0.000020 (+0.7 SE), 1.0113   b=2: +0.000016+-0.000017 (+0.9 SE), 1.0141   b=3: +0.000009+-0.000010 (+0.9 SE), 1.0086
+
+  1-bit threshold scan, P_L(t) / P_L(t_MI); logical-optimal t* from a quadratic fit of ln P_L on t in [0.35, 0.8], 95 percent chunk bootstrap
+   d     0.30   0.35   0.40   0.45   0.50   0.55   0.60   0.65   0.70   0.75   0.80     t*      95% interval
+   3    1.104  1.060  1.025  1.003  0.990  0.984  0.985  0.989  0.996  1.007  1.024   0.600   [0.594, 0.606]
+   5    1.129  1.077  1.033  1.005  0.988  0.985  0.982  0.988  0.997  1.016  1.037   0.595   [0.586, 0.604]
+   7    1.116  1.069  1.037  1.004  0.993  0.988  0.989  1.003  1.017  1.041  1.071   0.569   [0.555, 0.584]
+   9    1.162  1.089  1.040  1.004  0.985  0.991  1.006  1.020  1.035  1.069  1.090   0.558   [0.526, 0.583]
+
+  Which channel figure predicts ln(P_b/P_cont) over all quantized arms: slope through the origin and chi2/dof
+  d= 3  MI gap: kappa   1.977, chi2/dof   354.47   ln Z gap: kappa   0.295, chi2/dof   387.44
+  d= 5  MI gap: kappa   4.793, chi2/dof    68.08   ln Z gap: kappa   0.731, chi2/dof    60.52
+  d= 7  MI gap: kappa   7.521, chi2/dof    16.28   ln Z gap: kappa   1.146, chi2/dof    14.18
+  d= 9  MI gap: kappa  10.241, chi2/dof     6.20   ln Z gap: kappa   1.560, chi2/dof     8.39
+
+  Growth of ln(P_b/P_cont) with d, weighted linear fit
+  hard  slope +0.09871 +- 0.00195 per unit d
+  mi1   slope +0.03770 +- 0.00141 per unit d
+  z1    slope +0.03885 +- 0.00130 per unit d
+  mi2   slope +0.00790 +- 0.00107 per unit d
+  z2    slope +0.01057 +- 0.00101 per unit d
+  mi3   slope +0.00280 +- 0.00069 per unit d
+  z3    slope +0.00270 +- 0.00080 per unit d
+
+  Reliability bits needed for P_b/P_cont within the tolerance, 95 percent interval per b
+  d= 3  mi@1.05: 1 (point 1)   mi@1.02: 3 (point 3)   z@1.05: 1 (point 1)   z@1.02: 2 (point 2)
+  d= 5  mi@1.05: 2 (point 2)   mi@1.02: 3 (point 3)   z@1.05: 2 (point 2)   z@1.02: 3 (point 3)
+  d= 7  mi@1.05: 3 (point 3)   mi@1.02: not reached (point 3)   z@1.05: 3 (point 3)   z@1.02: not reached (point 3)
+  d= 9  mi@1.05: 3 (point 3)   mi@1.02: not reached (point 3)   z@1.05: 3 (point 3)   z@1.02: not reached (point >3)
+
+Runtime 2868 s on 10 workers. Versions: python 3.12.16, numpy 2.5.4, scipy 1.18.1, pymatching 2.4.0
