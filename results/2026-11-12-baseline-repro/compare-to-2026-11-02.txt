@@ -1,0 +1,41 @@
+compared 2060 leaves, runtimes and worker count excluded; 130 differ
+  /checks[76]/measured: '0.0167 +- 0.0009, +0.7 SE' -> '0.0164 +- 0.0009, +0.6 SE'
+  /checks[77]/measured: '0.0258 +- 0.0011, -0.1 SE' -> '0.0259 +- 0.0011, -0.0 SE'
+  /checks[81]/measured: '1 bit 0.0076/0.0075, 2 bits 0.0065/0.0078, 3 bits 0.0037/0.0068' -> '1 bit 0.0075/0.0075, 2 bits 0.0065/0.0078, 3 bits 0.0035/0.0069'
+  /classical/biawgn_limit_db: 0.1870603772104805 -> 0.18706037721048088
+  /classical/bler/2 bits/bler[0]: 0.071 -> 0.07095
+  /classical/bler/2 bits/bler[1]: 0.0258 -> 0.02585
+  /classical/bler/2 bits/bler[3]: 0.00235 -> 0.0023
+  /classical/bler/2 bits/errors[0]: 1420 -> 1419
+  /classical/bler/2 bits/errors[1]: 516 -> 517
+  /classical/bler/2 bits/errors[3]: 47 -> 46
+  /classical/bler/3 bits/bler[0]: 0.05035 -> 0.0504
+  /classical/bler/3 bits/bler[1]: 0.01665 -> 0.01645
+  /classical/bler/3 bits/bler[2]: 0.0037 -> 0.00365
+  /classical/bler/3 bits/errors[0]: 1007 -> 1008
+  /classical/bler/3 bits/errors[1]: 333 -> 329
+  /classical/bler/3 bits/errors[2]: 74 -> 73
+  /classical/fraction_bp/1 bit/se: 0.00761686487341666 -> 0.007514135074143781
+  /classical/fraction_bp/1 bit/se_independent: 0.007523841355306517 -> 0.007525662249447663
+  /classical/fraction_bp/2 bits/f: 0.9346317293375785 -> 0.9345735861966931
+  /classical/fraction_bp/2 bits/se: 0.006484910502212979 -> 0.006461677380271241
+  /classical/fraction_bp/2 bits/se_independent: 0.007815315069334316 -> 0.007798846127048462
+  /classical/fraction_bp/3 bits/f: 0.9852421182574247 -> 0.986393383009522
+  /classical/fraction_bp/3 bits/se: 0.0036634000965809223 -> 0.003525183438799954
+  /classical/fraction_bp/3 bits/se_independent: 0.006843278174160483 -> 0.0068586544020301544
+  /classical/fraction_limit/1 bit: 0.7431656223880623 -> 0.7431656223880638
+  /classical/fraction_limit/2 bits: 0.9326289770772264 -> 0.9326289770772273
+  /classical/fraction_limit/3 bits: 0.9825382971967694 -> 0.9825382971967709
+  /classical/limits_db/1 bit: 0.5942573754357212 -> 0.5942573754357201
+  /classical/limits_db/2 bits: 0.2938748716386021 -> 0.2938748716386023
+  /classical/limits_db/3 bits: 0.21474671218572974 -> 0.21474671218572927
+  /classical/limits_db/cont: 0.18706225564688675 -> 0.18706225564688858
+  /classical/required_db_at_1e-2/1 bit/se: 0.011528875002083213 -> 0.011528875002083203
+  /classical/required_db_at_1e-2/2 bits/ebn0: 2.426716659524143 -> 2.4268223252287644
+  /classical/required_db_at_1e-2/2 bits/se: 0.011367102935248128 -> 0.0113235821646871
+  /classical/required_db_at_1e-2/3 bits/ebn0: 2.3347405067925906 -> 2.3326482702985962
+  /classical/required_db_at_1e-2/3 bits/se: 0.008642956058250863 -> 0.008663211183579482
+  /classical/required_db_at_1e-2/cont/se: 0.00907469498026517 -> 0.0090839095018653
+  /classical/required_db_at_1e-2/hard/se: 0.01165260240962204 -> 0.011652602409622044
+  /one_bit_sweep/rows[0]/llr[0]: 0.41450729661045893 -> 0.41450729661045865
+  /one_bit_sweep/rows[10]/llr[0]: 2.1053446547172565 -> 2.105344654717256

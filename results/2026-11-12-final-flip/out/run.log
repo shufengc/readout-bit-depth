@@ -1,0 +1,116 @@
+/home/lyz/anaconda3/envs/rbd/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+surface: hard threshold crossings d3/d5 nan+-nan, d5/d7 0.0314+-0.0002, d7/d9 0.0308+-0.0002, d9/d11 0.0302+-0.0002
+surface: d=3 p=0.025 n=40000 hard 0.0850 1 bit 0.0637 2 bits 0.0635 3 bits 0.0628 cont 0.0627
+surface: d=3 p=0.030 n=120000 hard 0.1158 1 bit 0.0896 2 bits 0.0886 3 bits 0.0869 cont 0.0868
+surface: d=3 p=0.035 n=40000 hard 0.1478 1 bit 0.1177 2 bits 0.1174 3 bits 0.1162 cont 0.1166
+surface: d=5 p=0.025 n=40000 hard 0.0591 1 bit 0.0368 2 bits 0.0346 3 bits 0.0335 cont 0.0330
+surface: d=5 p=0.030 n=120000 hard 0.0996 1 bit 0.0669 2 bits 0.0631 3 bits 0.0617 cont 0.0613
+surface: d=5 p=0.035 n=40000 hard 0.1474 1 bit 0.1047 2 bits 0.0980 3 bits 0.0956 cont 0.0951
+surface: d=7 p=0.025 n=120000 hard 0.0438 1 bit 0.0219 2 bits 0.0192 3 bits 0.0184 cont 0.0181
+surface: d=7 p=0.030 n=120000 hard 0.0936 1 bit 0.0490 2 bits 0.0433 3 bits 0.0415 cont 0.0415
+surface: d=7 p=0.030 uniform truncation 1:0.1108 2:0.0737 3:0.0621 4:0.0491 5:0.0454 6:0.0431 7:0.0424 8:0.0419
+surface: d=7 p=0.035 n=40000 hard 0.1605 1 bit 0.0948 2 bits 0.0838 3 bits 0.0820 cont 0.0819
+surface: d=9 p=0.025 n=40000 hard 0.0349 1 bit 0.0123 2 bits 0.0089 3 bits 0.0083 cont 0.0082
+surface: d=9 p=0.030 n=40000 hard 0.0910 1 bit 0.0377 2 bits 0.0314 3 bits 0.0297 cont 0.0295
+surface: d=9 p=0.035 n=40000 hard 0.1798 1 bit 0.0896 2 bits 0.0751 3 bits 0.0727 cont 0.0720
+surface: 499 s
+repetition: d=5 n=200000 hard ML 0.0422 MWPM 0.0486; 1 bit ML 0.0294 MWPM 0.0298; 2 bits ML 0.0278 MWPM 0.0280; 3 bits ML 0.0273 MWPM 0.0275; cont ML 0.0272 MWPM 0.0274;
+repetition: d=7 n=400000 hard ML 0.0229 MWPM 0.0272; 1 bit ML 0.0143 MWPM 0.0147; 2 bits ML 0.0128 MWPM 0.0132; 3 bits ML 0.0125 MWPM 0.0128; cont ML 0.0125 MWPM 0.0126;
+repetition: d=7 uniform truncation 1: ML 0.0275 MWPM 0.0270; 2: ML 0.0193 MWPM 0.0209; 3: ML 0.0156 MWPM 0.0145; 4: ML 0.0136 MWPM 0.0136; 5: ML 0.0129 MWPM 0.0131; 6: ML 0.0126 MWPM 0.0129; 7: ML 0.0126 MWPM 0.0127; 8: ML 0.0125 MWPM 0.0127;
+repetition: d=9 n=200000 hard ML 0.0127 MWPM 0.0151; 1 bit ML 0.0069 MWPM 0.0072; 2 bits ML 0.0060 MWPM 0.0061; 3 bits ML 0.0057 MWPM 0.0058; cont ML 0.0056 MWPM 0.0057;
+repetition: 1-bit sweep, MI-optimal t=0.4605, ML n=1000000: 0.150:0.01835 0.250:0.01638 0.350:0.01497 0.400:0.01450 0.450:0.01418 0.461:0.01415 0.500:0.01409 0.550:0.01403 0.600:0.01419 0.700:0.01466 0.900:0.01632
+repetition: 436 s
+classical: R=1/2 limits hard 1.773 dB, 1 bit 0.594 dB, 2 bits 0.294 dB, 3 bits 0.215 dB, cont 0.187 dB; BSC 1.773 dB, BI-AWGN 0.187 dB
+classical: Eb/N0 at BLER 1e-2 hard 4.125+-0.012, 1 bit 2.789+-0.012, 2 bits 2.427+-0.011, 3 bits 2.333+-0.009, cont 2.308+-0.009
+classical: dB share, joint SE (independent SE) hard 0.000+-0.000 (0.000), 1 bit 0.735+-0.008 (0.008), 2 bits 0.935+-0.006 (0.008), 3 bits 0.986+-0.004 (0.007), cont 1.000+-0.000 (0.000)
+classical: BP-16 at SNR 5.0 dB BLER 0.1333 (533/4000), hw4 0.1377
+classical: BP-16 at SNR 5.5 dB BLER 0.0206 (412/20000), hw4 0.0211
+classical: 66 s
+PASS  [construction] sigma = 1/Q^-1(p) gives hard flip probability p, p=0.01: expected Q(1/sigma) = 0.01, sample within 4 SE; measured sigma 0.4299, Q(1/sigma) 0.010000, sample 0.01002
+PASS  [construction] sigma = 1/Q^-1(p) gives hard flip probability p, p=0.03: expected Q(1/sigma) = 0.03, sample within 4 SE; measured sigma 0.5317, Q(1/sigma) 0.030000, sample 0.03007
+PASS  [construction] sigma = 1/Q^-1(p) gives hard flip probability p, p=0.06: expected Q(1/sigma) = 0.06, sample within 4 SE; measured sigma 0.6432, Q(1/sigma) 0.060000, sample 0.05989
+PASS  [construction] literal spec formula 1/Q^-1(1-p) has the wrong sign; code equals 1/Phi^-1(1-p): expected 1/Q^-1(1-p) < 0 and code sigma = 1/norm.ppf(1-p); measured 1/Q^-1(0.97) = -0.5317, code 0.5317
+PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=0: expected every bin within 4 SE, LLR positive and increasing, hard LLR = log((1-p)/p); measured LLR [3.476], worst 0.5 SE
+PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=1: expected every bin within 4 SE, LLR positive and increasing; measured LLR [1.336, 5.302], worst 0.6 SE
+PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=2: expected every bin within 4 SE, LLR positive and increasing; measured LLR [0.624, 1.979, 3.746, 6.937], worst 0.9 SE
+PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=3: expected every bin within 4 SE, LLR positive and increasing; measured LLR [0.306, 0.93, 1.594, 2.329, 3.185, 4.25, 5.732, 8.456], worst 1.3 SE
+PASS  [construction] quantized MI increases with b and stays below the continuous MI: expected MI_0 < MI_1 < MI_2 < MI_3 < MI_cont; measured [0.80561, 0.86951, 0.88251, 0.88553, 0.88651]
+PASS  [construction] uniform truncation: q rounded to a multiple of 2^-b, zero bin at 2^-(b+2), b=1..8: expected levels on the grid within half a step, zero bin at its midpoint, at most 2^b levels, |L| nondecreasing in |y|; measured all conditions hold: True, levels minus 2^b at most 0
+PASS  [construction] hypergraph product of repetition codes is [[d^2+(d-1)^2,1,d]], d=3..11: expected [[13,1,3]] [[41,1,5]] [[85,1,7]] [[145,1,9]] [[221,1,11]], HX HZ^T = 0, HX lz = 0, HZ lx = 0, lz.lx = 1; measured [[13,1,3]] [[41,1,5]] [[85,1,7]] [[145,1,9]] [[221,1,11]]
+PASS  [construction] surface d=5: T noisy rounds plus perfect final round, observable from final data state: expected H f = detectors, F f = lz . e_final, (T+1) mc detectors, final syndrome exact; measured detectors True, observable True, final round True
+PASS  [construction] repetition d=7: T noisy rounds plus perfect final round, observable from final data state: expected H f = detectors, F f = lz . e_final, (T+1) mc detectors, final syndrome exact; measured detectors True, observable True, final round True
+PASS  [construction] matching weights: measurement edge = per-shot bin LLR, data edge = log((1-p)/p): expected max |w - LLR| < 1e-9 over 100 measurement edges, data edge 3.4761; measured max diff 0.0e+00, data edge 3.4761
+PASS  [construction] trellis ML equals brute-force coset ML, d=3, T=3, hard q=0.10: expected agreement 1.0000 on 300 syndromes, log-odds equal to 1e-9; measured agreement 1.0000, max log-odds diff 3.6e-14
+PASS  [construction] trellis ML equals brute-force coset ML, d=3, T=3, continuous sigma=0.6: expected agreement 1.0000 on 300 syndromes, log-odds equal to 1e-9; measured agreement 1.0000, max log-odds diff 2.6e-14
+PASS  [construction] trellis ML equals brute-force coset ML, d=3, T=5, 2-bit sigma=0.7: expected agreement 1.0000 on 200 syndromes, log-odds equal to 1e-9; measured agreement 1.0000, max log-odds diff 2.5e-12
+PASS  [construction] trellis ML equals brute-force coset ML, d=5, T=3, continuous sigma=0.6: expected agreement 1.0000 on 200 syndromes, log-odds equal to 1e-9; measured agreement 1.0000, max log-odds diff 5.2e-13
+PASS  [construction] hw4 parity-check matrix: (600,300), (3,6)-regular, rank 300, no 4-cycles: expected shape (300, 600), column weight 3, row weight 6, rank 300, max row overlap 1; measured shape (300, 600), column weights [3], row weights [6], rank 300, max overlap 1
+PASS  [reference] MI-optimal quantizer at p=0.03: expected hard MI 0.8056; 1 bit t 0.395, MI 0.8695; 2 bits t 0.178 0.389 0.700, MI 0.8825; measured hard MI 0.8056; 1 bit t 0.395, MI 0.8695; 2 bits t 0.178 0.389 0.700, MI 0.8825
+FAIL  [reference] hard-readout threshold crossing d=7/9 near the published 2.93 percent: expected 0.0293 +- 0.0010; measured 0.0308 +- 0.0002
+PASS  [reference] hard-readout threshold crossing d=9/11 near the published 2.93 percent: expected 0.0293 +- 0.0010; measured 0.0302 +- 0.0002
+FAIL  [reference] surface d=7 p=0.03 hard P_L: expected 0.0785 +- 0.004; measured 0.0936 +- 0.0008
+PASS  [reference] surface d=7 p=0.03: 1 bit recovers 70 to 90 percent of the hard-to-continuous gap: expected 0.70 to 0.90; measured 0.856 +- 0.008
+PASS  [reference] surface d=7 p=0.03: 2 bits recover about 95 percent: expected 0.90 to 1.00; measured 0.966 +- 0.006
+FAIL  [reference] surface d=7 p=0.03 hard P_L against the spec table: expected 0.0785 on 20000 shots, within 3 combined SE; measured 0.0936 +- 0.0008, +7.3 SE
+FAIL  [reference] surface d=7 p=0.03 1 bit P_L against the spec table: expected 0.0421 on 20000 shots, within 3 combined SE; measured 0.0490 +- 0.0006, +4.5 SE
+FAIL  [reference] surface d=7 p=0.03 2 bits P_L against the spec table: expected 0.0360 on 20000 shots, within 3 combined SE; measured 0.0433 +- 0.0006, +5.0 SE
+FAIL  [reference] surface d=7 p=0.03 cont P_L against the spec table: expected 0.0340 on 20000 shots, within 3 combined SE; measured 0.0415 +- 0.0006, +5.4 SE
+FAIL  [reference] surface d=5 p=0.03 hard P_L against the spec table: expected 0.0809 on 20000 shots, within 3 combined SE; measured 0.0996 +- 0.0009, +8.9 SE
+FAIL  [reference] surface d=5 p=0.03 1 bit P_L against the spec table: expected 0.0559 on 20000 shots, within 3 combined SE; measured 0.0669 +- 0.0007, +6.2 SE
+FAIL  [reference] surface d=5 p=0.03 2 bits P_L against the spec table: expected 0.0534 on 20000 shots, within 3 combined SE; measured 0.0631 +- 0.0007, +5.6 SE
+FAIL  [reference] surface d=5 p=0.03 cont P_L against the spec table: expected 0.0507 on 20000 shots, within 3 combined SE; measured 0.0613 +- 0.0007, +6.3 SE
+PASS  [reference] continuous readout at p=0.035 falls with d for d=3,5,7,9; consistent with the soft UF threshold 3.665 percent of arXiv 2107.13589, Table 1, which is the external support for a soft threshold above 3.5 percent: expected P(d=3) > P(d=5) > P(d=7) > P(d=9), each step beyond 2 SE; measured 0.1166 > 0.0951 > 0.0819 > 0.0720, steps 9.8, 6.6, 5.2 SE
+PASS  [reference] surface d=3 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: expected same model and graph, within 3 combined SE; measured 0.1158 +- 0.0009 against 0.1138 +- 0.0007, +1.8 SE
+PASS  [reference] surface d=5 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: expected same model and graph, within 3 combined SE; measured 0.0996 +- 0.0009 against 0.0980 +- 0.0007, +1.5 SE
+PASS  [reference] surface d=7 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: expected same model and graph, within 3 combined SE; measured 0.0936 +- 0.0008 against 0.0942 +- 0.0007, -0.6 SE
+PASS  [reference] surface d=9 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: expected same model and graph, within 3 combined SE; measured 0.0910 +- 0.0014 against 0.0912 +- 0.0006, -0.2 SE
+PASS  [construction] surface d=7 p=0.03 1 bit: delta-method share SE against a joint pattern bootstrap: expected linear and log SE within 15 percent of the bootstrap SE; measured linear 0.0083 vs 0.0082, log 0.0110 vs 0.0110
+PASS  [construction] surface d=7 p=0.03 2 bits: delta-method share SE against a joint pattern bootstrap: expected linear and log SE within 15 percent of the bootstrap SE; measured linear 0.0062 vs 0.0063, log 0.0093 vs 0.0094
+PASS  [reference] surface d=5 p=0.03: 2 bits recover at least 90 percent of the gain in linear and in log P_L: expected both shares >= 0.90; measured linear 0.953, log 0.940
+PASS  [reference] surface d=7 p=0.03: 2 bits recover at least 90 percent of the gain in linear and in log P_L: expected both shares >= 0.90; measured linear 0.966, log 0.949
+PASS  [reference] surface d=9 p=0.03: 2 bits recover at least 90 percent of the gain in linear and in log P_L: expected both shares >= 0.90; measured linear 0.970, log 0.946
+PASS  [reference] surface d=7 p=0.03: uniform truncation at 8 bits beats the MI-optimal 2-bit quantizer, so the uniform curve converges toward continuous readout as in arXiv 2411.16228: expected P_MI2 - P_uniform8 > 3 paired SE; measured +0.0013 +- 0.0003
+PASS  [reference] surface d=7 p=0.03: uniform truncation at 5 bits is still worse than the MI-optimal 2-bit quantizer: expected P_uniform5 - P_MI2 > 3 paired SE; measured +0.0022 +- 0.0004
+PASS  [reference] surface d=7 p=0.03: uniform truncation at 2 bits is worse than the MI-optimal 2-bit quantizer: expected P_uniform2 - P_MI2 > 3 paired SE; measured +0.0305 +- 0.0007
+PASS  [reference] repetition memory: ML never worse than matching on the same shots, d=5,7,9, every b: expected P_ML - P_MWPM < 2 paired SE in all 15 rows; measured largest (P_ML - P_MWPM)/SE = -1.1
+PASS  [reference] repetition d=7 hard readout: matching loses to ML by a resolved degeneracy gap: expected P_MWPM - P_ML > 2 paired SE; measured 0.0043 +- 0.0002, 21.9 SE
+PASS  [reference] repetition d=7 exact ML: uniform truncation at 8 bits matches continuous readout: expected |P_uniform8 - P_cont| < 3 paired SE; measured +0.00007 +- 0.00003
+PASS  [reference] repetition d=7 exact ML: uniform truncation at 2 bits is worse than the MI-optimal 2-bit quantizer: expected P_uniform2 - P_MI2 > 3 paired SE; measured +0.00656 +- 0.00018
+PASS  [reference] repetition d=7 hard flip probability for sigma=0.6: expected q = Q(1/0.6) = 0.0478; measured 0.0478
+FAIL  [reference] repetition d=7 hard ML P_L against the spec table: expected 0.0192 on 40000 shots, within 3 combined SE; measured 0.0229 +- 0.0002, +5.1 SE
+FAIL  [reference] repetition d=7 hard MWPM P_L against the spec table: expected 0.0239 on 40000 shots, within 3 combined SE; measured 0.0272 +- 0.0003, +4.1 SE
+PASS  [reference] repetition d=7 1 bit ML P_L against the spec table: expected 0.0132 on 40000 shots, within 3 combined SE; measured 0.0143 +- 0.0002, +1.7 SE
+PASS  [reference] repetition d=7 1 bit MWPM P_L against the spec table: expected 0.0135 on 40000 shots, within 3 combined SE; measured 0.0147 +- 0.0002, +2.0 SE
+PASS  [reference] repetition d=7 2 bits ML P_L against the spec table: expected 0.0117 on 40000 shots, within 3 combined SE; measured 0.0128 +- 0.0002, +1.9 SE
+PASS  [reference] repetition d=7 2 bits MWPM P_L against the spec table: expected 0.0120 on 40000 shots, within 3 combined SE; measured 0.0132 +- 0.0002, +2.1 SE
+PASS  [reference] repetition d=7 3 bits ML P_L against the spec table: expected 0.0113 on 40000 shots, within 3 combined SE; measured 0.0125 +- 0.0002, +2.2 SE
+PASS  [reference] repetition d=7 3 bits MWPM P_L against the spec table: expected 0.0115 on 40000 shots, within 3 combined SE; measured 0.0128 +- 0.0002, +2.4 SE
+PASS  [reference] repetition d=7 cont ML P_L against the spec table: expected 0.0116 on 40000 shots, within 3 combined SE; measured 0.0125 +- 0.0002, +1.5 SE
+PASS  [reference] repetition d=7 cont MWPM P_L against the spec table: expected 0.0114 on 40000 shots, within 3 combined SE; measured 0.0126 +- 0.0002, +2.2 SE
+PASS  [reference] repetition readout MI at sigma=0.6 for b=0,1,2,3,cont: expected 0.7231 0.8017 0.8186 0.8227 0.8240; measured 0.7231 0.8017 0.8186 0.8227 0.8240
+PASS  [reference] MI-optimal 1-bit threshold at sigma=0.6: expected t = 0.460 +- 0.001; measured 0.4605
+FAIL  [reference] 1-bit sweep ML P_L at t=0.150 against the spec: expected 0.0159 on 60000 shots, within 3 combined SE; measured 0.0183 +- 0.0001, +4.6 SE
+FAIL  [reference] 1-bit sweep ML P_L at t=0.461 against the spec: expected 0.0125 on 60000 shots, within 3 combined SE; measured 0.0141 +- 0.0001, +3.5 SE
+FAIL  [reference] 1-bit sweep ML P_L at t=0.550 against the spec: expected 0.0120 on 60000 shots, within 3 combined SE; measured 0.0140 +- 0.0001, +4.4 SE
+FAIL  [reference] 1-bit sweep ML P_L at t=0.900 against the spec: expected 0.0137 on 60000 shots, within 3 combined SE; measured 0.0163 +- 0.0001, +5.3 SE
+PASS  [reference] 1-bit sweep: ML never worse than matching on the same shots: expected P_ML - P_MWPM < 2 paired SE at every t; measured largest -2.0 SE
+PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, hard: expected 1.77 dB +- 0.01; measured 1.773 dB
+PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, 1 bit: expected 0.59 dB +- 0.01; measured 0.594 dB
+PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, 2 bits: expected 0.29 dB +- 0.01; measured 0.294 dB
+PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, 3 bits: expected 0.21 dB +- 0.01; measured 0.215 dB
+PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, cont: expected 0.19 dB +- 0.01; measured 0.187 dB
+PASS  [reference] hard limit equals the closed-form BSC limit 1 - h(Q(sqrt(2 R Eb/N0))) = 1/2: expected 1.773 dB, textbook about 1.8 dB; measured 1.773 dB
+PASS  [reference] continuous limit equals the BI-AWGN rate-1/2 limit: expected 0.187 dB +- 0.01; measured 0.187 dB, closed form 0.187 dB
+PASS  [reference] hw4 BP-100 BLER, cont at 2.25 dB, against the spec: expected 0.0120 on 3000 frames, within 3 combined SE; measured 0.0141 +- 0.0008, +1.0 SE
+PASS  [reference] hw4 BP-100 BLER, 3 bits at 2.25 dB, against the spec: expected 0.0150 on 3000 frames, within 3 combined SE; measured 0.0164 +- 0.0009, +0.6 SE
+PASS  [reference] hw4 BP-100 BLER, 2 bits at 2.25 dB, against the spec: expected 0.0260 on 3000 frames, within 3 combined SE; measured 0.0259 +- 0.0011, -0.0 SE
+PASS  [reference] hw4 BP-100 BLER, 1 bit at 2.25 dB, against the spec: expected 0.0950 on 3000 frames, within 3 combined SE; measured 0.0985 +- 0.0021, +0.6 SE
+PASS  [reference] hw4 BP-100 BLER, hard at 2.25 dB, against the spec: expected 0.9000 on 3000 frames, within 3 combined SE; measured 0.8891 +- 0.0022, -1.8 SE
+PASS  [reference] hw4 BP-100 BLER, hard at 3.75 dB, against the spec: expected 0.0540 on 3000 frames, within 3 combined SE; measured 0.0478 +- 0.0015, -1.4 SE
+PASS  [reference] hw4 dB share: joint-bootstrap SE does not exceed the independent-error formula: expected joint SE / independent SE <= 1.10 for b = 1, 2, 3, bootstrap noise allowed; measured 1 bit 0.0075/0.0075, 2 bits 0.0065/0.0078, 3 bits 0.0035/0.0069
+PASS  [reference] BP-16 continuous at hw4 SNR 5.0 dB, Eb/N0 1.99 dB, against hw4 results.csv: expected 0.1377 from 50 errors in 363 blocks, within 2 combined SE; measured 0.1333 (533/4000), -0.2 SE
+PASS  [reference] BP-16 continuous at hw4 SNR 5.5 dB, Eb/N0 2.49 dB, against hw4 results.csv: expected 0.0211 from 50 errors in 2366 blocks, within 2 combined SE; measured 0.0206 (412/20000), -0.2 SE
+selfcheck: 68 PASS, 16 FAIL
+report: wrote results.json, results.txt, figure.png, total 1034 s
+run.sh: 1035 s, selfcheck exit status 1

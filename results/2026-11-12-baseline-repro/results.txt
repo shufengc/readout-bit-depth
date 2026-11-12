@@ -1,0 +1,224 @@
+Readout bit depth for syndrome decoding: feasibility results
+
+Model: phenomenological bit flips, T = d flip layers each followed by a noisy round, plus one perfect final round of the same data state. Readout: y = (1 - 2 s) + sigma N(0,1); surface code sigma = 1/Q^-1(p); repetition sigma = 0.6.
+Quantizer: b reliability bits plus sign, MI-optimal thresholds on |y|, bin LLR log P(bin|correct)/P(bin|flipped). Errors are one standard error; paired differences use the same shots.
+Every P_L is per memory experiment: d flip layers, d - 1 informative noisy rounds, one perfect final round.
+
+1. Surface code, hard-readout threshold, matching
+   d   shots   p=0.026  p=0.028  p=0.030  p=0.032  p=0.034
+   3  200000    0.0663   0.0757   0.0844   0.0936   0.1061
+   5  200000    0.0527   0.0662   0.0799   0.0956   0.1108
+   7  200000    0.0444   0.0608   0.0803   0.1023   0.1267
+   9  200000    0.0383   0.0566   0.0810   0.1098   0.1441
+  11  100000    0.0337   0.0534   0.0829   0.1185   0.1610
+   crossing d=3/5: p = 0.0317 +- 0.0002
+   crossing d=5/7: p = 0.0300 +- 0.0002
+   crossing d=7/9: p = 0.0298 +- 0.0002
+   crossing d=9/11: p = 0.0294 +- 0.0003
+   published phenomenological MWPM threshold: 0.0293
+
+2. Surface code, logical error against readout bits, every shot decoded in all five modes
+   d   p      shots              hard            1 bit           2 bits           3 bits             cont
+   3  0.025   40000   0.0608+-0.0012  0.0461+-0.0010  0.0459+-0.0010  0.0450+-0.0010  0.0447+-0.0010
+   3  0.030  120000   0.0860+-0.0008  0.0659+-0.0007  0.0657+-0.0007  0.0650+-0.0007  0.0649+-0.0007
+   3  0.035   40000   0.1114+-0.0016  0.0875+-0.0014  0.0877+-0.0014  0.0870+-0.0014  0.0871+-0.0014
+   5  0.025   40000   0.0488+-0.0011  0.0313+-0.0009  0.0292+-0.0008  0.0286+-0.0008  0.0284+-0.0008
+   5  0.030  120000   0.0822+-0.0008  0.0554+-0.0007  0.0526+-0.0006  0.0518+-0.0006  0.0519+-0.0006
+   5  0.035   40000   0.1221+-0.0016  0.0850+-0.0014  0.0815+-0.0014  0.0799+-0.0014  0.0795+-0.0014
+   7  0.025  120000   0.0384+-0.0006  0.0186+-0.0004  0.0166+-0.0004  0.0156+-0.0004  0.0154+-0.0004
+   7  0.030  120000   0.0793+-0.0008  0.0441+-0.0006  0.0389+-0.0006  0.0369+-0.0005  0.0369+-0.0005
+   7  0.035   40000   0.1394+-0.0017  0.0788+-0.0013  0.0708+-0.0013  0.0683+-0.0013  0.0676+-0.0013
+   9  0.025   40000   0.0307+-0.0009  0.0116+-0.0005  0.0090+-0.0005  0.0085+-0.0005  0.0084+-0.0005
+   9  0.030   40000   0.0804+-0.0014  0.0317+-0.0009  0.0268+-0.0008  0.0253+-0.0008  0.0244+-0.0008
+   9  0.035   40000   0.1606+-0.0018  0.0774+-0.0013  0.0669+-0.0012  0.0629+-0.0012  0.0629+-0.0012
+   share of the hard-to-continuous gain on paired shots, linear P_L and log P_L
+   d   p        1 bit lin      1 bit log      2 bits lin     2 bits log     3 bits lin     3 bits log
+   3  0.025  0.918+-0.026  0.905+-0.030  0.929+-0.023  0.917+-0.027  0.980+-0.009  0.976+-0.011
+   3  0.030  0.953+-0.014  0.946+-0.016  0.961+-0.013  0.955+-0.015  0.993+-0.007  0.992+-0.009
+   3  0.035  0.982+-0.026  0.979+-0.029  0.973+-0.022  0.970+-0.025  1.003+-0.014  1.003+-0.016
+   5  0.025  0.859+-0.025  0.821+-0.030  0.963+-0.021  0.952+-0.027  0.994+-0.011  0.992+-0.014
+   5  0.030  0.884+-0.013  0.857+-0.015  0.977+-0.011  0.971+-0.014  1.000+-0.007  1.000+-0.009
+   5  0.035  0.871+-0.020  0.845+-0.023  0.952+-0.016  0.941+-0.019  0.992+-0.011  0.990+-0.014
+   7  0.025  0.860+-0.011  0.793+-0.016  0.950+-0.009  0.922+-0.014  0.992+-0.005  0.988+-0.009
+   7  0.030  0.831+-0.009  0.768+-0.012  0.953+-0.007  0.931+-0.010  0.999+-0.005  0.999+-0.007
+   7  0.035  0.844+-0.014  0.789+-0.018  0.955+-0.010  0.936+-0.015  0.990+-0.007  0.985+-0.011
+   9  0.025  0.854+-0.018  0.748+-0.029  0.971+-0.013  0.942+-0.026  0.993+-0.008  0.986+-0.015
+   9  0.030  0.871+-0.012  0.783+-0.018  0.958+-0.008  0.923+-0.015  0.985+-0.005  0.971+-0.010
+   9  0.035  0.852+-0.011  0.779+-0.015  0.959+-0.008  0.933+-0.012  1.000+-0.005  1.000+-0.009
+   lin = (P_hard - P_b)/(P_hard - P_cont); log = (ln P_hard - ln P_b)/(ln P_hard - ln P_cont)
+   share of the shift in ln p at fixed P_L, the analog of a dB share; joint bootstrap over failure patterns
+   d   target P_L   p* hard  p* 1 bit  p* 2 bits  p* 3 bits  p* cont    1 bit          2 bits         3 bits
+   3  0.0723       0.0274  0.0316  0.0316  0.0317  0.0318    0.958+-0.015  0.961+-0.013  0.996+-0.008
+   5  0.0633       0.0274  0.0315  0.0320  0.0322  0.0322    0.854+-0.014  0.959+-0.011  0.996+-0.008
+   7  0.0552       0.0274  0.0318  0.0328  0.0332  0.0332    0.779+-0.012  0.936+-0.010  0.990+-0.007
+   9  0.0497       0.0274  0.0324  0.0333  0.0336  0.0337    0.816+-0.011  0.943+-0.008  0.993+-0.006
+   quantizer at p=0.03: hard MI 0.8056; 1 bit t=0.395 MI 0.8695; 2 bits t=0.178 0.389 0.700 MI 0.8825; 3 bits MI 0.8855; continuous MI 0.8865
+
+3. MI-optimal quantizer against uniform truncation of the soft flip probability, same shots
+   uniform truncation after arXiv 2411.16228, App. G: q rounded to a multiple of 2^-b
+   surface d=7, p=0.030, matching, 120000 shots; repetition d=7, exact ML and matching, 400000 shots
+     readout          surface P_L        P_L/P_cont      repetition ML P_L    P_L/P_cont      repetition MWPM P_L
+     MI-opt hard      0.0793+-0.0008   2.149+-0.030   0.01946+-0.00022   1.817+-0.024   0.02328+-0.00024
+     MI-opt 1 bit     0.0441+-0.0006   1.194+-0.012   0.01238+-0.00017   1.155+-0.010   0.01260+-0.00018
+     MI-opt 2 bits    0.0389+-0.0006   1.054+-0.009   0.01107+-0.00017   1.033+-0.007   0.01139+-0.00017
+     MI-opt 3 bits    0.0369+-0.0005   1.001+-0.005   0.01073+-0.00016   1.001+-0.005   0.01099+-0.00016
+     MI-opt cont      0.0369+-0.0005   1.000+-0.000   0.01071+-0.00016   1.000+-0.000   0.01093+-0.00016
+     uniform 1 bit  0.0939+-0.0008   2.545+-0.036   0.02343+-0.00024   2.188+-0.030   0.02283+-0.00024
+     uniform 2 bits 0.0635+-0.0007   1.720+-0.023   0.01659+-0.00020   1.549+-0.019   0.01781+-0.00021
+     uniform 3 bits 0.0546+-0.0007   1.480+-0.019   0.01350+-0.00018   1.260+-0.013   0.01256+-0.00018
+     uniform 4 bits 0.0438+-0.0006   1.186+-0.011   0.01194+-0.00017   1.115+-0.009   0.01168+-0.00017
+     uniform 5 bits 0.0406+-0.0006   1.100+-0.010   0.01129+-0.00017   1.054+-0.007   0.01115+-0.00017
+     uniform 6 bits 0.0387+-0.0006   1.048+-0.007   0.01090+-0.00016   1.018+-0.005   0.01098+-0.00016
+     uniform 7 bits 0.0379+-0.0006   1.028+-0.006   0.01080+-0.00016   1.009+-0.004   0.01090+-0.00016
+     uniform 8 bits 0.0375+-0.0005   1.015+-0.004   0.01077+-0.00016   1.006+-0.003   0.01095+-0.00016
+
+4. Repetition memory, exact trellis ML against matching on the same shots, p=0.06, sigma=0.6, hard q=0.0478
+   d=5, T=5, 200000 shots
+     mode      MI       P_L ML             P_L MWPM           MWPM - ML           MWPM/ML
+     hard     0.7231   0.03424+-0.00041   0.03963+-0.00044   +0.00539+-0.00034   1.157
+     1 bit    0.8017   0.02391+-0.00034   0.02425+-0.00034   +0.00034+-0.00011   1.014
+     2 bits   0.8186   0.02285+-0.00033   0.02319+-0.00034   +0.00034+-0.00011   1.015
+     3 bits   0.8227   0.02260+-0.00033   0.02283+-0.00033   +0.00023+-0.00011   1.010
+     cont     0.8240   0.02248+-0.00033   0.02281+-0.00033   +0.00033+-0.00011   1.015
+     ML share, linear P_L: 1 bit 0.878+-0.014, 2 bits 0.969+-0.010, 3 bits 0.990+-0.008
+     ML share, log P_L:    1 bit 0.853+-0.016, 2 bits 0.961+-0.013, 3 bits 0.988+-0.010
+   d=7, T=7, 400000 shots
+     mode      MI       P_L ML             P_L MWPM           MWPM - ML           MWPM/ML
+     hard     0.7231   0.01946+-0.00022   0.02328+-0.00024   +0.00383+-0.00018   1.197
+     1 bit    0.8017   0.01238+-0.00017   0.01260+-0.00018   +0.00022+-0.00008   1.018
+     2 bits   0.8186   0.01107+-0.00017   0.01139+-0.00017   +0.00032+-0.00007   1.029
+     3 bits   0.8227   0.01073+-0.00016   0.01099+-0.00016   +0.00027+-0.00007   1.025
+     cont     0.8240   0.01071+-0.00016   0.01093+-0.00016   +0.00022+-0.00006   1.020
+     ML share, linear P_L: 1 bit 0.810+-0.012, 2 bits 0.959+-0.008, 3 bits 0.998+-0.006
+     ML share, log P_L:    1 bit 0.758+-0.014, 2 bits 0.945+-0.011, 3 bits 0.998+-0.008
+   d=9, T=9, 200000 shots
+     mode      MI       P_L ML             P_L MWPM           MWPM - ML           MWPM/ML
+     hard     0.7231   0.01098+-0.00023   0.01348+-0.00026   +0.00250+-0.00019   1.228
+     1 bit    0.8017   0.00617+-0.00018   0.00639+-0.00018   +0.00021+-0.00009   1.034
+     2 bits   0.8186   0.00517+-0.00016   0.00542+-0.00016   +0.00025+-0.00008   1.048
+     3 bits   0.8227   0.00505+-0.00016   0.00513+-0.00016   +0.00008+-0.00007   1.016
+     cont     0.8240   0.00493+-0.00016   0.00500+-0.00016   +0.00007+-0.00007   1.014
+     ML share, linear P_L: 1 bit 0.794+-0.019, 2 bits 0.960+-0.013, 3 bits 0.981+-0.009
+     ML share, log P_L:    1 bit 0.719+-0.023, 2 bits 0.941+-0.019, 3 bits 0.971+-0.014
+
+5. One reliability bit, threshold t on |y|, repetition d=7: ML on 1000000 paired shots, matching on 100000
+   MI-optimal t = 0.4605
+     t       MI       P_L ML              ML - ML(t_MI)          P_L MWPM
+     0.1500  0.7706   0.01565+-0.00012   +0.00364+-0.00010   0.0163+-0.0004
+     0.2500  0.7888   0.01394+-0.00012   +0.00193+-0.00009   0.0143+-0.0004
+     0.3500  0.7985   0.01273+-0.00011   +0.00071+-0.00007   0.0131+-0.0004
+     0.4000  0.8008   0.01231+-0.00011   +0.00029+-0.00005   0.0126+-0.0004
+     0.4500  0.8016   0.01204+-0.00011   +0.00003+-0.00002   0.0124+-0.0004
+     0.4605  0.8017   0.01202+-0.00011   +0.00000+-0.00000   0.0125+-0.0004
+     0.5000  0.8013   0.01196+-0.00011   -0.00006+-0.00004   0.0125+-0.0004
+     0.5500  0.8000   0.01195+-0.00011   -0.00006+-0.00006   0.0123+-0.0003
+     0.6000  0.7980   0.01214+-0.00011   +0.00012+-0.00007   0.0124+-0.0003
+     0.7000  0.7921   0.01259+-0.00011   +0.00057+-0.00008   0.0127+-0.0004
+     0.9000  0.7769   0.01387+-0.00012   +0.00186+-0.00010   0.0141+-0.0004
+   lowest ML P_L at t = 0.55; difference to t_MI -0.00006 +- 0.00006
+
+6. Classical counterpart, hw4 (600,300) LDPC code over BI-AWGN, R = 1/2
+     mode      Shannon limit   share    BP-100 Eb/N0 at BLER 1e-2   share, joint SE   independent-SE formula
+     hard      1.773 dB      0.000    4.125 +- 0.012 dB            0.000+-0.000       +-0.000
+     1 bit     0.594 dB      0.743    2.789 +- 0.012 dB            0.735+-0.008       +-0.008
+     2 bits    0.294 dB      0.933    2.427 +- 0.011 dB            0.935+-0.006       +-0.008
+     3 bits    0.215 dB      0.983    2.333 +- 0.009 dB            0.986+-0.004       +-0.007
+     cont      0.187 dB      1.000    2.308 +- 0.009 dB            1.000+-0.000       +-0.000
+   closed forms: BSC 1.773 dB, BI-AWGN 0.187 dB
+   BP-100 BLER by Eb/N0:
+     hard    2.25 dB 0.8891  3.50 dB 0.1180  3.75 dB 0.0478  4.00 dB 0.0179  4.25 dB 0.0056  4.50 dB 0.0024  (20000 frames each)
+     1 bit   2.25 dB 0.0985  2.50 dB 0.0361  2.75 dB 0.0121  3.00 dB 0.0034  3.25 dB 0.0011  (20000 frames each)
+     2 bits  2.00 dB 0.0709  2.25 dB 0.0259  2.50 dB 0.0067  2.75 dB 0.0023  (20000 frames each)
+     3 bits  2.00 dB 0.0504  2.25 dB 0.0164  2.50 dB 0.0037  2.75 dB 0.0014  (20000 frames each)
+     cont    1.75 dB 0.1173  2.00 dB 0.0446  2.25 dB 0.0141  2.50 dB 0.0032  (20000 frames each)
+   BP-16 continuous at hw4 SNR 5.0 dB: 0.1333 (533/4000); hw4 results.csv 0.1377 (50/363)
+   BP-16 continuous at hw4 SNR 5.5 dB: 0.0206 (412/20000); hw4 results.csv 0.0211 (50/2366)
+
+7. Self-check
+   PASS  [construction] sigma = 1/Q^-1(p) gives hard flip probability p, p=0.01: sigma 0.4299, Q(1/sigma) 0.010000, sample 0.01002
+   PASS  [construction] sigma = 1/Q^-1(p) gives hard flip probability p, p=0.03: sigma 0.5317, Q(1/sigma) 0.030000, sample 0.03007
+   PASS  [construction] sigma = 1/Q^-1(p) gives hard flip probability p, p=0.06: sigma 0.6432, Q(1/sigma) 0.060000, sample 0.05989
+   PASS  [construction] literal spec formula 1/Q^-1(1-p) has the wrong sign; code equals 1/Phi^-1(1-p): 1/Q^-1(0.97) = -0.5317, code 0.5317
+   PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=0: LLR [3.476], worst 0.5 SE
+   PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=1: LLR [1.336, 5.302], worst 0.6 SE
+   PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=2: LLR [0.624, 1.979, 3.746, 6.937], worst 0.9 SE
+   PASS  [construction] bin LLR table matches sampled log P(bin|correct)/P(bin|flipped), b=3: LLR [0.306, 0.93, 1.594, 2.329, 3.185, 4.25, 5.732, 8.456], worst 1.3 SE
+   PASS  [construction] quantized MI increases with b and stays below the continuous MI: [0.80561, 0.86951, 0.88251, 0.88553, 0.88651]
+   PASS  [construction] uniform truncation: q rounded to a multiple of 2^-b, zero bin at 2^-(b+2), b=1..8: all conditions hold: True, levels minus 2^b at most 0
+   PASS  [construction] hypergraph product of repetition codes is [[d^2+(d-1)^2,1,d]], d=3..11: [[13,1,3]] [[41,1,5]] [[85,1,7]] [[145,1,9]] [[221,1,11]]
+   PASS  [construction] surface d=5: T noisy rounds plus perfect final round, observable from final data state: detectors True, observable True, final round True
+   PASS  [construction] repetition d=7: T noisy rounds plus perfect final round, observable from final data state: detectors True, observable True, final round True
+   PASS  [construction] matching weights: measurement edge = per-shot bin LLR, data edge = log((1-p)/p): max diff 0.0e+00, data edge 3.4761
+   PASS  [construction] trellis ML equals brute-force coset ML, d=3, T=3, hard q=0.10: agreement 1.0000, max log-odds diff 1.1e-14
+   PASS  [construction] trellis ML equals brute-force coset ML, d=3, T=3, continuous sigma=0.6: agreement 1.0000, max log-odds diff 8.0e-15
+   PASS  [construction] trellis ML equals brute-force coset ML, d=3, T=5, 2-bit sigma=0.7: agreement 1.0000, max log-odds diff 4.3e-13
+   PASS  [construction] trellis ML equals brute-force coset ML, d=5, T=3, continuous sigma=0.6: agreement 1.0000, max log-odds diff 4.8e-14
+   PASS  [construction] hw4 parity-check matrix: (600,300), (3,6)-regular, rank 300, no 4-cycles: shape (300, 600), column weights [3], row weights [6], rank 300, max overlap 1
+   PASS  [reference] MI-optimal quantizer at p=0.03: hard MI 0.8056; 1 bit t 0.395, MI 0.8695; 2 bits t 0.178 0.389 0.700, MI 0.8825
+   PASS  [reference] hard-readout threshold crossing d=7/9 near the published 2.93 percent: 0.0298 +- 0.0002
+   PASS  [reference] hard-readout threshold crossing d=9/11 near the published 2.93 percent: 0.0294 +- 0.0003
+   PASS  [reference] surface d=7 p=0.03 hard P_L: 0.0793 +- 0.0008
+   PASS  [reference] surface d=7 p=0.03: 1 bit recovers 70 to 90 percent of the hard-to-continuous gap: 0.831 +- 0.009
+   PASS  [reference] surface d=7 p=0.03: 2 bits recover about 95 percent: 0.953 +- 0.007
+   PASS  [reference] surface d=7 p=0.03 hard P_L against the spec table: 0.0793 +- 0.0008, +0.4 SE
+   PASS  [reference] surface d=7 p=0.03 1 bit P_L against the spec table: 0.0441 +- 0.0006, +1.3 SE
+   PASS  [reference] surface d=7 p=0.03 2 bits P_L against the spec table: 0.0389 +- 0.0006, +2.0 SE
+   PASS  [reference] surface d=7 p=0.03 cont P_L against the spec table: 0.0369 +- 0.0005, +2.1 SE
+   PASS  [reference] surface d=5 p=0.03 hard P_L against the spec table: 0.0822 +- 0.0008, +0.6 SE
+   PASS  [reference] surface d=5 p=0.03 1 bit P_L against the spec table: 0.0554 +- 0.0007, -0.3 SE
+   PASS  [reference] surface d=5 p=0.03 2 bits P_L against the spec table: 0.0526 +- 0.0006, -0.5 SE
+   PASS  [reference] surface d=5 p=0.03 cont P_L against the spec table: 0.0519 +- 0.0006, +0.7 SE
+   PASS  [reference] continuous readout at p=0.035 falls with d for d=3,5,7,9; consistent with the soft UF threshold 3.665 percent of arXiv 2107.13589, Table 1, which is the external support for a soft threshold above 3.5 percent: 0.0871 > 0.0795 > 0.0676 > 0.0629, steps 3.9, 6.5, 2.7 SE
+   PASS  [reference] surface d=3 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: 0.0860 +- 0.0008 against 0.0844 +- 0.0006, +1.6 SE
+   PASS  [reference] surface d=5 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: 0.0822 +- 0.0008 against 0.0799 +- 0.0006, +2.3 SE
+   PASS  [reference] surface d=7 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: 0.0793 +- 0.0008 against 0.0803 +- 0.0006, -1.0 SE
+   PASS  [reference] surface d=9 p=0.03 hard P_L: bit sweep against the independent threshold-sweep shots: 0.0804 +- 0.0014 against 0.0810 +- 0.0006, -0.4 SE
+   PASS  [construction] surface d=7 p=0.03 1 bit: delta-method share SE against a joint pattern bootstrap: linear 0.0095 vs 0.0096, log 0.0121 vs 0.0122
+   PASS  [construction] surface d=7 p=0.03 2 bits: delta-method share SE against a joint pattern bootstrap: linear 0.0071 vs 0.0071, log 0.0102 vs 0.0102
+   PASS  [reference] surface d=5 p=0.03: 2 bits recover at least 90 percent of the gain in linear and in log P_L: linear 0.977, log 0.971
+   PASS  [reference] surface d=7 p=0.03: 2 bits recover at least 90 percent of the gain in linear and in log P_L: linear 0.953, log 0.931
+   PASS  [reference] surface d=9 p=0.03: 2 bits recover at least 90 percent of the gain in linear and in log P_L: linear 0.958, log 0.923
+   PASS  [reference] surface d=7 p=0.03: uniform truncation at 8 bits beats the MI-optimal 2-bit quantizer, so the uniform curve converges toward continuous readout as in arXiv 2411.16228: +0.0014 +- 0.0003
+   PASS  [reference] surface d=7 p=0.03: uniform truncation at 5 bits is still worse than the MI-optimal 2-bit quantizer: +0.0017 +- 0.0004
+   PASS  [reference] surface d=7 p=0.03: uniform truncation at 2 bits is worse than the MI-optimal 2-bit quantizer: +0.0246 +- 0.0006
+   PASS  [reference] repetition memory: ML never worse than matching on the same shots, d=5,7,9, every b: largest (P_ML - P_MWPM)/SE = -1.0
+   PASS  [reference] repetition d=7 hard readout: matching loses to ML by a resolved degeneracy gap: 0.0038 +- 0.0002, 21.0 SE
+   PASS  [reference] repetition d=7 exact ML: uniform truncation at 8 bits matches continuous readout: +0.00006 +- 0.00003
+   PASS  [reference] repetition d=7 exact ML: uniform truncation at 2 bits is worse than the MI-optimal 2-bit quantizer: +0.00552 +- 0.00016
+   PASS  [reference] repetition d=7 hard flip probability for sigma=0.6: 0.0478
+   PASS  [reference] repetition d=7 hard ML P_L against the spec table: 0.0195 +- 0.0002, +0.4 SE
+   PASS  [reference] repetition d=7 hard MWPM P_L against the spec table: 0.0233 +- 0.0002, -0.8 SE
+   PASS  [reference] repetition d=7 1 bit ML P_L against the spec table: 0.0124 +- 0.0002, -1.4 SE
+   PASS  [reference] repetition d=7 1 bit MWPM P_L against the spec table: 0.0126 +- 0.0002, -1.5 SE
+   PASS  [reference] repetition d=7 2 bits ML P_L against the spec table: 0.0111 +- 0.0002, -1.1 SE
+   PASS  [reference] repetition d=7 2 bits MWPM P_L against the spec table: 0.0114 +- 0.0002, -1.1 SE
+   PASS  [reference] repetition d=7 3 bits ML P_L against the spec table: 0.0107 +- 0.0002, -1.0 SE
+   PASS  [reference] repetition d=7 3 bits MWPM P_L against the spec table: 0.0110 +- 0.0002, -0.9 SE
+   PASS  [reference] repetition d=7 cont ML P_L against the spec table: 0.0107 +- 0.0002, -1.6 SE
+   PASS  [reference] repetition d=7 cont MWPM P_L against the spec table: 0.0109 +- 0.0002, -0.9 SE
+   PASS  [reference] repetition readout MI at sigma=0.6 for b=0,1,2,3,cont: 0.7231 0.8017 0.8186 0.8227 0.8240
+   PASS  [reference] MI-optimal 1-bit threshold at sigma=0.6: 0.4605
+   PASS  [reference] 1-bit sweep ML P_L at t=0.150 against the spec: 0.0157 +- 0.0001, -0.5 SE
+   PASS  [reference] 1-bit sweep ML P_L at t=0.461 against the spec: 0.0120 +- 0.0001, -1.0 SE
+   PASS  [reference] 1-bit sweep ML P_L at t=0.550 against the spec: 0.0120 +- 0.0001, -0.1 SE
+   PASS  [reference] 1-bit sweep ML P_L at t=0.900 against the spec: 0.0139 +- 0.0001, +0.4 SE
+   PASS  [reference] 1-bit sweep: ML never worse than matching on the same shots: largest -0.5 SE
+   PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, hard: 1.773 dB
+   PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, 1 bit: 0.594 dB
+   PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, 2 bits: 0.294 dB
+   PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, 3 bits: 0.215 dB
+   PASS  [reference] R=1/2 Shannon limit of the quantized BI-AWGN channel, cont: 0.187 dB
+   PASS  [reference] hard limit equals the closed-form BSC limit 1 - h(Q(sqrt(2 R Eb/N0))) = 1/2: 1.773 dB
+   PASS  [reference] continuous limit equals the BI-AWGN rate-1/2 limit: 0.187 dB, closed form 0.187 dB
+   PASS  [reference] hw4 BP-100 BLER, cont at 2.25 dB, against the spec: 0.0141 +- 0.0008, +1.0 SE
+   PASS  [reference] hw4 BP-100 BLER, 3 bits at 2.25 dB, against the spec: 0.0164 +- 0.0009, +0.6 SE
+   PASS  [reference] hw4 BP-100 BLER, 2 bits at 2.25 dB, against the spec: 0.0259 +- 0.0011, -0.0 SE
+   PASS  [reference] hw4 BP-100 BLER, 1 bit at 2.25 dB, against the spec: 0.0985 +- 0.0021, +0.6 SE
+   PASS  [reference] hw4 BP-100 BLER, hard at 2.25 dB, against the spec: 0.8891 +- 0.0022, -1.8 SE
+   PASS  [reference] hw4 BP-100 BLER, hard at 3.75 dB, against the spec: 0.0478 +- 0.0015, -1.4 SE
+   PASS  [reference] hw4 dB share: joint-bootstrap SE does not exceed the independent-error formula: 1 bit 0.0075/0.0075, 2 bits 0.0065/0.0078, 3 bits 0.0035/0.0069
+   PASS  [reference] BP-16 continuous at hw4 SNR 5.0 dB, Eb/N0 1.99 dB, against hw4 results.csv: 0.1333 (533/4000), -0.2 SE
+   PASS  [reference] BP-16 continuous at hw4 SNR 5.5 dB, Eb/N0 2.49 dB, against hw4 results.csv: 0.0206 (412/20000), -0.2 SE
+   84 PASS, 0 FAIL
+
+Runtime: surface 587 s, repetition 646 s, classical 109 s, total 1362 s
