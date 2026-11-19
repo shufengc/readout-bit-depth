@@ -1,6 +1,6 @@
 # Milestone 1 specification: baseline audit and packaging
 
-Implementer: Codex. Reviewer: Claude. Acceptance: the owner. This milestone changes no numerical behavior. Every fix that would change a result is recorded here and carried into milestone 2.
+The repository owner accepts the milestone after independent review. This milestone changes no numerical behavior. Every fix that would change a result is recorded here and carried into milestone 2.
 
 ## Question
 

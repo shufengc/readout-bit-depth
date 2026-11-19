@@ -1,0 +1,581 @@
+{
+  "code": "repetition",
+  "decoder": "matching",
+  "distance": 7,
+  "rounds": 7,
+  "final_flip": false,
+  "p": 0.06,
+  "sigma": 0.6,
+  "reliability_bits": 2,
+  "chunks": 1,
+  "chunk_size": 20000,
+  "seed_prefix": [
+    20261110,
+    2,
+    7,
+    1
+  ],
+  "workers": 1,
+  "seconds": 104.82347420000588,
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.11.1",
+    "pymatching": "2.4.0",
+    "ldpc": "2.4.1"
+  },
+  "python": "3.11.5",
+  "arms": {
+    "hard": {
+      "name": "hard",
+      "sigma": 0.6,
+      "bits": 0,
+      "thresholds": [],
+      "weights": [
+        2.9919614449185596
+      ],
+      "mi": 0.7230646721830644,
+      "unit_scale_rate": 0.7230646721830642,
+      "q_intervals": null,
+      "delta": null,
+      "stored_bits": 1,
+      "levels": 1,
+      "failures": 486,
+      "logical_error_rate": 0.0243,
+      "wilson_95": [
+        0.02225560205847788,
+        0.026527101045300053
+      ],
+      "ratio_to_cont": 2.347826086956522,
+      "ratio_to_cont_95": [
+        2.0739182178205993,
+        2.6579096934623703
+      ],
+      "vs_cont": {
+        "difference": 0.01395,
+        "standard_error": 0.0009988843151236284,
+        "left_only_fails": 341,
+        "right_only_fails": 62,
+        "normal_95": [
+          0.01199222271763573,
+          0.01590777728236427
+        ]
+      }
+    },
+    "cont": {
+      "name": "cont",
+      "sigma": 0.6,
+      "bits": null,
+      "thresholds": [],
+      "weights": [],
+      "mi": 0.8239973448536054,
+      "unit_scale_rate": 0.8239973448536054,
+      "q_intervals": null,
+      "delta": null,
+      "stored_bits": null,
+      "levels": null,
+      "failures": 207,
+      "logical_error_rate": 0.01035,
+      "wilson_95": [
+        0.009038383442031575,
+        0.011849677467711685
+      ],
+      "ratio_to_cont": 1.0,
+      "ratio_to_cont_95": [
+        1.0,
+        1.0
+      ],
+      "vs_cont": {
+        "difference": 0.0,
+        "standard_error": 0.0,
+        "left_only_fails": 0,
+        "right_only_fails": 0,
+        "normal_95": null
+      }
+    },
+    "ur2": {
+      "name": "ur2",
+      "sigma": 0.6,
+      "bits": 2,
+      "thresholds": [
+        0.09194861227787833,
+        0.3502638268299564
+      ],
+      "weights": [
+        0.0,
+        1.0986122886681098,
+        2.70805020110221
+      ],
+      "mi": 0.8019038198107468,
+      "unit_scale_rate": 0.765124551858959,
+      "q_intervals": 2,
+      "delta": null,
+      "stored_bits": 3,
+      "levels": 3,
+      "failures": 344,
+      "logical_error_rate": 0.0172,
+      "wilson_95": [
+        0.01548860739168225,
+        0.019096822624092374
+      ],
+      "ratio_to_cont": 1.6618357487922706,
+      "ratio_to_cont_95": [
+        1.4813555401563325,
+        1.864304673051356
+      ],
+      "vs_cont": {
+        "difference": 0.00685,
+        "standard_error": 0.000781123469753662,
+        "left_only_fails": 191,
+        "right_only_fails": 54,
+        "normal_95": [
+          0.0053190261318038605,
+          0.00838097386819614
+        ]
+      }
+    },
+    "uc2": {
+      "name": "uc2",
+      "sigma": 0.6,
+      "bits": 2,
+      "thresholds": [
+        0.09194861227787833,
+        0.3502638268299564
+      ],
+      "weights": [
+        0.25491388460325887,
+        1.209677022998504,
+        4.255299348607435
+      ],
+      "mi": 0.8019038198107468,
+      "unit_scale_rate": 0.8019038198107467,
+      "q_intervals": 2,
+      "delta": null,
+      "stored_bits": 3,
+      "levels": 3,
+      "failures": 266,
+      "logical_error_rate": 0.0133,
+      "wilson_95": [
+        0.011803229438159446,
+        0.014983698458852794
+      ],
+      "ratio_to_cont": 1.285024154589372,
+      "ratio_to_cont_95": [
+        1.164511539259563,
+        1.418008342732332
+      ],
+      "vs_cont": {
+        "difference": 0.00295,
+        "standard_error": 0.0005891221223142108,
+        "left_only_fails": 99,
+        "right_only_fails": 40,
+        "normal_95": [
+          0.0017953418577683461,
+          0.004104658142231654
+        ]
+      }
+    },
+    "pg2": {
+      "name": "pg2",
+      "sigma": 0.6,
+      "bits": 2,
+      "thresholds": [
+        0.06056500259181834,
+        0.19775021196025974,
+        0.4316211491037067
+      ],
+      "weights": [
+        0.0,
+        0.6931471805599455,
+        1.6094379124341005,
+        36.04365338911715
+      ],
+      "mi": 0.8094415850938588,
+      "unit_scale_rate": 0.43498614355028964,
+      "q_intervals": 3,
+      "delta": null,
+      "stored_bits": 3,
+      "levels": 4,
+      "failures": 646,
+      "logical_error_rate": 0.0323,
+      "wilson_95": [
+        0.029938186805301987,
+        0.03484144372157828
+      ],
+      "ratio_to_cont": 3.1207729468599035,
+      "ratio_to_cont_95": [
+        2.7646700911167255,
+        3.5227435697105935
+      ],
+      "vs_cont": {
+        "difference": 0.02195,
+        "standard_error": 0.0011195578926522737,
+        "left_only_fails": 475,
+        "right_only_fails": 36,
+        "normal_95": [
+          0.019755706851793984,
+          0.024144293148206018
+        ]
+      }
+    },
+    "pz2": {
+      "name": "pz2",
+      "sigma": 0.6,
+      "bits": 2,
+      "thresholds": [
+        0.06056500259181834,
+        0.19775021196025974,
+        0.4316211491037067
+      ],
+      "weights": [
+        0.0,
+        0.6931471805599455,
+        1.6094379124341005,
+        3.1354942159291497
+      ],
+      "mi": 0.8094415850938588,
+      "unit_scale_rate": 0.7878963038833063,
+      "q_intervals": 3,
+      "delta": null,
+      "stored_bits": 3,
+      "levels": 4,
+      "failures": 256,
+      "logical_error_rate": 0.0128,
+      "wilson_95": [
+        0.011332998593808033,
+        0.014454121339260316
+      ],
+      "ratio_to_cont": 1.2367149758454106,
+      "ratio_to_cont_95": [
+        1.1382280022035836,
+        1.3437236902617993
+      ],
+      "vs_cont": {
+        "difference": 0.00245,
+        "standard_error": 0.00048703169814705077,
+        "left_only_fails": 72,
+        "right_only_fails": 23,
+        "normal_95": [
+          0.0014954354123023973,
+          0.0034045645876976025
+        ]
+      }
+    },
+    "pc2": {
+      "name": "pc2",
+      "sigma": 0.6,
+      "bits": 2,
+      "thresholds": [
+        0.06056500259181834,
+        0.19775021196025974,
+        0.4316211491037067
+      ],
+      "weights": [
+        0.1680933845769795,
+        0.7144294092530287,
+        1.726397624904114,
+        4.5774279497111925
+      ],
+      "mi": 0.8094415850938588,
+      "unit_scale_rate": 0.8094415850938588,
+      "q_intervals": 3,
+      "delta": null,
+      "stored_bits": 3,
+      "levels": 4,
+      "failures": 250,
+      "logical_error_rate": 0.0125,
+      "wilson_95": [
+        0.011051148997985273,
+        0.014136086156716738
+      ],
+      "ratio_to_cont": 1.2077294685990339,
+      "ratio_to_cont_95": [
+        1.1134478077477332,
+        1.3099944686881748
+      ],
+      "vs_cont": {
+        "difference": 0.00215,
+        "standard_error": 0.0004714540009375252,
+        "left_only_fails": 66,
+        "right_only_fails": 23,
+        "normal_95": [
+          0.0012259671377951378,
+          0.003074032862204862
+        ]
+      }
+    },
+    "us2": {
+      "name": "us2",
+      "sigma": 0.6,
+      "bits": 2,
+      "thresholds": [
+        0.25445806380399977,
+        0.5089161276079995,
+        0.7633741914119994
+      ],
+      "weights": [
+        0.6963843275254333,
+        2.0891853223488632,
+        3.482082868306029,
+        5.983401686241125
+      ],
+      "mi": 0.8180686008548936,
+      "unit_scale_rate": 0.8180686008548936,
+      "q_intervals": null,
+      "delta": 0.25445806380399977,
+      "stored_bits": 3,
+      "levels": 4,
+      "failures": 214,
+      "logical_error_rate": 0.0107,
+      "wilson_95": [
+        0.009365107517152155,
+        0.01222281896735183
+      ],
+      "ratio_to_cont": 1.0338164251207729,
+      "ratio_to_cont_95": [
+        0.9754094484745667,
+        1.0957207791260823
+      ],
+      "vs_cont": {
+        "difference": 0.00035,
+        "standard_error": 0.00031224009191646097,
+        "left_only_fails": 23,
+        "right_only_fails": 16,
+        "normal_95": [
+          -0.00026197933468573954,
+          0.0009619793346857396
+        ]
+      }
+    },
+    "mi2": {
+      "name": "mi2",
+      "sigma": 0.6,
+      "bits": 2,
+      "thresholds": [
+        0.21081426056541192,
+        0.45760455917613646,
+        0.8145552290807354
+      ],
+      "weights": [
+        0.5796296467995894,
+        1.830910578007311,
+        3.433004723611112,
+        6.211811135662164
+      ],
+      "mi": 0.8186013900726079,
+      "unit_scale_rate": 0.8186013900726079,
+      "q_intervals": null,
+      "delta": null,
+      "stored_bits": 3,
+      "levels": 4,
+      "failures": 216,
+      "logical_error_rate": 0.0108,
+      "wilson_95": [
+        0.009458529184765073,
+        0.012329358892527694
+      ],
+      "ratio_to_cont": 1.0434782608695652,
+      "ratio_to_cont_95": [
+        0.9753877300150883,
+        1.1163221018686884
+      ],
+      "vs_cont": {
+        "difference": 0.00045,
+        "standard_error": 0.0003639915864412253,
+        "left_only_fails": 31,
+        "right_only_fails": 22,
+        "normal_95": [
+          -0.0002634104001003995,
+          0.0011634104001003996
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "legacy_calibration": {
+      "left": "ur2",
+      "right": "uc2",
+      "difference": 0.0039,
+      "standard_error": 0.0008742079272118275,
+      "left_only_fails": 192,
+      "right_only_fails": 114,
+      "normal_95": [
+        0.002186583947665405,
+        0.0056134160523345945
+      ]
+    },
+    "released_grid_calibration": {
+      "left": "pz2",
+      "right": "pc2",
+      "difference": 0.0003,
+      "standard_error": 0.0005098975387271446,
+      "left_only_fails": 55,
+      "right_only_fails": 49,
+      "normal_95": [
+        -0.000699380811710821,
+        0.0012993808117108209
+      ]
+    },
+    "domain_and_scale": {
+      "left": "pc2",
+      "right": "us2",
+      "difference": 0.0018,
+      "standard_error": 0.0004580807789025861,
+      "left_only_fails": 60,
+      "right_only_fails": 24,
+      "normal_95": [
+        0.0009021781713408757,
+        0.0026978218286591244
+      ]
+    },
+    "level_placement": {
+      "left": "us2",
+      "right": "mi2",
+      "difference": -0.0001,
+      "standard_error": 0.00037416507052369277,
+      "left_only_fails": 27,
+      "right_only_fails": 29,
+      "normal_95": [
+        -0.0008333500624993273,
+        0.0006333500624993272
+      ]
+    },
+    "residual": {
+      "left": "mi2",
+      "right": "cont",
+      "difference": 0.00045,
+      "standard_error": 0.0003639915864412253,
+      "left_only_fails": 31,
+      "right_only_fails": 22,
+      "normal_95": [
+        -0.0002634104001003995,
+        0.0011634104001003996
+      ]
+    }
+  },
+  "arm_order": [
+    "hard",
+    "cont",
+    "ur2",
+    "uc2",
+    "pg2",
+    "pz2",
+    "pc2",
+    "us2",
+    "mi2"
+  ],
+  "paired_tally": {
+    "n": 20000,
+    "k": [
+      486,
+      207,
+      344,
+      266,
+      646,
+      256,
+      250,
+      214,
+      216
+    ],
+    "x": [
+      [
+        0,
+        403,
+        452,
+        396,
+        798,
+        350,
+        406,
+        398,
+        406
+      ],
+      [
+        403,
+        0,
+        245,
+        139,
+        511,
+        95,
+        89,
+        39,
+        53
+      ],
+      [
+        452,
+        245,
+        0,
+        306,
+        720,
+        198,
+        286,
+        250,
+        262
+      ],
+      [
+        396,
+        139,
+        306,
+        0,
+        508,
+        166,
+        94,
+        132,
+        140
+      ],
+      [
+        798,
+        511,
+        720,
+        508,
+        0,
+        542,
+        446,
+        510,
+        496
+      ],
+      [
+        350,
+        95,
+        198,
+        166,
+        542,
+        0,
+        104,
+        108,
+        96
+      ],
+      [
+        406,
+        89,
+        286,
+        94,
+        446,
+        104,
+        0,
+        84,
+        78
+      ],
+      [
+        398,
+        39,
+        250,
+        132,
+        510,
+        108,
+        84,
+        0,
+        56
+      ],
+      [
+        406,
+        53,
+        262,
+        140,
+        496,
+        96,
+        78,
+        56,
+        0
+      ]
+    ]
+  }
+}

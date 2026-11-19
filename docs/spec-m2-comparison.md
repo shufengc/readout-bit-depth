@@ -1,6 +1,6 @@
 # Milestone 2 specification: calibrated comparison at equal storage
 
-Implementer: Codex. Reviewer: Claude. Acceptance: the owner. This milestone starts after milestone 1 is accepted. It runs on the packaged code in the team repository, where `common` keeps the function names of the prototype.
+The repository owner accepts the milestone after independent review. Work starts after milestone 1 is accepted. It runs on the packaged code in the team repository, where `common` keeps the function names of the prototype.
 
 ## Question
 
