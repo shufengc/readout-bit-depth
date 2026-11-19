@@ -8,8 +8,9 @@ Final project for ELEN E6887, Classical and Quantum Error Correction Codes, Fall
 |---|---|
 | `feasibility/readout-bit-depth/` | The prototype as run on 2026-11-02, with its saved results and 84 passing checks. The code now takes the round convention, output folders and worker count from environment variables, and its defaults reproduce the saved results |
 | `experiments/distance_scaling.py` | Repetition memory with exact ML at d = 3 to 11: MI-optimal and Bhattacharyya-optimal quantizers and a scan of the 1-bit threshold |
+| `experiments/calibrated_readout.py` | Paired comparison of calibrated quantizers at a selected bit depth and noise setting |
 | `experiments/compare_results.py` | Compares two `results.json` files, number by number or by headline quantities |
-| `tests/` | Round convention tests, `pytest` from the repository root |
+| `tests/` | Round convention and readout calibration tests, `pytest` from the repository root |
 | `results/2026-11-12-baseline-repro/` | The 2026-11-02 baseline rerun on Linux, with the comparison against the saved numbers |
 | `results/2026-11-12-final-flip/` | The full pipeline with a flip layer before the perfect final round, with the comparison against the baseline |
 | `results/2026-11-12-distance-scaling/` | Output of `experiments/distance_scaling.py` |
@@ -17,6 +18,7 @@ Final project for ELEN E6887, Classical and Quantum Error Correction Codes, Fall
 | `docs/review/2026-11-04-calibration/` | Review of the uniform truncation baseline against arXiv 2411.16228, with paired diagnostics |
 | `docs/spec-m1-baseline.md` | Milestone 1: audit, packaging, tests and reproduction of the baseline |
 | `docs/spec-m2-comparison.md` | Milestone 2: calibrated comparison of quantizers at equal storage |
+| `docs/member-a-readout.md` | Shared Gaussian readout tables, validation and handoff to the decoder experiments |
 | `PLAN.md` | Research question, experiment sequence, repository layout and work packages |
 | `requirements.txt` | Pinned Python packages |
 
