@@ -77,25 +77,19 @@ Repository preparation includes replacing the absolute interpreter path in `run.
 
 Commit source, configuration, the small parity-check matrix, compact result tables and figure-generation scripts. Exclude the virtual environment, caches, unrelated homework submissions and group screenshots from the team repository. Save large run outputs separately with hashes in the experiment manifest.
 
-## Agent responsibilities
+## Implementation and review
 
 Recommended division for this project:
 
 | Role | Responsibility | Deliverable |
 |---|---|---|
-| Claude | Experiment planning, source comparison and review of the scientific claims | A bounded experiment specification and a review tied to evidence |
-| Codex | Code changes, tests, experiment execution, statistics and figure generation | A reviewable diff, commands, logs and result files |
+| Reviewer | Experiment planning, source comparison and review of the scientific claims | A bounded experiment specification and a review tied to evidence |
+| Implementer | Code changes, tests, experiment execution, statistics and figure generation | A reviewable diff, commands, logs and result files |
 | Owner | Scope, task assignment and acceptance of reviewed results | Accepted task and merge decision |
 
-This allocation is a workflow choice. Both tools can plan, implement and review. The earlier prototype was produced through Claude, so Codex first audits that existing baseline. Claude then reviews new Codex changes against the agreed experiment specification.
+Audit the existing baseline before reviewing new experimental changes. Each experiment specification records the question, assumptions, baselines, parameters, seed policy, outputs and completion criteria. The implementer runs the checks and records the commands. The reviewer checks the diff, mathematical assumptions and raw counts, then independently reproduces a small case. The implementer resolves the findings and reruns the affected checks.
 
-One experiment specification records the question, assumptions, baselines, parameters, seed policy, outputs and completion criteria. Codex implements that experiment, runs the checks and records the commands. Claude reviews the diff, mathematical assumptions and raw counts, then reproduces a small case independently. Codex resolves the findings and reruns the affected checks.
-
-Use separate branches or worktrees after Git setup, and separate output directories for every run. One agent writes each code change. Planning and review can run alongside implementation without editing the same files. A changed scientific assumption updates the specification before another full sweep.
-
-Use one implementation session and one review session per milestone. Additional agents are reserved for distinct unresolved questions. Agent agreement alone does not establish correctness; brute-force cases, reference equations and fresh runs supply the evidence.
-
-This recommendation follows the general practice of explicit verification and review in the [Codex workflow guide](https://academy.openai.com/public/clubs/work-users-ynjqu/resources/codex-for-everyday-work-webinar-resource-guide-2026-05-05) and [Claude Code practices](https://code.claude.com/docs/en/best-practices). The assignment of tools to roles is specific to this project.
+Use separate branches or worktrees and separate output directories for every run. Update the specification before another full sweep if a scientific assumption changes. Use brute-force cases, reference equations and fresh runs to verify the results.
 
 ## Team work packages
 

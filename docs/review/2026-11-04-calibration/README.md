@@ -44,7 +44,7 @@ The project result is therefore a decomposition at equal storage into calibratio
 
 | Path | Content |
 |---|---|
-| `evidence.json` | Structured output of the four review agents. Script paths are relative to this folder |
+| `evidence.json` | Structured evidence from the calibration review. Script paths are relative to this folder |
 | `source/` | Grid and zero-rule analysis of the paper and of commit fba86b4 of its released code, with scripts and outputs. The paper is arXiv 2411.16228, Soft information decoding with superconducting qubits. The scripts keep the absolute paths of the review run |
 | `source/released-code-fba86b4/` | `convertor.cpp` and `convdecoders.cpp` from github.com/quantumjim/soft_information_decoding at commit fba86b4, with the repository's MIT license |
 | `analytic/` | Levels, mutual information and mismatched rates for every arm, with a Monte Carlo check of the bin probabilities |
