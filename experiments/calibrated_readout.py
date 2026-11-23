@@ -2,6 +2,7 @@
 
 import argparse
 from dataclasses import asdict
+from functools import partial
 from importlib.metadata import version
 import json
 from multiprocessing import Pool
@@ -23,14 +24,14 @@ FAMILIES = ("ur", "uc", "pg", "pz", "pc", "us", "mi")
 Z95 = 1.959963984540054
 
 
-def decode_chunk(args):
+def decode_chunk(args, *, final_flip=False):
     code, decoder, d, p, sigma, shots, seed, arms = args
     HZ, logical = C.planar_code(d)[1:3] if code == "surface" else C.repetition_memory_code(d)
     _, y, final, detector, truth = C.sample(
-        np.random.default_rng(seed), HZ, logical, d, p, sigma, shots, final_flip=False,
+        np.random.default_rng(seed), HZ, logical, d, p, sigma, shots, final_flip=final_flip,
     )
     if decoder == "matching":
-        H, F = C.spacetime(HZ, logical, d, final_flip=False)
+        H, F = C.spacetime(HZ, logical, d, final_flip=final_flip)
         data_weight = np.log((1 - p) / p)
 
     failures = np.empty((shots, len(arms)), dtype=bool)
@@ -38,7 +39,7 @@ def decode_chunk(args):
         if decoder == "ml":
             llr = arm.signed_llr(y)
             batch = max(16, (1 << 15) >> d)
-            prediction = C.trellis_ml(d, p, llr, final, chunk=batch, final_flip=False) > 0
+            prediction = C.trellis_ml(d, p, llr, final, chunk=batch, final_flip=final_flip) > 0
         elif arm.name == "hard":
             checks, qubits = HZ.shape
             matching = C.matching_fixed(H, F, data_weight, arm.weights[0], d, qubits, checks)
@@ -108,6 +109,8 @@ def main():
     parser.add_argument("--distance", type=int, choices=(5, 7, 9), default=7)
     parser.add_argument("--noise", type=float, help="Surface data p or repetition readout sigma")
     parser.add_argument("--bits", type=int, choices=range(1, 5), default=2, help="Reliability bits")
+    parser.add_argument("--final-flip", action="store_true",
+                        help="Add one data-flip layer before the perfect final syndrome")
     parser.add_argument("--chunks", type=int, default=1)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--out", type=Path, required=True, help="Output JSON file")
@@ -132,15 +135,21 @@ def main():
     tasks = [(args.code, args.decoder, args.distance, p, sigma, chunk_size, seed_prefix + [c], arms)
              for c in range(args.chunks)]
     workers = min(args.workers, args.chunks)
-    print(f"Decoding {args.chunks * chunk_size} paired shots on {workers} worker(s)", flush=True)
+    decode = partial(decode_chunk, final_flip=args.final_flip)
+    print(f"Decoding {args.chunks * chunk_size} paired shots on {workers} worker(s) "
+          f"with final_flip={args.final_flip}", flush=True)
     if workers == 1:
-        parts = list(map(decode_chunk, tasks))
+        parts = list(map(decode, tasks))
     else:
         with Pool(workers) as pool:
-            parts = pool.map(decode_chunk, tasks, chunksize=1)
+            parts = []
+            for part in pool.imap(decode, tasks, chunksize=1):
+                parts.append(part)
+                if len(parts) % 5 == 0 or len(parts) == len(tasks):
+                    print(f"Decoded {len(parts)}/{len(tasks)} chunks", flush=True)
     result = {
         "code": args.code, "decoder": args.decoder, "distance": args.distance, "rounds": args.distance,
-        "final_flip": False, "p": p, "sigma": sigma, "reliability_bits": args.bits,
+        "final_flip": args.final_flip, "p": p, "sigma": sigma, "reliability_bits": args.bits,
         "chunks": args.chunks, "chunk_size": chunk_size, "seed_prefix": seed_prefix,
         "workers": workers, "seconds": perf_counter() - started,
         "versions": {package: version(package) for package in ("numpy", "scipy", "pymatching", "ldpc")},
