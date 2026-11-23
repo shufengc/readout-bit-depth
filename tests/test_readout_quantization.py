@@ -113,3 +113,25 @@ def test_saved_surface_anchor_regression():
         expected = np.unpackbits(reference["fails"][:, indices], axis=0, count=len(actual))
     np.testing.assert_array_equal(actual.sum(0), expected.sum(0))
     np.testing.assert_array_equal(actual, expected)
+
+
+@pytest.mark.parametrize("code,decoder", [("surface", "matching"), ("repetition", "ml")])
+def test_runner_uses_final_flip_in_sampler_and_decoder(code, decoder):
+    d, p, shots, seed = 5, 0.03, 256, [20261110, 73]
+    arm = build_readout(SIGMA, "mi2")
+    HZ, logical = C.planar_code(d)[1:3] if code == "surface" else C.repetition_memory_code(d)
+    _, y, final, detector, truth = C.sample(
+        np.random.default_rng(seed), HZ, logical, d, p, SIGMA, shots, final_flip=True,
+    )
+    llr = arm.signed_llr(y)
+    if decoder == "matching":
+        H, F = C.spacetime(HZ, logical, d, final_flip=True)
+        weight = np.log((1 - p) / p)
+        prediction = C.matching_per_shot(H, F, weight, np.abs(llr).reshape(shots, -1), detector)
+    else:
+        prediction = C.trellis_ml(d, p, llr, final, final_flip=True) > 0
+
+    args = (code, decoder, d, p, SIGMA, shots, seed, [arm])
+    actual = decode_chunk(args, final_flip=True)[:, 0]
+    np.testing.assert_array_equal(actual, prediction != truth)
+    assert np.any(actual != decode_chunk(args)[:, 0])

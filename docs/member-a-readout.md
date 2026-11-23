@@ -37,7 +37,7 @@ python experiments/calibrated_readout.py --code repetition --decoder ml --bits 2
 python experiments/calibrated_readout.py --code repetition --decoder matching --bits 2 --out repetition-matching-smoke.json
 ```
 
-The runner uses the M2 evaluation seeds and original final-round convention explicitly. Each chunk draws one set of shots for all arms. The same repetition distance, noise, and chunk index produce the same shots for Matching and the trellis. Each JSON records the environment, settings, thresholds, decoder weights, and failure counts. Paired contrasts report which arm alone failed on each discordant shot. The single-setting ratio intervals use the analytic approximation in the M2 specification.
+The runner uses the M2 evaluation seeds and defaults to the original final-round convention. Use `--final-flip` to add a data-flip layer before the perfect final syndrome, as in the Surface Code and Repetition Code distance scans. Each chunk draws one set of shots for all arms. Repetition runs with the same distance, noise, round convention, and chunk index share shots across Matching and the trellis. Each JSON records the environment, settings, thresholds, decoder weights, and failure counts. Paired contrasts report which arm alone failed on each discordant shot. The single-setting ratio intervals use the analytic approximation in the M2 specification.
 
 The default tests check the legacy and full grids, shared partitions, hard and continuous references, and agreement of predicted bin probabilities with ten million simulated channel draws. The Surface Code regression uses the first saved review chunk. Set `RBD_FULL_ANCHOR_REGRESSION=1` before running pytest to compare all 120,000 archived shots for the four reference arms.
 
@@ -65,3 +65,25 @@ Calibration lowered the legacy logical error rate in both settings. The interval
 The standard suite passed all 26 tests with the pinned Python 3.12 environment. The full 120,000-shot reference regression matched every failure indicator for the four reference arms under Python 3.11. The independent Surface pilot and repetition Matching smoke run also used Python 3.11. The repetition trellis pilot produced identical paired tallies under both environments. The result files record each run's versions.
 
 The pilot covers selected settings for validating the quantizer handoff. The full [M2 specification](spec-m2-comparison.md) defines the team sweep and its reporting criteria.
+
+## Follow-up with the final flip layer
+
+The follow-up uses the same Surface Code setting and round convention as Package B at distance 7 and data-flip probability 0.03. There are seven noisy check rounds, with one additional data-flip layer before the perfect final syndrome. The evaluation uses a separate stream from the Package B scan. A 4,000-shot replay of Package B's first evaluation chunk at the same setting reproduced all failure counts and paired disagreements for hard, `mi2`, and continuous readout.
+
+```text
+python experiments/calibrated_readout.py --code surface --decoder matching --distance 7 --noise 0.03 --bits 2 --final-flip --chunks 30 --workers 8 --out surface-d7-p030-b2-final-flip.json
+```
+
+All arms used the same 120,000 shots. Each quantized arm below uses three stored bits, including one sign bit. The [full result file](../results/member-a/surface-d7-p030-b2-final-flip.json) records all nine arms, the seed, and package versions.
+
+| Readout | Reliability levels | Failures | Logical error rate | Ratio to continuous, paired 95% interval |
+|---|---:|---:|---:|---:|
+| Continuous | Continuous | 5,016 | 4.180% | 1.0000 |
+| Legacy uniform (`ur2`) | 3 | 8,933 | 7.444% | 1.7809 [1.7376, 1.8252] |
+| Same bins with calibrated weights (`uc2`) | 3 | 6,493 | 5.411% | 1.2945 [1.2672, 1.3224] |
+| Calibrated uniform magnitude (`us2`) | 4 | 5,210 | 4.342% | 1.0387 [1.0233, 1.0542] |
+| Calibrated MI-optimized magnitude (`mi2`) | 4 | 5,261 | 4.384% | 1.0488 [1.0330, 1.0650] |
+
+Calibrating the legacy bins lowered the error rate by 2.033 percentage points, with a paired 95% interval of [1.897, 2.170]. On the full probability grid, replacing representative weights in `pz2` with calibrated weights in `pc2` lowered it by 1.582 percentage points, with an interval of [1.464, 1.699]. For the calibrated magnitude quantizers, the difference `us2 − mi2` was −0.043 percentage points, with an interval of [−0.095, +0.010]. Both magnitude quantizers have point estimates within 5% of continuous readout. Both intervals cross the 1.05 ratio target, so two reliability bits remain unresolved at this setting under the proposal criterion.
+
+For follow-up runs, use the same `Readout` object for a given arm and noise setting across both decoders. Compare `us2` and `mi2` for the placement question, and `ur2` and `uc2` for the calibration question. For comparisons against exact trellis decoding, use a calibrated arm or continuous readout as the exact reference.
