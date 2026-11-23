@@ -1,0 +1,11 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,backend
+1.25,1000,812,40661,0.812,0.06776833333333333,44.815,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+1.5,1000,633,28625,0.633,0.04770833333333333,38.544,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+1.75,1000,397,16129,0.397,0.02688166666666667,29.055,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+2.0,1000,246,9521,0.246,0.015868333333333335,22.222,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+2.25,2000,210,7744,0.105,0.0064533333333333335,15.026,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+2.5,4000,159,5537,0.03975,0.0023070833333333333,10.40325,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+2.75,12000,166,5652,0.013833333333333333,0.000785,7.954,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+3.0,30000,152,4765,0.005066666666666666,0.00026472222222222224,6.4133,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+3.25,60000,92,3192,0.0015333333333333334,8.866666666666666e-05,5.376966666666666,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A
+3.5,60000,29,755,0.00048333333333333334,2.0972222222222223e-05,4.70515,legacy_round|3b|exact|spa|A,E1,3,legacy_round,A

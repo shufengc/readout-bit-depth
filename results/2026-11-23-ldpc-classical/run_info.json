@@ -1,0 +1,9 @@
+{
+  "H": "feasibility/readout-bit-depth/parity-check.csv",
+  "rate": 0.5,
+  "target_bler": 0.01,
+  "target_errors": 150,
+  "max_frames": 60000,
+  "max_iter": 50,
+  "codeword": "all-zero"
+}

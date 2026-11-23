@@ -1,0 +1,9 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,decoder,llr_mode
+1.5,1000,649,32130,0.649,0.05355,39.15,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint
+1.75,1000,433,19173,0.433,0.031955,31.069,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint
+2.0,1000,289,11274,0.289,0.01879,24.557,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint
+2.25,2000,268,10489,0.134,0.008740833333333333,16.909,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint
+2.5,3000,171,5856,0.057,0.0032533333333333333,11.773666666666667,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint
+2.75,10000,156,4987,0.0156,0.0008311666666666667,8.4881,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint
+3.0,42000,153,4533,0.003642857142857143,0.0001798809523809524,6.673452380952381,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint
+3.25,60000,44,1261,0.0007333333333333333,3.502777777777778e-05,5.512766666666667,mi_opt|2b|midpoint|nms,E2,2,mi_opt,nms,midpoint

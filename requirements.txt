@@ -1,6 +1,7 @@
 ldpc==2.4.1
 matplotlib==3.11.2
 numpy==2.5.4
+pandas==3.0.5
 PyMatching==2.4.0
 scipy==1.18.1
 sinter==1.16.0

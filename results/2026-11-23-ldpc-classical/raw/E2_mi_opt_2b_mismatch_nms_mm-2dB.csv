@@ -1,0 +1,9 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,decoder,llr_mode,mismatch_db
+1.5,1000,670,33335,0.67,0.055558333333333335,39.413,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0
+1.75,1000,442,19544,0.442,0.032573333333333336,31.019,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0
+2.0,1000,284,11218,0.284,0.018696666666666667,24.34,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0
+2.25,2000,277,10482,0.1385,0.008735,16.851,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0
+2.5,3000,158,5559,0.05266666666666667,0.003088333333333333,11.824666666666667,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0
+2.75,11000,163,5359,0.014818181818181819,0.000811969696969697,8.49,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0
+3.0,34000,152,4724,0.004470588235294118,0.0002315686274509804,6.6871470588235296,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0
+3.25,60000,42,1106,0.0007,3.072222222222222e-05,5.515116666666667,mi_opt|2b|mismatch|nms|mm-2dB,E2,2,mi_opt,nms,mismatch,-2.0

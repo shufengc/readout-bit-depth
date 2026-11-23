@@ -1,0 +1,138 @@
+{
+  "code": "LDPC (600,300) HW4",
+  "decoder": "spa",
+  "ebn0_db": 2.5,
+  "sigma": 0.7498942093324559,
+  "reliability_bits": 2,
+  "stored_bits": 3,
+  "frames": 60000,
+  "seed": 20261119,
+  "seconds": 586.1563985347748,
+  "arms": {
+    "hard": {
+      "failures": 46859,
+      "block_error_rate": 0.7809833333333334,
+      "mi": 0.5596024736262618,
+      "levels": 1,
+      "stored_bits": 1
+    },
+    "cont": {
+      "failures": 300,
+      "block_error_rate": 0.005,
+      "mi": 0.6817497705610879,
+      "levels": null,
+      "stored_bits": null
+    },
+    "ur2": {
+      "failures": 2609,
+      "block_error_rate": 0.04348333333333333,
+      "mi": 0.6584749304923748,
+      "levels": 3,
+      "stored_bits": 3
+    },
+    "uc2": {
+      "failures": 2336,
+      "block_error_rate": 0.038933333333333334,
+      "mi": 0.6584749304923748,
+      "levels": 3,
+      "stored_bits": 3
+    },
+    "pg2": {
+      "failures": 23818,
+      "block_error_rate": 0.3969666666666667,
+      "mi": 0.6672639221510888,
+      "levels": 4,
+      "stored_bits": 3
+    },
+    "pz2": {
+      "failures": 1265,
+      "block_error_rate": 0.021083333333333332,
+      "mi": 0.6672639221510888,
+      "levels": 4,
+      "stored_bits": 3
+    },
+    "pc2": {
+      "failures": 1247,
+      "block_error_rate": 0.020783333333333334,
+      "mi": 0.6672639221510888,
+      "levels": 4,
+      "stored_bits": 3
+    },
+    "us2": {
+      "failures": 618,
+      "block_error_rate": 0.0103,
+      "mi": 0.6737696851163937,
+      "levels": 4,
+      "stored_bits": 3
+    },
+    "mi2": {
+      "failures": 582,
+      "block_error_rate": 0.0097,
+      "mi": 0.6743568952120014,
+      "levels": 4,
+      "stored_bits": 3
+    }
+  },
+  "contrasts": {
+    "legacy_calibration": {
+      "left": "ur2",
+      "right": "uc2",
+      "difference": 0.00455,
+      "standard_error": 0.0005363865340301608,
+      "left_only_fails": 655,
+      "right_only_fails": 382,
+      "normal_95": [
+        0.0034986823933008853,
+        0.005601317606699115
+      ]
+    },
+    "released_grid_calibration": {
+      "left": "pz2",
+      "right": "pc2",
+      "difference": 0.0003,
+      "standard_error": 0.0003681766635129874,
+      "left_only_fails": 253,
+      "right_only_fails": 235,
+      "normal_95": [
+        -0.00042162626048545534,
+        0.0010216262604854553
+      ]
+    },
+    "domain_and_scale": {
+      "left": "pc2",
+      "right": "us2",
+      "difference": 0.010483333333333334,
+      "standard_error": 0.0005012223900218936,
+      "left_only_fails": 770,
+      "right_only_fails": 141,
+      "normal_95": [
+        0.009500937448890422,
+        0.011465729217776246
+      ]
+    },
+    "level_placement": {
+      "left": "us2",
+      "right": "mi2",
+      "difference": 0.0006,
+      "standard_error": 0.00036131642026837856,
+      "left_only_fails": 253,
+      "right_only_fails": 217,
+      "normal_95": [
+        -0.00010818018372602206,
+        0.001308180183726022
+      ]
+    },
+    "residual": {
+      "left": "mi2",
+      "right": "cont",
+      "difference": 0.0047,
+      "standard_error": 0.00034827934190818726,
+      "left_only_fails": 360,
+      "right_only_fails": 78,
+      "normal_95": [
+        0.004017372489859953,
+        0.0053826275101400475
+      ]
+    }
+  }
+}
