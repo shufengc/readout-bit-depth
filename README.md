@@ -8,13 +8,16 @@ Final project for ELEN E6887, Classical and Quantum Error Correction Codes, Fall
 |---|---|
 | `feasibility/readout-bit-depth/` | The prototype as run on 2026-11-02, with its saved results and 84 passing checks. The code now takes the round convention, output folders and worker count from environment variables, and its defaults reproduce the saved results |
 | `experiments/distance_scaling.py` | Repetition memory with exact ML at d = 3 to 11: MI-optimal and Bhattacharyya-optimal quantizers and a scan of the 1-bit threshold |
+| `experiments/surface_distance_scaling.py` | Surface code with matching at d = 5 to 11: MI-optimal quantizers with 1 to 4 reliability bits against continuous readout |
 | `experiments/calibrated_readout.py` | Paired comparison of calibrated quantizers at a selected bit depth and noise setting |
 | `experiments/compare_results.py` | Compares two `results.json` files, number by number or by headline quantities |
-| `tests/` | Round convention and readout calibration tests, `pytest` from the repository root |
+| `tests/` | Round convention, readout calibration and surface scan tests, `pytest` from the repository root |
 | `results/2026-11-12-baseline-repro/` | The 2026-11-02 baseline rerun on Linux, with the comparison against the saved numbers |
 | `results/2026-11-12-final-flip/` | The full pipeline with a flip layer before the perfect final round, with the comparison against the baseline |
 | `results/2026-11-12-distance-scaling/` | Output of `experiments/distance_scaling.py` |
+| `results/2026-11-19-surface-distance-scaling/` | Output of `experiments/surface_distance_scaling.py`, with `ratios.csv` for plots across codes |
 | `docs/results-2026-11-12.md` | What the three runs of 2026-11-12 show |
+| `docs/package-b-surface.md` | Package B: the surface code pieces, the distance scan of 2026-11-19 and its findings |
 | `docs/review/2026-11-04-calibration/` | Review of the uniform truncation baseline against arXiv 2411.16228, with paired diagnostics |
 | `docs/spec-m1-baseline.md` | Milestone 1: audit, packaging, tests and reproduction of the baseline |
 | `docs/spec-m2-comparison.md` | Milestone 2: calibrated comparison of quantizers at equal storage |
@@ -59,6 +62,7 @@ The pipeline takes about 25 minutes on a 20-thread WSL machine with 8 GB. The di
 | Baseline reproduction on Linux | Done, 2026-11-12. Every surface and repetition failure count is identical |
 | Round convention | Done, 2026-11-12. Ratios to continuous readout are unchanged within errors |
 | Distance scan, MI against Bhattacharyya | Done, 2026-11-12 |
+| Distance scan on the surface code | Saved. Under the paired 95 percent interval rule, two reliability bits meet the 5 percent target at d = 5, remain unresolved at d = 7, and exceed it at d = 9 and 11 |
 | Milestone 1, audit and packaging | Specified. The run script, output folders and round convention tests are in place |
 | Milestone 2, calibrated comparison | Specified |
 | Milestone 3, readout with T1 decay | Planned |
