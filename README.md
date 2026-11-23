@@ -22,6 +22,14 @@ Final project for ELEN E6887, Classical and Quantum Error Correction Codes, Fall
 | `docs/spec-m1-baseline.md` | Milestone 1: audit, packaging, tests and reproduction of the baseline |
 | `docs/spec-m2-comparison.md` | Milestone 2: calibrated comparison of quantizers at equal storage |
 | `docs/member-a-readout.md` | Shared Gaussian readout tables, validation and handoff to the decoder experiments |
+| `experiments/classical_ldpc/` | Package D library: LDPC codes, BI-AWGN quantizers, batched BP decoders, sweeps |
+| `experiments/ldpc_bit_depth.py` | LDPC (600, 300) with BP: Eb/N0 at BLER 1e-2 against stored bits, LLR calibration variants and decoder algorithms |
+| `experiments/ldpc_paired_decomposition.py` | Package A's quantizer arms and contrasts on the LDPC code, paired frames |
+| `experiments/ldpc_length_scan.py` | LDPC block lengths 150 to 2400: ratio to continuous readout and equivalent SNR loss |
+| `experiments/surface_equivalent_noise.py` | Package B's distance slopes read as an equivalent increase of physical noise |
+| `experiments/ldpc_paired_check.py`, `experiments/ldpc_figures.py` | Paired re-check of small LLR effects; package D figures |
+| `docs/package-d-ldpc.md` | Package D: the classical LDPC counterpart, its decomposition and block-length scan, and findings |
+| `results/2026-11-23-ldpc-classical/` | Package D outputs: sweeps, paired decompositions, block-length scan, PEG matrices and figures |
 | `PLAN.md` | Research question, experiment sequence, repository layout and work packages |
 | `requirements.txt` | Pinned Python packages |
 

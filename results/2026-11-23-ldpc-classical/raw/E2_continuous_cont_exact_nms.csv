@@ -1,0 +1,9 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,decoder,llr_mode
+1.0,1000,711,38668,0.711,0.06444666666666667,41.064,continuous|cont|exact|nms,E2,,continuous,nms,exact
+1.25,1000,515,25020,0.515,0.0417,34.028,continuous|cont|exact|nms,E2,,continuous,nms,exact
+1.5,1000,346,14991,0.346,0.024985,27.239,continuous|cont|exact|nms,E2,,continuous,nms,exact
+1.75,1000,159,6499,0.159,0.010831666666666667,18.656,continuous|cont|exact|nms,E2,,continuous,nms,exact
+2.0,3000,182,6938,0.06066666666666667,0.0038544444444444446,12.708333333333334,continuous|cont|exact|nms,E2,,continuous,nms,exact
+2.25,10000,163,5907,0.0163,0.0009845,9.0229,continuous|cont|exact|nms,E2,,continuous,nms,exact
+2.5,38000,153,5094,0.004026315789473684,0.00022342105263157896,6.997052631578947,continuous|cont|exact|nms,E2,,continuous,nms,exact
+2.75,60000,50,1523,0.0008333333333333334,4.2305555555555555e-05,5.751166666666666,continuous|cont|exact|nms,E2,,continuous,nms,exact

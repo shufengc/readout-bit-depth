@@ -1,0 +1,10 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,backend
+1.25,1000,604,30418,0.604,0.05069666666666667,37.055,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+1.5,1000,412,18574,0.412,0.030956666666666667,29.408,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+1.75,1000,242,10337,0.242,0.01722833333333333,22.061,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+2.0,2000,238,9005,0.119,0.007504166666666667,15.687,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+2.25,4000,193,7022,0.04825,0.0029258333333333332,11.1705,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+2.5,8000,158,5634,0.01975,0.00117375,8.52825,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+2.75,19000,152,4565,0.008,0.0004004385964912281,6.805105263157895,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+3.0,60000,142,4196,0.0023666666666666667,0.00011655555555555555,5.60265,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A
+3.25,60000,48,1462,0.0008,4.061111111111111e-05,4.831716666666667,uniform_p|3b|exact|spa|A,E1,3,uniform_p,A

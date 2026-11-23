@@ -1,0 +1,10 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,decoder,llr_mode,llr_scale
+1.0,1000,788,48907,0.788,0.08151166666666666,43.51,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+1.25,1000,625,34752,0.625,0.05792,38.076,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+1.5,1000,446,22893,0.446,0.038155,31.007,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+1.75,1000,252,12034,0.252,0.020056666666666667,23.106,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+2.0,2000,239,10633,0.1195,0.008860833333333333,15.978,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+2.25,4000,189,7598,0.04725,0.0031658333333333334,10.9575,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+2.5,11000,160,6292,0.014545454545454545,0.0009533333333333334,8.008636363636363,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+2.75,33000,150,4985,0.004545454545454545,0.00025176767676767675,6.258060606060606,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
+3.0,60000,45,1301,0.00075,3.613888888888889e-05,5.143583333333333,continuous|cont|scaled|spa|x2,E2,,continuous,spa,scaled,2.0
