@@ -2,18 +2,21 @@
 
 import argparse
 from dataclasses import asdict
-from functools import partial
 import hashlib
 from importlib.metadata import version
 import json
+import math
 from multiprocessing import Pool
 from pathlib import Path
+import platform
 import subprocess
 from time import perf_counter
 
 import numpy as np
 
 import calibrated_readout as A
+from paired_stats import classify, ratio_stats
+from surface_grid_validation import validate_chunk, validate_environment
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "results/2026-11-23-surface-calibrated"
@@ -54,22 +57,56 @@ def cell_name(d, p):
     return f"surface-d{d}-p{round(1000*p):03d}"
 
 
+def checked_chunk(path, d, p, chunk, arms):
+    part = json.loads(path.read_text())
+    validate_chunk(part, d=d, p=p, chunk=chunk,
+                   arm_order=[a.name for a in arms],
+                   seed=[A.ROOT_SEED, 1, d, NOISE.index(p), chunk], shots=CHUNK)
+    return part
+
+
+def validate_protocol(manifest):
+    expected = {"distances": list(DISTANCES), "noise": list(NOISE),
+                "reliability_bits": list(BITS), "chunk_size": CHUNK,
+                "chunks_per_cell": CHUNKS, "shots_per_cell": CHUNK * CHUNKS,
+                "final_flip": True, "seed_root": A.ROOT_SEED,
+                "seed_format": "[root, 1, distance, noise_index, chunk]"}
+    for key, value in expected.items():
+        if manifest.get(key) != value:
+            raise ValueError(f"Manifest {key} differs from this experiment")
+
+
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save_analysis_manifest(out, cells):
+    paths = [Path(__file__), ROOT / "experiments/paired_stats.py",
+             ROOT / "experiments/surface_grid_validation.py"]
+    data = {"sampling_manifest_sha256": file_hash(out / "manifest.json"),
+            "analysis_source_sha256": {str(p.relative_to(ROOT)): file_hash(p) for p in paths},
+            "summary_sha256": {f"{cell_name(d, p)}.json": file_hash(out / f"{cell_name(d, p)}.json")
+                               for d, p in cells},
+            "python_version": platform.python_version(),
+            "validation": "All chunks checked for cell, seed, arm order and valid paired counts"}
+    write_json(out / "analysis_manifest.json", data)
+
+
 def summarize(out, d, p, arms):
     name = cell_name(d, p)
-    parts = [json.loads((out / "chunks" / name / f"{c:03d}.json").read_text()) for c in range(CHUNKS)]
+    parts = [checked_chunk(out / "chunks" / name / f"{c:03d}.json", d, p, c, arms)
+             for c in range(CHUNKS)]
     tally = A.C.merge([A.C.tally_from_json(part["paired_tally"]) for part in parts])
     names = [a.name for a in arms]
     ic = names.index("cont")
     rows = {}
     for i, arm in enumerate(arms):
         k, kc = int(tally["k"][i]), int(tally["k"][ic])
-        ratio, interval = None, None
-        if k and kc:
-            ratio = k / kc
-            half = A.Z95 * np.sqrt(tally["x"][i, ic] / (k * kc))
-            interval = [ratio * np.exp(-half), ratio * np.exp(half)]
-        status = "unresolved" if interval is None else (
-            "within" if interval[1] <= 1.05 else "beyond" if interval[0] > 1.05 else "unresolved")
+        stats = ratio_stats(tally["n"], k, kc, tally["x"][i, ic], identical=i == ic)
+        ratio = stats["ratio"] if math.isfinite(stats["ratio"]) else None
+        interval = ([stats["lower_95"], stats["upper_95"]]
+                    if math.isfinite(stats["lower_95"]) else None)
+        status = classify(stats["lower_95"], stats["upper_95"])
         rows[arm.name] = {**asdict(arm), "stored_bits": arm.stored_bits, "levels": arm.levels,
                           "failures": k, "logical_error_rate": k / tally["n"],
                           "wilson_95": A.wilson_interval(k, tally["n"]),
@@ -95,9 +132,9 @@ def summarize(out, d, p, arms):
         first = A.C.merge([A.C.tally_from_json(part["paired_tally"]) for part in parts[:30]])
         indices = [names.index(n) for n in reference["arm_order"]]
         ref = A.C.tally_from_json(reference["paired_tally"])
-        assert first["n"] == ref["n"]
-        assert np.array_equal(first["k"][indices], ref["k"])
-        assert np.array_equal(first["x"][np.ix_(indices, indices)], ref["x"])
+        if (first["n"] != ref["n"] or not np.array_equal(first["k"][indices], ref["k"])
+                or not np.array_equal(first["x"][np.ix_(indices, indices)], ref["x"])):
+            raise ValueError("Anchor replay differs from its saved paired counts")
         result["anchor_replay_120000"] = "identical counts and paired discordance"
     write_json(out / f"{name}.json", result)
 
@@ -126,7 +163,8 @@ def main():
                     "shots_per_cell": CHUNK * CHUNKS, "workers": args.workers, "final_flip": True,
                     "seed_root": A.ROOT_SEED, "seed_format": "[root, 1, distance, noise_index, chunk]",
                     "pilot": timings, "projected_wall_seconds": projection,
-                    "versions": {n: version(n) for n in ("numpy", "scipy", "pymatching", "ldpc")}}
+                    "versions": {n: version(n) for n in ("numpy", "scipy", "pymatching", "ldpc")},
+                    "python_version": platform.python_version()}
         path = out / "manifest.json"
         if path.exists():
             raise FileExistsError("Manifest exists; preserve the declared experiment and use run or summarize")
@@ -134,7 +172,15 @@ def main():
         print(f"Pilot complete; projected run {projection/60:.1f} minutes on {args.workers} workers", flush=True)
         return
     manifest = json.loads((out / "manifest.json").read_text())
-    if hashes != manifest["source_sha256"]:
+    validate_protocol(manifest)
+    validate_environment(manifest, {n: version(n) for n in ("numpy", "scipy", "pymatching", "ldpc")})
+    if manifest.get("python_version", platform.python_version()) != platform.python_version():
+        raise ValueError("Python version differs from the declared run environment")
+    # Analysis can change without rerunning fixed samples. Decoder sources must still agree.
+    sampling_hashes = {k: v for k, v in hashes.items() if k != "experiments/surface_calibrated_grid.py"}
+    declared_sampling = {k: v for k, v in manifest["source_sha256"].items()
+                         if k != "experiments/surface_calibrated_grid.py"}
+    if sampling_hashes != declared_sampling or (args.action == "run" and hashes != manifest["source_sha256"]):
         raise ValueError("Sampling source changed after the pilot")
     if args.workers != manifest["workers"]:
         raise ValueError("Use the declared worker count")
@@ -147,14 +193,14 @@ def main():
                 for chunk in range(CHUNKS):
                     path = out / "chunks" / name / f"{chunk:03d}.json"
                     if path.exists():
-                        saved = json.loads(path.read_text())
-                        assert saved["seed"] == [A.ROOT_SEED, 1, d, NOISE.index(p), chunk]
-                        assert saved["arm_order"] == [a.name for a in arms[p]]
-                        assert saved["paired_tally"]["n"] == CHUNK
+                        checked_chunk(path, d, p, chunk, arms[p])
                     else:
                         jobs.append((d, p, chunk, arms[p], False))
                 completed = CHUNKS - len(jobs)
                 for result in pool.imap_unordered(task, jobs, chunksize=1):
+                    validate_chunk(result, d=d, p=p, chunk=result["chunk"],
+                                   arm_order=[a.name for a in arms[p]],
+                                   seed=[A.ROOT_SEED, 1, d, NOISE.index(p), result["chunk"]], shots=CHUNK)
                     write_json(out / "chunks" / name / f"{result['chunk']:03d}.json", result)
                     completed += 1
                     if completed % 10 == 0:
@@ -164,6 +210,7 @@ def main():
     else:
         for d, p in cells:
             summarize(out, d, p, arms[p])
+    save_analysis_manifest(out, cells)
 
 
 if __name__ == "__main__":
