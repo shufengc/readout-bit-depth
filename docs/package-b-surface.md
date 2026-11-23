@@ -58,7 +58,7 @@ The earlier summary described a fitted crossing near d = 7. That crossing does n
 
 ## Reproduction
 
-`experiments/surface_distance_scaling.py` generates and summarizes the saved scan. Its original CSV and figures report one standard error. They do not contain the log-ratio intervals above.
+`experiments/surface_distance_scaling.py` generates and summarizes the saved scan. Its CSV now includes paired 95 percent ratio intervals and the target classification. The ratio figures use these intervals. Slope plots retain two-standard-error bars, as labeled.
 
 For quantized failures `ka`, continuous failures `kc`, and the count `x` of shots where their failure indicators differ:
 
@@ -77,7 +77,7 @@ RBD_WORKERS=6 python experiments/surface_distance_scaling.py check
 python experiments/surface_distance_scaling.py analyze
 ```
 
-`analyze` regenerates the original summaries and figures from saved counts. A new simulation uses the `run` command and writes new outputs.
+`analyze` regenerates summaries and figures from saved counts. A new simulation uses the `run` command and writes new outputs.
 
 ## Remaining work
 

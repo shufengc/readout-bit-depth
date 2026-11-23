@@ -39,6 +39,7 @@ sys.path.insert(0, os.path.join(ROOT, "feasibility", "readout-bit-depth"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import distance_scaling as DS
+from paired_stats import ratio_stats, classify
 
 SEED = 20261121
 STREAM_EVAL, STREAM_TIMING, STREAM_CHECK, STREAM_TEST = 1, 7, 8, 9
@@ -311,8 +312,10 @@ def analyze(out):
             for j, a in enumerate(arms):
                 p_l, se = C.rate(t, j)
                 r, rse = DS.ratio(t, j, ic)
+                interval = ratio_stats(t['n'], t['k'][j], t['k'][ic], t['x'][j, ic], identical=j == ic)
                 good = np.isfinite(r) and r > 0
                 rows[a["name"]] = {"k": int(t["k"][j]), "p_l": p_l, "se": se, "ratio": r, "ratio_se": rse,
+                                   "ratio_lower_95": interval['lower_95'], "ratio_upper_95": interval['upper_95'],
                                    "ln_ratio": float(np.log(r)) if good else np.nan,
                                    "ln_ratio_se": rse / r if good else np.nan}
             need = {}
@@ -320,8 +323,7 @@ def analyze(out):
                 cls = []
                 for b in bits:
                     rr = rows[f"mi{b}"]
-                    lo, hi = rr["ratio"] - 1.96 * rr["ratio_se"], rr["ratio"] + 1.96 * rr["ratio_se"]
-                    cls.append("within" if hi <= tol else ("beyond" if lo > tol else "unresolved"))
+                    cls.append(classify(rr['ratio_lower_95'], rr['ratio_upper_95'], tol))
                 needed = next((b for i, b in enumerate(bits) if all(c == "within" for c in cls[i:])), None)
                 point = next((b for b in bits if rows[f"mi{b}"]["ratio"] <= tol), None)
                 need[str(tol)] = {"classes": cls, "bits_needed": needed, "point_estimate": point}
@@ -366,14 +368,16 @@ def analyze(out):
 
 def write_csv(summary, out):
     """One row per setting, distance and arm, for plots that put another code beside the surface code."""
-    rows = ["setting,p,d,shots,arm,reliability_bits,p_l,p_l_se,ratio_to_cont,ratio_se"]
+    rows = ["setting,p,d,shots,arm,reliability_bits,p_l,p_l_se,ratio_to_cont,ratio_se,ratio_lower_95,ratio_upper_95,classification_1p05"]
     for s in summary["settings"]:
         bits = {a["name"]: a["bits"] for a in s["arms"]}
         for cell in s["cells"]:
             for name, r in cell["arms"].items():
                 b = "" if name == "cont" else bits[name]
                 rows.append(f"{s['name']},{s['p']},{cell['d']},{cell['shots']},{name},{b},"
-                            f"{r['p_l']:.6f},{r['se']:.6f},{r['ratio']:.4f},{r['ratio_se']:.4f}")
+                            f"{r['p_l']:.6f},{r['se']:.6f},{r['ratio']:.4f},{r['ratio_se']:.4f},"
+                            f"{r['ratio_lower_95']:.6f},{r['ratio_upper_95']:.6f},"
+                            f"{classify(r['ratio_lower_95'], r['ratio_upper_95'])}")
     with open(os.path.join(out, "ratios.csv"), "w") as fh:
         fh.write("\n".join(rows) + "\n")
 
@@ -482,11 +486,12 @@ def draw(summary, out):
             if name == "cont":
                 continue
             r = np.array([c["arms"][name]["ratio"] for c in s["cells"]])
-            e = np.array([c["arms"][name]["ratio_se"] for c in s["cells"]])
+            lower = np.array([c["arms"][name]["ratio_lower_95"] for c in s["cells"]])
+            upper = np.array([c["arms"][name]["ratio_upper_95"] for c in s["cells"]])
             y = np.where(r > 1, r - 1, np.nan)
-            lo = np.minimum(2 * e, 0.999 * y)
+            lo = np.minimum(r - lower, 0.999 * y)
             color = INK if name == "hard" else RAMP[arm["bits"]]
-            a.errorbar(ds, y, yerr=[lo, 2 * e], color=color, marker=MARK[name], ms=6, lw=1.8, capsize=2,
+            a.errorbar(ds, y, yerr=[lo, upper - r], color=color, marker=MARK[name], ms=6, lw=1.8, capsize=2,
                        mec="white", mew=0.8, label="hard" if name == "hard" else f"{arm['bits']} bit" + "s" * (arm["bits"] > 1))
         a.axhline(0.05, color=MUTED, ls=":", lw=1)
         a.text(ds[-1] + 0.25, 0.05, "1.05", color=MUTED, va="center", fontsize=9)
@@ -495,7 +500,7 @@ def draw(summary, out):
         a.set_xlim(ds[0] - 0.5, ds[-1] + 0.9)
         a.set_xticks(ds)
         a.set_xlabel("distance d")
-        a.set_ylabel("$P_L(b)/P_L$(cont) - 1, 2 SE bars")
+        a.set_ylabel("$P_L(b)/P_L$(cont) - 1, paired 95% intervals")
         a.set_title(f"({'ab'[col]}) Penalty against distance, surface code, p = {s['p']}", fontsize=11, pad=26)
         a.grid(alpha=0.25, which="both")
         a.legend(frameon=False, fontsize=8.5, ncol=5, loc="lower center", bbox_to_anchor=(0.5, 1.0))
