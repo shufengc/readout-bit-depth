@@ -17,6 +17,7 @@ ln BLER(cont) per dB, which converts a ratio into an equivalent SNR loss:
 import time
 import os
 import sys
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "feasibility", "readout-bit-depth"))
@@ -33,6 +34,7 @@ import readout_quantization as RQ
 from classical_ldpc import channel as ch
 from classical_ldpc import codes as lc
 from classical_ldpc.decoders import LDPCDecoder
+from paired_stats import ratio_stats
 
 NS = [150, 300, 600, 1200, 2400]
 EBN0 = [1.75, 2.0]
@@ -85,18 +87,96 @@ def cell(args):
         f = F[k]
         nf = len(f)
         p, pc = f.mean(), fc.mean()
-        ratio = p / pc if pc > 0 else np.nan
-        # paired delta-method SE of the ratio
         a = int((f & ~fc).sum()); b_ = int((~f & fc).sum())
-        var = ((a + b_) / nf - (p - pc) ** 2) / nf
-        se = np.sqrt(var) / pc if pc > 0 else np.nan
+        statistics = ratio_stats(nf, int(f.sum()), int(fc.sum()), a + b_, identical=k == 'cont')
         rows.append(dict(n=n, code=src, girth=lc.girth(H) if k == "cont" else None, ebn0_db=e,
                          frames=nf, arm=k,
                          reliability_bits=(None if k == "cont" else int(k[2:])),
-                         failures=int(f.sum()), bler=p, ratio_to_cont=ratio, ratio_se=se,
+                         failures=int(f.sum()), bler=p, ratio_to_cont=statistics['ratio'], ratio_se=statistics['se'],
+                         ratio_lower_95=statistics['lower_95'], ratio_upper_95=statistics['upper_95'],
+                         continuous_failures=int(fc.sum()), only_quantized_fails=a, only_continuous_fails=b_,
+                         both_fail=int((f & fc).sum()), pair_counts_source='observed',
                          seconds=time.time() - t0))
     print(f"n={n} Eb/N0={e} frames={frames} cont errors={int(fc.sum())} {time.time() - t0:.0f}s", flush=True)
     return rows
+
+
+def restore_paired_counts(df):
+    """Recover legacy discordance from its saved difference SE, with integer checks."""
+    rows = []
+    for _, r in df.iterrows():
+        row = r.to_dict()
+        continuous = df[(df.n == r.n) & (df.ebn0_db == r.ebn0_db) & (df.arm == 'cont')].iloc[0]
+        nf, ka, kc = int(r.frames), int(r.failures), int(continuous.failures)
+        if int(continuous.frames) != nf:
+            raise ValueError('Paired arms have different sample counts')
+        if 'only_quantized_fails' not in row or pd.isna(row['only_quantized_fails']):
+            x_float = (float(r.ratio_se) * kc) ** 2 + (ka - kc) ** 2 / nf
+            x = int(round(x_float))
+            if abs(x_float - x) > 1e-5:
+                raise ValueError('Legacy precision does not identify an integer discordance')
+            ratio_stats(nf, ka, kc, x)
+            row.update(only_quantized_fails=(x + ka - kc) // 2,
+                       only_continuous_fails=(x - ka + kc) // 2,
+                       both_fail=(ka + kc - x) // 2, pair_counts_source='legacy_difference_se',
+                       legacy_ratio_se=float(r.ratio_se))
+        else:
+            x = int(row['only_quantized_fails'] + row['only_continuous_fails'])
+            if ka != int(row['both_fail'] + row['only_quantized_fails']) or kc != int(row['both_fail'] + row['only_continuous_fails']):
+                raise ValueError('Stored paired counts disagree with failure totals')
+        statistics = ratio_stats(nf, ka, kc, x, identical=r.arm == 'cont')
+        target_hit = kc >= TARGET_CONT_ERRORS
+        cap_hit = nf * int(r.n) >= MAX_BITS
+        stop_reason = ('error_target_and_bit_cap' if target_hit and cap_hit else
+                       'error_target' if target_hit else 'bit_cap' if cap_hit else 'unknown')
+        row.update(continuous_failures=kc, ratio_to_cont=statistics['ratio'], ratio_se=statistics['se'],
+                   ratio_lower_95=statistics['lower_95'], ratio_upper_95=statistics['upper_95'],
+                   stop_reason=stop_reason, interval_method='paired_delta_approximate')
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def loss_estimate(counts, frames, delta_db):
+    """Estimate weighted log ratio and slope from paired tables at two SNRs.
+
+    Last dimensions are SNR and [neither, quantized only, continuous only, both].
+    Leading dimensions can index bootstrap draws.
+    """
+    counts = np.asarray(counts, dtype=float)
+    ka = counts[..., 1] + counts[..., 3]
+    kc = counts[..., 2] + counts[..., 3]
+    x = counts[..., 1] + counts[..., 2]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        variances = x / (ka * kc)
+        inverse = 1 / np.maximum(variances, 1e-30)
+        weights = inverse / inverse.sum(axis=-1, keepdims=True)
+        mean = (weights * np.log(ka / kc)).sum(axis=-1)
+        mean_se = np.sqrt((weights ** 2 * variances).sum(axis=-1))
+        pc = kc / np.asarray(frames)
+        slope = np.log(pc[..., 0] / pc[..., 1]) / delta_db
+        loss = mean / slope
+    valid = ((ka > 0) & (kc > 0) & (x > 0)).all(axis=-1)
+    mean, mean_se, loss = (np.where(valid, value, np.nan) for value in (mean, mean_se, loss))
+    return mean, mean_se, slope, loss
+
+
+def loss_bootstrap(tables, frames, delta_db, seed, draws=10000):
+    """Resample paired cells, jointly recomputing ratios, weights and SNR slopes."""
+    rng = np.random.default_rng(seed)
+    samples = np.stack([rng.multinomial(int(n), table / n, size=draws)
+                        for table, n in zip(tables, frames)], axis=1)
+    _, _, slopes, losses = loss_estimate(samples, frames, delta_db)
+    valid = np.isfinite(losses) & (slopes > 0)
+    fraction = float(valid.mean())
+    if fraction < 0.99:
+        finite_slopes = slopes[np.isfinite(slopes)]
+        return dict(equivalent_loss_db_se=np.nan, equivalent_loss_db_lower_95=np.nan,
+                    equivalent_loss_db_upper_95=np.nan, bootstrap_valid_fraction=fraction,
+                    bler_cont_slope_se=float(np.std(finite_slopes, ddof=1)) if len(finite_slopes) > 1 else np.nan)
+    lo, hi = np.quantile(losses[valid], [0.025, 0.975])
+    return dict(equivalent_loss_db_se=float(np.std(losses[valid], ddof=1)),
+                equivalent_loss_db_lower_95=float(lo), equivalent_loss_db_upper_95=float(hi),
+                bootstrap_valid_fraction=fraction, bler_cont_slope_se=float(np.std(slopes[valid], ddof=1)))
 
 
 def analyze(df):
@@ -105,21 +185,20 @@ def analyze(df):
     for n, g in df.groupby("n"):
         c = g[g.arm == "cont"].sort_values("ebn0_db")
         e0, e1 = c.ebn0_db.values
-        slope = -(np.log(c.bler.values[1]) - np.log(c.bler.values[0])) / (e1 - e0)  # nats per dB
         for k in ARMS[:-1]:
             r = g[g.arm == k].sort_values("ebn0_db")
-            # geometric-mean Eb/N0 point: average the two ln ratios
-            lr = np.log(r.ratio_to_cont.values)
-            lr_se = r.ratio_se.values / r.ratio_to_cont.values
-            w = 1 / lr_se ** 2
-            lrm = np.sum(w * lr) / np.sum(w)
-            lrm_se = 1 / np.sqrt(np.sum(w))
+            frames = r.frames.to_numpy(dtype=int)
+            tables = np.array([[int(v.frames - v.only_quantized_fails - v.only_continuous_fails - v.both_fail),
+                                int(v.only_quantized_fails), int(v.only_continuous_fails), int(v.both_fail)]
+                               for v in r.itertuples()])
+            lrm, lrm_se, slope, loss = loss_estimate(tables, frames, e1-e0)
+            uncertainty = loss_bootstrap(tables, frames, e1-e0, [20261123, int(n), int(k[2:])])
             out.append(dict(n=n, arm=k, reliability_bits=int(k[2:]), stored_bits=int(k[2:]) + 1,
                             ln_ratio=lrm, ln_ratio_se=lrm_se,
                             ratio_at_1p75dB=r.ratio_to_cont.values[0],
                             ratio_at_2p0dB=r.ratio_to_cont.values[1],
                             bler_cont_slope_nats_per_db=slope,
-                            equivalent_loss_db=lrm / slope, equivalent_loss_db_se=lrm_se / slope))
+                            equivalent_loss_db=loss, **uncertainty))
     return pd.DataFrame(out)
 
 
@@ -132,6 +211,12 @@ if __name__ == "__main__":
             rows = sum(p.map(cell, jobs, chunksize=1), [])
         pd.DataFrame(rows).to_csv(raw_path, index=False)
     df = pd.read_csv(raw_path)
+    if 'only_quantized_fails' not in df:
+        legacy_path = os.path.join(OUT, 'length_scan_raw_legacy.csv')
+        if not os.path.exists(legacy_path):
+            shutil.copyfile(raw_path, legacy_path)
+    df = restore_paired_counts(df)
+    df.to_csv(raw_path, index=False)
     a = analyze(df)
     a.to_csv(os.path.join(OUT, "length_scan.csv"), index=False)
     print(a.round(4).to_string())

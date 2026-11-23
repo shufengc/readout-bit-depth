@@ -134,6 +134,7 @@ def main():
     ap.add_argument("--quick", action="store_true", help="E1 only, fewer frames")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--backend", default=None, help="'A' = use member A's quantizer for E1")
+    ap.add_argument("--analyze-only", action="store_true", help="Require saved raw files and rebuild summaries without simulations")
     ap.add_argument("--out", default=RESULTS)
     a = ap.parse_args()
     set_out(a.out)
@@ -147,8 +148,15 @@ def main():
         kw = dict(target_errors=50, max_frames=10000)
     # E2/E3 reference rows ("exact", "spa") use the same seed as the E1 row of
     # the same config, so they reproduce it exactly (a determinism check)
-    with Pool(a.workers, initializer=set_out, initargs=(a.out,)) as p:
-        files = p.map(job, [(c, a.H, kw) for c in cfgs], chunksize=1)
+    if a.analyze_only:
+        files = [os.path.join(RAW, c['exp'] + '_' + sim.cfg_name(c).replace('|', '_').replace('+', 'p') + '.csv')
+                 for c in cfgs]
+        missing = [f for f in files if not os.path.exists(f)]
+        if missing:
+            ap.error('Missing saved inputs; select the recorded backend. First missing file: ' + missing[0])
+    else:
+        with Pool(a.workers, initializer=set_out, initargs=(a.out,)) as p:
+            files = p.map(job, [(c, a.H, kw) for c in cfgs], chunksize=1)
 
     df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     df.to_csv(os.path.join(OUT, "bler_curves.csv"), index=False)

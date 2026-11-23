@@ -228,7 +228,7 @@ if os.path.exists(bpath):
         ax.plot(xs, ys, "s-", color=ramp[d], lw=1.6, ms=6, label=f"Surface code d={d} (B, p=0.03)")
     sub = "Quantum: B's distance scan, matching, 200k paired shots per cell"
 else:
-    sub = "Surface-code curves need B's ratios.csv (branch shufeng)"
+    sub = "Surface-code curves need the Package B ratio table"
 ax.plot(clm.nb, 100 * clm.soft_gain_recovered, "o-", color=C_UY, lw=2.4, ms=8,
         label="LDPC (600,300), BP (D)")
 ax.axhline(100, color=INK, lw=1)
@@ -284,7 +284,9 @@ if os.path.exists(bpath) and os.path.exists(lpath):
     ax = axes[2]
     for b in (1, 2, 3):
         g = ls[ls.reliability_bits == b].sort_values("n")
-        ax.errorbar(g.n, g.equivalent_loss_db, yerr=g.equivalent_loss_db_se, fmt="o-",
+        errors = np.vstack([g.equivalent_loss_db - g.equivalent_loss_db_lower_95,
+                            g.equivalent_loss_db_upper_95 - g.equivalent_loss_db])
+        ax.errorbar(g.n, g.equivalent_loss_db, yerr=errors, fmt="o-",
                     color=acol[b], capsize=3, label=f"{b} reliability bit{'s' if b > 1 else ''}")
     ax.set_xscale("log")
     ax.set_xticks(sorted(ls.n.unique()))
@@ -294,9 +296,9 @@ if os.path.exists(bpath) and os.path.exists(lpath):
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("LDPC block length n (rate 1/2)")
     ax.set_ylabel("Equivalent SNR loss (dB)")
-    ax.set_title("...but the loss in channel SNR does not", loc="left", fontsize=11, color=INK)
+    ax.set_title("Equivalent SNR loss with uncertainty", loc="left", fontsize=11, color=INK)
     ax.legend(fontsize=9)
-    fig.text(0.99, 0.01, "LDPC: paired frames at Eb/N0 = 1.75 and 2.0 dB; SNR loss = ln(ratio) / slope of ln BLER(cont) per dB.",
+    fig.text(0.99, 0.01, "Ratio bars: one standard error. SNR-loss bars: paired 95% bootstrap intervals, with slope uncertainty.",
              ha="right", fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(os.path.join(FIG, "fig7_penalty_vs_code_size.png"))
@@ -306,8 +308,8 @@ if os.path.exists(bpath) and os.path.exists(lpath):
 dec_files = sorted(glob.glob(os.path.join(OUT, "paired_decomposition_b2_*.json")))
 if dec_files:
     panels = []
-    for fn, title in ((os.path.join(A_DIR, "surface-d7-p030-b2.json"), "Surface code d=7, p=0.03\nmatching (A, 120k shots)"),
-                      (os.path.join(A_DIR, "repetition-d7-s06-b2.json"), "Repetition d=7, exact ML\n(A, 120k shots)"),
+    for fn, title in ((os.path.join(A_DIR, "surface-d7-p030-b2-final-flip.json"), "Surface code d=7, p=0.03\nFinal flip, matching, 120k shots"),
+                      (os.path.join(A_DIR, "repetition-d7-s06-b2.json"), "Repetition d=7, exact ML\nOriginal round convention, 120k shots"),
                       (dec_files[0], "LDPC (600,300), BP, 2.5 dB\n(D, 60k frames)")):
         if os.path.exists(fn):
             panels.append((json.load(open(fn)), title))
