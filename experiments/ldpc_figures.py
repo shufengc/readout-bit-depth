@@ -236,7 +236,7 @@ ax.set_xticks([1, 2, 3, 4, 5])
 ax.set_ylim(-5, 108)
 ax.set_xlabel("Stored bits per readout (= reliability bits + 1)")
 ax.set_ylabel("Share of the soft-readout gain recovered (%)")
-ax.set_title("3 stored bits recover >90% in both worlds", loc="left", fontsize=11, color=INK)
+ax.set_title("Readout gain in the tested codes", loc="left", fontsize=11, color=INK)
 ax.legend(fontsize=9, loc="lower right")
 fig.text(0.99, 0.01, sub + ". Classical: Eb/N0 at BLER 1e-2.", ha="right", fontsize=8, color=MUTED)
 fig.tight_layout(rect=(0, 0.03, 1, 1))
@@ -309,15 +309,15 @@ dec_files = sorted(glob.glob(os.path.join(OUT, "paired_decomposition_b2_*.json")
 if dec_files:
     panels = []
     for fn, title in ((os.path.join(A_DIR, "surface-d7-p030-b2-final-flip.json"), "Surface code d=7, p=0.03\nFinal flip, matching, 120k shots"),
-                      (os.path.join(A_DIR, "repetition-d7-s06-b2.json"), "Repetition d=7, exact ML\nOriginal round convention, 120k shots"),
-                      (dec_files[0], "LDPC (600,300), BP, 2.5 dB\n(D, 60k frames)")):
+                      (os.path.join(A_DIR, "repetition-d7-s06-b2.json"), "Repetition d=7, exact ML\nNo final data flip, 120k shots"),
+                      (dec_files[0], "LDPC n=600, k=300, BP, 2.5 dB\n60k frames")):
         if os.path.exists(fn):
             panels.append((json.load(open(fn)), title))
-    keys = [("legacy_calibration", "Calibrate legacy weights\n(ur2 vs uc2)"),
-            ("released_grid_calibration", "Calibrate full q grid\n(pz2 vs pc2)"),
-            ("domain_and_scale", "Bin |y| instead of q\n(pc2 vs us2)"),
-            ("level_placement", "Optimize thresholds\n(us2 vs mi2)"),
-            ("residual", "Remaining loss\n(mi2 vs continuous)")]
+    keys = [("legacy_calibration", "Calibrate legacy weights\nur2 vs uc2"),
+            ("released_grid_calibration", "Calibrate full probability grid\npz2 vs pc2"),
+            ("domain_and_scale", "Change domain and spacing\npc2 vs us2"),
+            ("level_placement", "Adjust individual thresholds\nus2 vs mi2"),
+            ("residual", "Remaining quantization loss\nmi2 vs continuous")]
     fig, axes = plt.subplots(1, len(panels), figsize=(4.2 * len(panels) + 1.6, 4.6), sharey=True)
     y = np.arange(len(keys))
     for ax, (d, title) in zip(np.atleast_1d(axes), panels):
@@ -330,14 +330,14 @@ if dec_files:
             ax.text(hi, i - 0.28, f" {v:+.2f}", fontsize=8.5, color=INK, va="center")
         ax.axvline(0, color=INK, lw=1)
         ax.set_title(title, loc="left", fontsize=10, color=INK)
-        ax.set_xlabel("Change in failure rate (percentage points)")
+        ax.set_xlabel("Change in failure rate, percentage points")
         xmax = max(100 * d["contrasts"][k]["normal_95"][1] for k, _ in keys)
         ax.set_xlim(min(-0.1 * xmax, -0.05), xmax * 1.3)
     ax0 = np.atleast_1d(axes)[0]
     ax0.set_yticks(y)
     ax0.set_yticklabels([k[1] for k in keys], fontsize=9)
     ax0.invert_yaxis()
-    fig.text(0.99, 0.01, "3 stored bits per readout. Blue: 95% interval excludes 0. Grey: no detectable effect.",
+    fig.text(0.99, 0.01, "3 stored bits per readout. Paired 95% intervals. Blue: difference excludes zero. Grey: unresolved.",
              ha="right", fontsize=8.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(os.path.join(FIG, "fig6_decomposition.png"))

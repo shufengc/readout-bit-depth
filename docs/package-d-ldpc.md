@@ -25,6 +25,12 @@ The cross-system decomposition figure now uses the final-flip surface result. It
 
 The relative LDPC penalty grows across the tested block lengths. After correcting ratio uncertainty, the estimated two-reliability-bit SNR loss remains about 0.09 dB for lengths 300 through 2400. This observation does not establish a constant loss for all lengths.
 
+## Interpretation
+
+A fixed small SNR shift produces a larger error-rate ratio when the reference error curve becomes steeper. This gives one explanation for the length trend. The present fits leave the mechanism unresolved.
+
+The surface conversion maps readout loss to a change in the joint noise parameter p. That parameter controls both data flips and readout noise. Quantization changes the readout representation. The mapped shift is an effective parameter of the approximate model.
+
 ## Statistical correction
 
 The original length-scan formula understated ratio uncertainty by holding the reference error rate fixed. The correction uses paired covariance. The SNR-loss interval now jointly resamples the ratios, their weights and the reference slope.
