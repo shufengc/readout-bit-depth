@@ -23,7 +23,15 @@ Two reliability bits recover about 94 percent of the hard-to-continuous SNR gain
 
 The paired decomposition separates changes to the weights from changes to the bins. At two reliability bits, the largest measured LDPC effect comes from changing the quantization domain and its scale. The difference between calibrated uniform-magnitude bins and MI-optimal bins remains unresolved.
 
-The cross-system decomposition figure now uses the final-flip surface result. Its repetition panel retains the original round convention and labels it explicitly. Differences between panels also change the code, decoder and noise setting.
+The cross-system decomposition figure uses the completed surface grid and the new repetition run. Both memory panels include the final data-flip layer.
+
+The repetition panel uses trellis inference. Its calibrated arms use exact ML, while rounded-weight controls use mismatched likelihoods. Differences between panels also change the code, decoder and noise setting.
+
+Positive values mean fewer errors for the right-hand arm in each comparison. Individual threshold placement remains unresolved in the repetition and LDPC panels. The selected surface setting resolves a small advantage for uniform magnitude.
+
+![Readout contrasts across systems](../results/2026-11-23-ldpc-classical/figures/fig6_decomposition.png)
+
+Each contrast uses paired 95 percent intervals within its own system. Source paths, hashes and plotted values are saved in `figure6-inputs.json`.
 
 The relative LDPC penalty grows across the tested block lengths. After correcting ratio uncertainty, the estimated two-reliability-bit SNR loss remains about 0.09 dB for lengths 300 through 2400. This observation does not establish a constant loss for all lengths.
 

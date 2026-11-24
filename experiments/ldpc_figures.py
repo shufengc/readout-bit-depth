@@ -1,9 +1,7 @@
 """Figures of package D.   python experiments/ldpc_figures.py [results dir]
 
-Reads the LDPC results in results/2026-11-23-ldpc-classical/, member A's
-paired JSON files in results/member-a/ and package B's
-results/2026-11-19-surface-distance-scaling/ratios.csv. Panels that need B's
-file are skipped while it is absent from the checkout.
+Reads LDPC results, the completed surface grid and the final-flip repetition run.
+Figure 6 requires all three current inputs and records their source hashes.
 """
 import json
 import glob
@@ -20,6 +18,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from classical_ldpc import channel as ch
+from cross_system_readout import load_panels
+from repetition_analysis import write_json
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "results", "2026-11-23-ldpc-classical")
 A_DIR = os.path.join(ROOT, "results", "member-a")
@@ -305,14 +305,10 @@ if os.path.exists(bpath) and os.path.exists(lpath):
     plt.close(fig)
 
 # ---------------------------------------------------------------- Fig 6 decomposition
-dec_files = sorted(glob.glob(os.path.join(OUT, "paired_decomposition_b2_*.json")))
-if dec_files:
-    panels = []
-    for fn, title in ((os.path.join(A_DIR, "surface-d7-p030-b2-final-flip.json"), "Surface code d=7, p=0.03\nFinal flip, matching, 120k shots"),
-                      (os.path.join(A_DIR, "repetition-d7-s06-b2.json"), "Repetition d=7, exact ML\nNo final data flip, 120k shots"),
-                      (dec_files[0], "LDPC n=600, k=300, BP, 2.5 dB\n60k frames")):
-        if os.path.exists(fn):
-            panels.append((json.load(open(fn)), title))
+panels = load_panels(ROOT, OUT)
+write_json(os.path.join(OUT, "figure6-inputs.json"), {"panels": panels,
+           "comparison": "Each contrast is paired within its own system; systems use different codes and noise settings."})
+if panels:
     keys = [("legacy_calibration", "Calibrate legacy weights\nur2 vs uc2"),
             ("released_grid_calibration", "Calibrate full probability grid\npz2 vs pc2"),
             ("domain_and_scale", "Change domain and spacing\npc2 vs us2"),
@@ -320,10 +316,19 @@ if dec_files:
             ("residual", "Remaining quantization loss\nmi2 vs continuous")]
     fig, axes = plt.subplots(1, len(panels), figsize=(4.2 * len(panels) + 1.6, 4.6), sharey=True)
     y = np.arange(len(keys))
-    for ax, (d, title) in zip(np.atleast_1d(axes), panels):
+    for ax, d in zip(np.atleast_1d(axes), panels):
+        title = d["title"]
+        bounds = [0.0]
         for i, (k, _) in enumerate(keys):
             c = d["contrasts"][k]
-            v, lo, hi = (100 * c["difference"], 100 * c["normal_95"][0], 100 * c["normal_95"][1])
+            v = 100 * c["difference"]
+            if c["normal_95"] is None:
+                ax.plot(v, i, "D", color=MUTED, markerfacecolor="none")
+                ax.text(v, i - 0.28, " unresolved", fontsize=8.5)
+                bounds.append(v)
+                continue
+            lo, hi = (100 * c["normal_95"][0], 100 * c["normal_95"][1])
+            bounds.extend([lo, hi])
             sig = lo > 0 or hi < 0
             col = C_MI if sig else MUTED
             ax.errorbar(v, i, xerr=[[v - lo], [hi - v]], fmt="o", color=col, ms=8, capsize=4, lw=2)
@@ -331,15 +336,16 @@ if dec_files:
         ax.axvline(0, color=INK, lw=1)
         ax.set_title(title, loc="left", fontsize=10, color=INK)
         ax.set_xlabel("Change in failure rate, percentage points")
-        xmax = max(100 * d["contrasts"][k]["normal_95"][1] for k, _ in keys)
-        ax.set_xlim(min(-0.1 * xmax, -0.05), xmax * 1.3)
+        xmin, xmax = min(bounds), max(bounds)
+        pad = max(0.05, (xmax - xmin) * 0.2)
+        ax.set_xlim(xmin - pad, xmax + pad)
     ax0 = np.atleast_1d(axes)[0]
     ax0.set_yticks(y)
     ax0.set_yticklabels([k[1] for k in keys], fontsize=9)
     ax0.invert_yaxis()
-    fig.text(0.99, 0.01, "3 stored bits per readout. Paired 95% intervals. Blue: difference excludes zero. Grey: unresolved.",
+    fig.text(0.99, 0.01, "3 stored bits. Paired 95% intervals. Blue: excludes zero. Grey: unresolved.\nTrellis uses exact ML for calibrated arms and mismatched likelihoods for rounded-weight controls.",
              ha="right", fontsize=8.5, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
     fig.savefig(os.path.join(FIG, "fig6_decomposition.png"))
     plt.close(fig)
 

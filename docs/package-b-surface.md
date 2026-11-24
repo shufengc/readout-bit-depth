@@ -25,6 +25,8 @@ The target allows a logical error rate at most 5 percent above continuous readou
 
 An upper bound at most 1.05 gives within. A lower bound above 1.05 gives beyond. An interval crossing 1.05 leaves the decision unresolved.
 
+This target measures readout loss under Matching. The repetition experiment separately measures decoder loss by comparing Matching with ML at fixed readout.
+
 The table gives the decision for two reliability bits.
 
 | Code distance | Data-flip probability | Uniform magnitude | MI-optimal |
