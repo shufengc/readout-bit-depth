@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "feasibility", "readout-bit-depth"))
 import common as C
 from readout_quantization import build_readout
+import repetition_analysis as A
 
 ROOT_SEED = 20261110
 CODE_ID = 2
@@ -59,11 +60,13 @@ def family_of(name):
 
 
 def parse_sigma(value):
-    key = f"{float(value):.1f}"
-    for sigma in NOISE:
-        if f"{sigma:.1f}" == key:
-            return sigma
-    raise argparse.ArgumentTypeError("sigma must be 0.5, 0.6, or 0.7")
+    try:
+        sigma = float(value)
+    except (TypeError, ValueError):
+        raise argparse.ArgumentTypeError("sigma must be 0.5, 0.6, or 0.7")
+    if sigma not in NOISE:
+        raise argparse.ArgumentTypeError("sigma must be 0.5, 0.6, or 0.7")
+    return sigma
 
 
 def seed_for(d, sigma, chunk):
@@ -199,14 +202,8 @@ def replay(workers):
 
 
 def ratio(t, i, j):
-    n = t["n"]
-    a, b = t["k"][i] / n, t["k"][j] / n
-    if b == 0:
-        return float("nan"), float("nan")
-    r = a / b
-    cov = C.second_moment(t, i, j) - a * b
-    var = (a * (1 - a) + r ** 2 * b * (1 - b) - 2 * r * cov) / (n * b ** 2)
-    return float(r), float(np.sqrt(max(var, 0.0)))
+    result = A.comparison(t, i, j)
+    return result["ratio"], result["se"]
 
 
 def fit_slope(ds, yy, ss):
@@ -218,27 +215,13 @@ def fit_slope(ds, yy, ss):
 
 
 def cell_rows(cell):
-    t = C.tally_from_json(cell["tally"])
-    names = cell["arms"]
-    narm = len(names)
-    rows = {}
-    for j, name in enumerate(names):
-        p_ml, se_ml = C.rate(t, j)
-        p_mw, se_mw = C.rate(t, narm + j)
-        diff, dse = C.diff(t, narm + j, j)
-        rel, rse = ratio(t, narm + j, j)
-        rows[name] = {"p_ml": p_ml, "se_ml": se_ml, "p_mw": p_mw, "se_mw": se_mw,
-                      "algo_diff": diff, "algo_se": dse, "algo_ratio": rel, "algo_ratio_se": rse,
-                      "ln_algo_ratio": float(np.log(rel)) if rel > 0 else float("nan"),
-                      "ln_algo_ratio_se": rse / rel if rel > 0 else float("nan"),
-                      "family": family_of(name),
-                      "calibrated": family_of(name) in CALIBRATED}
-    return rows
+    return A.cell_rows(cell)
 
 
 def analyze(out):
     with open(os.path.join(out, "raw.json")) as fh:
         raw = json.load(fh)
+    A.validate_raw(raw)
     cells = []
     for cell in raw["cells"]:
         cells.append({"d": cell["d"], "bits": cell["bits"], "shots": cell["tally"]["n"],
@@ -253,10 +236,12 @@ def analyze(out):
                                 np.array([row["ln_algo_ratio"] for _, row in picked]),
                                 np.array([row["ln_algo_ratio_se"] for _, row in picked]))
     summary = {"meta": raw["meta"], "cells": cells, "growth": growth}
-    with open(os.path.join(out, "summary.json"), "w") as fh:
-        json.dump(summary, fh, indent=1)
+    A.write_json(os.path.join(out, "summary.json"), summary)
     write_text(summary, out)
     draw(summary, out)
+    A.write_exports(raw, summary, out)
+    A.draw_decomposition(summary, out)
+    A.write_manifest(out)
     print(f"repetition_calibrated_gap: wrote summary.json, summary.txt, figure.png in {out}")
 
 
@@ -264,20 +249,22 @@ def write_text(summary, out):
     lines = []
     w = lines.append
     meta = summary["meta"]
-    w("Matching against exact ML, calibrated readout families, repetition memory")
+    w("Matching against trellis inference, repetition memory")
     w(f"Model: {meta['model']}. p = {meta['p']}, sigma = {meta['sigma']}, final_flip = {meta['final_flip']}.")
     w(f"Seed prefix [{ROOT_SEED}, {CODE_ID}, d, noise index, chunk]. {meta['arm_order']}.")
-    w("The decoder gap is P(matching) - P(ML) on the same shots. ur, pg and pz hand the trellis a")
-    w("rounded probability, so those rows are not exact for the true channel and are listed apart.")
+    w("The decoder comparison is P(matching) - P(trellis) on the same shots. ur, pg and pz use a")
+    w("rounded probability. Calibrated rows use true-channel ML; rounded rows use mismatched likelihoods.")
+    w("Rate errors are one standard error. Missing uncertainty is unresolved. Tables include paired 95% intervals.")
     w("")
-    w("   d  bits  shots  arm   P_ML                 P_matching           matching-ML          matching/ML")
+    w("   d  bits  shots  arm   P_trellis                 P_matching           matching-trellis     matching/trellis")
     for cell in summary["cells"]:
         for name in ["hard", "cont"] + [f"{family}{cell['bits']}" for family in FAMILIES]:
             arm = cell["arms"][name]
-            mark = "" if arm["calibrated"] else " rounded-q"
+            mark = " exact-ML" if arm["calibrated"] else " mismatched"
+            dse = arm["algo_se"] if arm["algo_se"] is not None else float("nan")
             w(f"  {cell['d']:2d}  {cell['bits']:4d}  {cell['shots']:6d}  {name:4s}  "
-              f"{arm['p_ml']:.6f}+-{arm['se_ml']:.6f}  {arm['p_mw']:.6f}+-{arm['se_mw']:.6f}  "
-              f"{arm['algo_diff']:+.6f}+-{arm['algo_se']:.6f}  "
+              f"{arm['p_trellis']:.6f}+-{arm['se_trellis']:.6f}  {arm['p_mw']:.6f}+-{arm['se_mw']:.6f}  "
+              f"{arm['algo_diff']:+.6f}+-{dse:.6f}  "
               f"{arm['algo_ratio']:.4f}+-{arm['algo_ratio_se']:.4f}{mark}")
     w("")
     w("Growth of ln(matching/ML) per unit of d, weighted linear fit. hard and mi1 use the 1-bit cells;")
@@ -306,9 +293,9 @@ def claim(summary):
             f"Hard-readout ln(matching/ML) slope {hard['slope_per_d']:+.4f} +- {hard['slope_se']:.4f} per unit d. "
             f"mi1 slope {mi1['slope_per_d']:+.4f} +- {mi1['slope_se']:.4f}.")
     if hard["slope_per_d"] > 2 * hard["slope_se"]:
-        text += " The hard-readout decoder gap rises with distance."
+        text += " The hard-readout relative decoder penalty rises across the tested distances and durations."
     elif hard["slope_per_d"] < -2 * hard["slope_se"]:
-        text += " The hard-readout decoder gap falls with distance."
+        text += " The hard-readout relative decoder penalty falls across the tested distances and durations."
     else:
         text += " The hard-readout decoder gap has no resolved slope against distance."
     return text
@@ -330,22 +317,25 @@ def draw(summary, out):
             continue
         ds = [d for d, _ in rows]
         r = np.array([row["algo_ratio"] for _, row in rows])
-        e = np.array([row["algo_ratio_se"] for _, row in rows])
-        ax.errorbar(ds, r, yerr=2 * e, color=color, marker="o", ms=5, lw=1.8, capsize=2, label=key)
+        bounds = np.array([row["algo_ratio_95"] for _, row in rows])
+        errors = np.vstack([r - bounds[:, 0], bounds[:, 1] - r])
+        ax.errorbar(ds, r, yerr=errors, color=color, marker="o", ms=5, lw=1.8, capsize=2, label=key)
     ax.axhline(1.0, color="#8a8984", ls=":", lw=1)
     ax.set_xlabel("distance d")
-    ax.set_ylabel("P(matching) / P(ML), 2 SE")
-    ax.set_title(f"Decoder gap, sigma = {summary['meta']['sigma']}, final flip")
+    ax.set_ylabel("P(matching) / P(ML), paired 95% interval")
+    convention = "final flip" if summary["meta"]["final_flip"] else "no final flip"
+    ax.set_title(f"Decoder gap, sigma = {summary['meta']['sigma']}, {convention}")
     ax.grid(alpha=0.25)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "figure.png"), dpi=150, facecolor="white")
+    plt.close(fig)
 
 
 def compare_sigmas():
     """Line up the hard and one-bit decoder gaps from the three saved readout noises."""
     lines = ["Hard readout and mi1 matching/ML across readout noise. p = 0.06, final flip on.",
-             "Ratios are paired. Slopes are ln(matching/ML) per unit of d.",
+             "Ratios are paired. Printed errors are one SE. Slopes are ln(matching/ML) per unit of d.",
              "ur, pg and pz stay out of this comparison.", ""]
     lines.append("  sigma   d   hard matching/ML      mi1 matching/ML")
     summaries = []
