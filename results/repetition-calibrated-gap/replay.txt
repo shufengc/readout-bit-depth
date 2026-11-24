@@ -1,0 +1,4 @@
+Exact ML at d = 7, 2 reliability bits, 6 chunks of 20000, final_flip off.
+Failure counts match results/member-a/repetition-d7-s06-b2.json on every arm:
+hard 2304, cont 1265, ur2 1940, uc2 1496, pg2 3989, pz2 1687, pc2 1435, us2 1310, mi2 1302.
+The formal run uses final_flip and is a different sample.
