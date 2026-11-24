@@ -348,14 +348,18 @@ def compare_sigmas():
             if cell["bits"] != 1:
                 continue
             hard, mi1 = cell["arms"]["hard"], cell["arms"]["mi1"]
-            lines.append(f"  {sigma:.1f}   {cell['d']:2d}   "
-                         f"{hard['algo_ratio']:.4f}+-{hard['algo_ratio_se']:.4f}   "
-                         f"{mi1['algo_ratio']:.4f}+-{mi1['algo_ratio_se']:.4f}")
+            def format_ratio(row):
+                error = row["algo_ratio_se"]
+                return f"{row['algo_ratio']:.4f}+-{error:.4f}" if error is not None else "unresolved"
+            lines.append(f"  {sigma:.1f}   {cell['d']:2d}   {format_ratio(hard)}   {format_ratio(mi1)}")
     lines.append("")
     lines.append("  sigma   hard slope                 mi1 slope                  mi1 span")
     for summary in summaries:
         hard, mi1 = summary["growth"]["hard"], summary["growth"]["mi1"]
         ratios = [c["arms"]["mi1"]["algo_ratio"] for c in summary["cells"] if c["bits"] == 1]
+        if hard is None or mi1 is None:
+            lines.append(f"  {summary['meta']['sigma']:.1f}   slope unresolved")
+            continue
         lines.append(f"  {summary['meta']['sigma']:.1f}   "
                      f"{hard['slope_per_d']:+.5f}+-{hard['slope_se']:.5f}   "
                      f"{mi1['slope_per_d']:+.5f}+-{mi1['slope_se']:.5f}   "

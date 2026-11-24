@@ -1,0 +1,197 @@
+{
+  "panels": [
+    {
+      "title": "Surface d=7, p=0.03\nFinal flip, Matching, 400k shots",
+      "decoder": "matching",
+      "shots": 400000,
+      "final_flip": true,
+      "contrasts": {
+        "legacy_calibration": {
+          "left": "ur2",
+          "right": "uc2",
+          "difference": 0.0206375,
+          "standard_error": 0.00038118759683963355,
+          "normal_95": [
+            0.019890386038840944,
+            0.021384613961159055
+          ],
+          "discordant": 23419
+        },
+        "released_grid_calibration": {
+          "left": "pz2",
+          "right": "pc2",
+          "difference": 0.016155,
+          "standard_error": 0.00032762026789791255,
+          "normal_95": [
+            0.015512876074314726,
+            0.016797123925685272
+          ],
+          "discordant": 17278
+        },
+        "domain_and_scale": {
+          "left": "pc2",
+          "right": "us2",
+          "difference": 0.0061175,
+          "standard_error": 0.0002521164224805179,
+          "normal_95": [
+            0.005623360892027101,
+            0.006611639107972899
+          ],
+          "discordant": 10185
+        },
+        "level_placement": {
+          "left": "us2",
+          "right": "mi2",
+          "difference": -0.000325,
+          "standard_error": 0.00015132658701464194,
+          "normal_95": [
+            -0.0006215946604520648,
+            -2.840533954793519e-05
+          ],
+          "discordant": 3664
+        },
+        "residual": {
+          "left": "mi2",
+          "right": "cont",
+          "difference": 0.0022475,
+          "standard_error": 0.00018562360264625562,
+          "normal_95": [
+            0.001883684424132765,
+            0.002611315575867235
+          ],
+          "discordant": 5515
+        }
+      },
+      "source": "results/2026-11-23-surface-calibrated/surface-d7-p030.json",
+      "source_sha256": "367b6cbeba8665e379e1923c2af5521c561ea359bd4fbfde4c05f7272c76221f",
+      "stored_bits": 3
+    },
+    {
+      "title": "Repetition d=7, p=0.06, sigma=0.6\nFinal flip, trellis, 200k shots",
+      "decoder": "trellis",
+      "shots": 200000,
+      "final_flip": true,
+      "contrasts": {
+        "legacy_calibration": {
+          "left": "ur2",
+          "right": "uc2",
+          "difference": 0.0048,
+          "standard_error": 0.00024420237509082505,
+          "normal_95": [
+            0.004321372139882841,
+            0.005278627860117158
+          ],
+          "discordant": 2390
+        },
+        "released_grid_calibration": {
+          "left": "pz2",
+          "right": "pc2",
+          "difference": 0.00291,
+          "standard_error": 0.000203242858423119,
+          "normal_95": [
+            0.0025116513173757135,
+            0.003308348682624286
+          ],
+          "discordant": 1654
+        },
+        "domain_and_scale": {
+          "left": "pc2",
+          "right": "us2",
+          "difference": 0.001025,
+          "standard_error": 0.00015610812558928506,
+          "normal_95": [
+            0.0007190336961509457,
+            0.0013309663038490545
+          ],
+          "discordant": 975
+        },
+        "level_placement": {
+          "left": "us2",
+          "right": "mi2",
+          "difference": 2e-05,
+          "standard_error": 0.00011247220990093508,
+          "normal_95": [
+            -0.00020044148066746204,
+            0.00024044148066746203
+          ],
+          "discordant": 506
+        },
+        "residual": {
+          "left": "mi2",
+          "right": "cont",
+          "difference": 0.000595,
+          "standard_error": 0.00011564268189124636,
+          "normal_95": [
+            0.0003683445084175349,
+            0.0008216554915824652
+          ],
+          "discordant": 535
+        }
+      },
+      "source": "results/repetition-calibrated-gap/raw.json",
+      "source_sha256": "cb932e77338fb865d85fb2552972e18eb2e90dbdf2b9c69838b53deb9ce2fd3f",
+      "stored_bits": 3
+    },
+    {
+      "title": "LDPC n=600, k=300, BP, 2.5 dB\n60k frames",
+      "decoder": "belief_propagation",
+      "shots": 60000,
+      "contrasts": {
+        "legacy_calibration": {
+          "left": "ur2",
+          "right": "uc2",
+          "difference": 0.00455,
+          "standard_error": 0.0005363865340301608,
+          "normal_95": [
+            0.0034987017115086167,
+            0.005601298288491384
+          ]
+        },
+        "released_grid_calibration": {
+          "left": "pz2",
+          "right": "pc2",
+          "difference": 0.0003,
+          "standard_error": 0.0003681766635129874,
+          "normal_95": [
+            -0.00042161300043357753,
+            0.0010216130004335774
+          ]
+        },
+        "domain_and_scale": {
+          "left": "pc2",
+          "right": "us2",
+          "difference": 0.010483333333333334,
+          "standard_error": 0.0005012223900218936,
+          "normal_95": [
+            0.009500955500645334,
+            0.011465711166021334
+          ]
+        },
+        "level_placement": {
+          "left": "us2",
+          "right": "mi2",
+          "difference": 0.0006,
+          "standard_error": 0.00036131642026837856,
+          "normal_95": [
+            -0.00010816717074896005,
+            0.00130816717074896
+          ]
+        },
+        "residual": {
+          "left": "mi2",
+          "right": "cont",
+          "difference": 0.0047,
+          "standard_error": 0.00034827934190818726,
+          "normal_95": [
+            0.004017385033300642,
+            0.0053826149666993586
+          ]
+        }
+      },
+      "source": "results/2026-11-23-ldpc-classical/paired_decomposition_b2_2.5dB.json",
+      "source_sha256": "3aeb789c43010914afb09b81c4bc892f0ade9ad1e9f5d0a590b70212cfa17410",
+      "stored_bits": 3
+    }
+  ],
+  "comparison": "Each contrast is paired within its own system; systems use different codes and noise settings."
+}

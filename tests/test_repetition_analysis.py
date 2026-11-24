@@ -43,7 +43,7 @@ def test_zero_discordance_is_unresolved_without_structural_identity():
     assert A.comparison(t, 0, 0)["upper_95"] == 1
 
 
-@pytest.mark.parametrize("corruption", ["fractional", "budget", "order", "duplicate", "parity", "round", "baseline", "noise"])
+@pytest.mark.parametrize("corruption", ["fractional", "budget", "order", "duplicate", "parity", "round", "baseline", "noise", "decoder_order", "model"])
 def test_saved_input_validation_rejects_corruption(corruption):
     raw = saved()
     A.validate_raw(raw)
@@ -68,10 +68,41 @@ def test_saved_input_validation_rejects_corruption(corruption):
         order[[0, 2]] = order[[2, 0]]
         t["k"] = np.array(t["k"])[order].tolist()
         t["x"] = np.array(t["x"])[np.ix_(order, order)].tolist()
+    elif corruption == "decoder_order":
+        raw["meta"]["arm_order"] = "Matching columns first"
+    elif corruption == "model":
+        raw["meta"]["model"] = "Different memory model"
     else:
         raw["meta"]["sigma"] = 0.64
     with pytest.raises(ValueError):
         A.validate_raw(raw)
+
+
+def test_joint_discordance_must_satisfy_triangle_inequalities():
+    raw = saved()
+    for cell in raw["cells"]:
+        x = np.full((18, 18), 100000)
+        np.fill_diagonal(x, 0)
+        x[3, 1] = x[1, 3] = x[12, 3] = x[3, 12] = 0
+        cell["tally"] = {"n": 200000, "k": [100000] * 18, "x": x.tolist()}
+    with pytest.raises(ValueError, match="triangle"):
+        A.validate_raw(raw)
+
+
+def test_comparison_report_handles_null_uncertainty(tmp_path, monkeypatch):
+    paths = {sigma: str(tmp_path / str(sigma)) for sigma in G.NOISE}
+    for sigma, path in paths.items():
+        target = Path(path)
+        target.mkdir()
+        cells = [{"d": d, "bits": 1, "arms": {
+            "hard": {"algo_ratio": 1, "algo_ratio_se": None},
+            "mi1": {"algo_ratio": 1, "algo_ratio_se": None}}} for d in (5, 7, 9)]
+        A.write_json(target / "summary.json", {"meta": {"sigma": sigma}, "cells": cells,
+                                              "growth": {"hard": None, "mi1": None}})
+    monkeypatch.setattr(G, "SIGMA_OUT", paths)
+    monkeypatch.setattr(G, "DEFAULT_OUT", paths[0.6])
+    G.compare_sigmas()
+    assert "slope unresolved" in (Path(paths[0.6]) / "compare-sigmas.txt").read_text()
 
 
 @pytest.mark.parametrize("value", ["0.64", "0.56", "nan", "inf", "bad"])

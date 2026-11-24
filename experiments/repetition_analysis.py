@@ -28,6 +28,10 @@ def arm_names(bits):
 
 def validate_raw(raw):
     meta = raw["meta"]
+    if meta["model"] != "repetition memory, T = d noisy rounds; both decoders on the same shots":
+        raise ValueError("Unexpected memory model")
+    if meta["arm_order"] != "ML columns, then matching columns, for hard, cont, ur, uc, pg, pz, pc, us, mi":
+        raise ValueError("Unexpected decoder block order")
     if meta["sigma"] not in (0.5, 0.6, 0.7) or meta["p"] != 0.06 or meta["seed"] != 20261110:
         raise ValueError("Unexpected channel or seed")
     if type(meta["final_flip"]) is not bool or type(meta["smoke"]) is not bool:
@@ -58,6 +62,9 @@ def validate_raw(raw):
         for i in range(18):
             for j in range(18):
                 ratio_stats(n, k[i], k[j], x[i, j], identical=i == j)
+        for middle in range(18):
+            if np.any(x > x[:, middle, None] + x[None, middle, :]):
+                raise ValueError("Discordance counts violate a triangle inequality")
         idx = [0, 1, 9, 10]
         base = (k[idx].tolist(), x[np.ix_(idx, idx)].tolist())
         if cell["d"] in baselines and base != baselines[cell["d"]]:

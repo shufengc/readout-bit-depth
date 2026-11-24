@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "base_commit": "750c607af333b1ea65b879178d3a6f621c7fa1da",
+  "source_sha256": {
+    "experiments/repetition_calibrated_gap.py": "e493fd8a60ad59fd3702b10e0e90ebc9a5c82784ca08ef9a43fd2f097ee1a5ef",
+    "experiments/repetition_analysis.py": "87a2def943735e933101b3799682d69e8c8c8b48076366d7249e5c7a90956a6e",
+    "experiments/paired_stats.py": "827cb69b0371a50ce803c7b9aade8c4c7510acfd908ace1b8c7fc33ee1a15bbc",
+    "experiments/cross_system_readout.py": "eb312e3595aaea09cffe3a3dd4f552a1783304d8e99dae17524b4840dd5cf7cc",
+    "experiments/ldpc_figures.py": "4ee2183075f2000add91ad7612184995560f01612122accc60777d3083271650",
+    "feasibility/readout-bit-depth/common.py": "6414d5b04dac919abe81a25bc313d73e0f83e4aa8f0ded54147d975999fb7a8c",
+    "feasibility/readout-bit-depth/readout_quantization.py": "c23543937a62249042e4e775901bae06e9604f81aa56285b1bf5785a4c120e49",
+    "docs/package-c-repetition.md": "557fefe2331fd3cb9864335384d1ddb6c6bbc2ed40bbc751b79ad6e0346c4067",
+    "docs/package-d-ldpc.md": "71821156c113bbd5df300bfcb614f920ff154550387abcc49d67a6ab0585eede",
+    "docs/package-b-surface.md": "8826e47cba519fc4b9e3bcf871e905ce2574c2be2d58b15605918b5131188f8a",
+    "docs/project-overview.md": "50331bc0f446b94d317b10bc5f32f04383deb64c5e13d36f015bb78376149a4d"
+  },
+  "input_sha256": {
+    "results/repetition-calibrated-gap/raw.json": "cb932e77338fb865d85fb2552972e18eb2e90dbdf2b9c69838b53deb9ce2fd3f",
+    "results/repetition-calibrated-gap-s05/raw.json": "fa672bbaaa7d971b6e0b57f2521c94f2849757d9e30097c11fa65731b54754f6",
+    "results/repetition-calibrated-gap-s07/raw.json": "f03f05e08e46c07c05a261a3789e91a6320d4bc5ad9adae5cbd102110d2e6f92",
+    "results/2026-11-23-surface-calibrated/surface-d7-p030.json": "367b6cbeba8665e379e1923c2af5521c561ea359bd4fbfde4c05f7272c76221f",
+    "results/2026-11-23-ldpc-classical/paired_decomposition_b2_2.5dB.json": "3aeb789c43010914afb09b81c4bc892f0ade9ad1e9f5d0a590b70212cfa17410"
+  },
+  "output_sha256": {
+    "results/2026-11-23-ldpc-classical/figure6-inputs.json": "4f930579930022b2ebcea2c1682df28a2ded777fcf4474e2d596da34483dffce",
+    "results/2026-11-23-ldpc-classical/figures/fig6_decomposition.png": "b891a38a24c8aadcc372043c4dfd1f8e3828c6b3573ac3979081e561f3e858c8",
+    "results/repetition-calibrated-gap/analysis_manifest.json": "3427eb7ddd76e24803dfe9f53d58a2f0f778a76158e1873d9fb7a5e0ecb00b3d",
+    "results/repetition-calibrated-gap/arms.csv": "153dc4ae6d0b05d9e7018b3488e670dc6dc50e2ad830e2dfcdfaff52ba7deb8d",
+    "results/repetition-calibrated-gap/decomposition.csv": "26081e9111293df60295089dc91c808736e6c10158f8d4a4091d6793916adbb9",
+    "results/repetition-calibrated-gap/contrasts.csv": "41623a89dd2104e7a86ca1971b5be4ed40bb127d0b51d0a02204a832d25ba355",
+    "results/repetition-calibrated-gap/figure.png": "268ef9ae4403a52ed6ad135a83545b2534c728c2d9219a5cf42865339b6a760d",
+    "results/repetition-calibrated-gap/decomposition.png": "1aa6d4b7e1727a04106758b54c70d99dda2b4febc8ae9b7f2ffc71746c54cb91",
+    "results/repetition-calibrated-gap-s05/analysis_manifest.json": "69215da202aeb6f9122a5fe1bf6c0b4c849a759a6f3abfede3e90f26eb77939d",
+    "results/repetition-calibrated-gap-s05/arms.csv": "804aa4cb24984caea7de96b4de8070bef093a026436ce14f46bc778bf4d944ef",
+    "results/repetition-calibrated-gap-s05/decomposition.csv": "36bfc7d22068f05527d8f7e1025e6580af5b4b69f5e0c8247ddd86f7d8dd5104",
+    "results/repetition-calibrated-gap-s05/contrasts.csv": "5685a15bb1fc5d00bb4bc7dc2f0b8a3912a13ffedc007ac8dad2552eebea4456",
+    "results/repetition-calibrated-gap-s05/figure.png": "1534f8ff03d93888493e32f2b7c0a7d32ee3fd8b9de007ec28187f5f2d5add0d",
+    "results/repetition-calibrated-gap-s05/decomposition.png": "d37ac1a2ff3897dd3c45c6a7a3858ba0a1ef2f09b668253fda72617956a5b604",
+    "results/repetition-calibrated-gap-s07/analysis_manifest.json": "e8004683ac2c27f0059864ce8bd66315db90b2461c590a1b0541daf83aaddca3",
+    "results/repetition-calibrated-gap-s07/arms.csv": "7d0e5f1dd2c0498129a574a68c9ee9c14e22004cd83c16720fb0c3488a422b3b",
+    "results/repetition-calibrated-gap-s07/decomposition.csv": "b58c8829dd8ab416d5cf253e36d527664280d819197a7167a622f769fbfba751",
+    "results/repetition-calibrated-gap-s07/contrasts.csv": "f873967365d214aeb71d60689d1fc3c4079dba730377d3e4c2e960959f4ac9f4",
+    "results/repetition-calibrated-gap-s07/figure.png": "971904b7e4b8c49e0ef2d3588941796d2a12fa102bb5d1cd4bb954ef937b4396",
+    "results/repetition-calibrated-gap-s07/decomposition.png": "6ef762a4cfa98ddcbfc7af25b041e22972333d1eea1214e381620a7943704c76"
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pymatching": "2.4.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.5",
+    "pytest": "9.2.0"
+  },
+  "validation": {
+    "tests_passed": 111,
+    "test_command": "python -m pytest -q tests",
+    "raw_counts": "unchanged from reviewed PR 7",
+    "saved_data_rebuild": "passed",
+    "figure_inspection": "passed"
+  },
+  "scope": "Current calibrated repetition analysis and the final-flip cross-system contrast figure."
+}

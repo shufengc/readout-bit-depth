@@ -38,7 +38,9 @@ The LDPC bit-depth study also measures the SNR needed to reach a chosen block er
 
 The completed surface grid shows that two reliability bits exceed the accuracy target in some settings. Three reliability bits meet the target in every tested cell through code distance 9. Each interval applies to one comparison. The earlier distance 11 scan leaves one three-bit result unresolved.
 
-Calibrated uniform and MI-optimal bins have no consistent winner across the measured settings. Exact repetition decoding separates the remaining quantization loss from decoder loss. Detailed results are in the package documents.
+Calibrated uniform and MI-optimal bins have no consistent winner across the measured settings. Exact repetition decoding separates the remaining quantization loss from decoder loss.
+
+The new repetition grid retains unresolved three-bit comparisons. A small Matching penalty relative to quantized ML leaves a separate loss relative to continuous readout. [Repetition results](package-c-repetition.md) report both quantities.
 
 The distance scan also increases storage duration because the number of rounds equals code distance. The LDPC length scan changes the code matrix. Both limits belong with the results.
 
