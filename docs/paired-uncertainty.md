@@ -33,6 +33,8 @@ The bootstrap uses 10,000 draws with fixed seeds. It reports a standard error, a
 
 These approximate intervals condition on the observed sample sizes. The original length scan stopped at a reference-error target or a bit budget. Each corrected row records its stopping reason. The bootstrap does not replay that stopping rule. Sparse reference errors and the two-point slope approximation remain limits of the SNR interpretation.
 
+The surface equivalent-noise calculation also refits both slopes in a paired bootstrap. Its ratio slope and continuous-readout slope share reference failures. This covariance is retained. The conversion remains an exploratory linear approximation using two noise settings.
+
 ## Validation
 
 Tests compare the ratio formula with the joint-outcome covariance and a multinomial simulation. They also check the saved large-ratio example, exact legacy-count recovery and the SNR bootstrap.

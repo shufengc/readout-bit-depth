@@ -298,7 +298,7 @@ if os.path.exists(bpath) and os.path.exists(lpath):
     ax.set_ylabel("Equivalent SNR loss (dB)")
     ax.set_title("Equivalent SNR loss with uncertainty", loc="left", fontsize=11, color=INK)
     ax.legend(fontsize=9)
-    fig.text(0.99, 0.01, "Ratio bars: one standard error. SNR-loss bars: paired 95% bootstrap intervals, with slope uncertainty.",
+    fig.text(0.99, 0.01, "Ratio bars: one standard error. SNR-loss bars: approximate paired 95% intervals at the observed sample sizes.",
              ha="right", fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(os.path.join(FIG, "fig7_penalty_vs_code_size.png"))
