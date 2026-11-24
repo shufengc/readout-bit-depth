@@ -1,5 +1,5 @@
 Hard readout and mi1 matching/ML across readout noise. p = 0.06, final flip on.
-Ratios are paired. Slopes are ln(matching/ML) per unit of d.
+Ratios are paired. Printed errors are one SE. Slopes are ln(matching/ML) per unit of d.
 ur, pg and pz stay out of this comparison.
 
   sigma   d   hard matching/ML      mi1 matching/ML
@@ -18,6 +18,6 @@ ur, pg and pz stay out of this comparison.
   0.6   +0.01447+-0.00401   +0.00314+-0.00302   1.020 to 1.030
   0.7   +0.01127+-0.00228   +0.00964+-0.00273   1.026 to 1.063
 
-mi1 matching/ML spans 1.001 to 1.027. Hard-readout ln(matching/ML) slope +0.0073 +- 0.0036 per unit d. mi1 slope +0.0070 +- 0.0027. The hard-readout decoder gap rises with distance. sigma = 0.5.
-mi1 matching/ML spans 1.020 to 1.030. Hard-readout ln(matching/ML) slope +0.0145 +- 0.0040 per unit d. mi1 slope +0.0031 +- 0.0030. The hard-readout decoder gap rises with distance. sigma = 0.6.
-mi1 matching/ML spans 1.026 to 1.063. Hard-readout ln(matching/ML) slope +0.0113 +- 0.0023 per unit d. mi1 slope +0.0096 +- 0.0027. The hard-readout decoder gap rises with distance. sigma = 0.7.
+mi1 matching/ML spans 1.001 to 1.027. Hard-readout ln(matching/ML) slope +0.0073 +- 0.0036 per unit d. mi1 slope +0.0070 +- 0.0027. The hard-readout relative decoder penalty rises across the tested distances and durations. sigma = 0.5.
+mi1 matching/ML spans 1.020 to 1.030. Hard-readout ln(matching/ML) slope +0.0145 +- 0.0040 per unit d. mi1 slope +0.0031 +- 0.0030. The hard-readout relative decoder penalty rises across the tested distances and durations. sigma = 0.6.
+mi1 matching/ML spans 1.026 to 1.063. Hard-readout ln(matching/ML) slope +0.0113 +- 0.0023 per unit d. mi1 slope +0.0096 +- 0.0027. The hard-readout relative decoder penalty rises across the tested distances and durations. sigma = 0.7.

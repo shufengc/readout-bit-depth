@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_sha256": {
+    "experiments/repetition_calibrated_gap.py": "6aded02d9d5ec13ff93c4cc738469c61127e54bbc83a068f9ad7f01fc1b3751f",
+    "experiments/repetition_analysis.py": "0a7e81f02e784841b957a894f6ad2c5ea5918452b1a600d9f537223a8e4e752f",
+    "experiments/paired_stats.py": "827cb69b0371a50ce803c7b9aade8c4c7510acfd908ace1b8c7fc33ee1a15bbc",
+    "feasibility/readout-bit-depth/common.py": "6414d5b04dac919abe81a25bc313d73e0f83e4aa8f0ded54147d975999fb7a8c",
+    "feasibility/readout-bit-depth/readout_quantization.py": "c23543937a62249042e4e775901bae06e9604f81aa56285b1bf5785a4c120e49"
+  },
+  "raw_sha256": "fa672bbaaa7d971b6e0b57f2521c94f2849757d9e30097c11fa65731b54754f6",
+  "output_sha256": {
+    "summary.json": "6b065bb0fc0905e2906f505d49ed6e9243f62f4c8c5fbdf9a42801863aadc542",
+    "summary.txt": "7f94706b1e925f5124e0004c579cb47cd4a05747f8db3cbae6b786ffa7abd6a5",
+    "arms.csv": "804aa4cb24984caea7de96b4de8070bef093a026436ce14f46bc778bf4d944ef",
+    "contrasts.csv": "5685a15bb1fc5d00bb4bc7dc2f0b8a3912a13ffedc007ac8dad2552eebea4456",
+    "decomposition.csv": "36bfc7d22068f05527d8f7e1025e6580af5b4b69f5e0c8247ddd86f7d8dd5104",
+    "readout-tables.json": "032b5799f46f6b82d834f8a440cada41a3622c65797ee8dbdae0f0471ebeb23f",
+    "figure.png": "1534f8ff03d93888493e32f2b7c0a7d32ee3fd8b9de007ec28187f5f2d5add0d",
+    "decomposition.png": "d37ac1a2ff3897dd3c45c6a7a3858ba0a1ef2f09b668253fda72617956a5b604"
+  },
+  "intervals": "pointwise paired 95 percent; missing uncertainty stays unresolved",
+  "analysis_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.4"
+  },
+  "readout_tables_origin": "Reconstructed from the shared source during analysis; the original run stored counts and sampling metadata.",
+  "sampling_provenance": "Sampling metadata are retained in raw.json; hashes here describe the analysis source.",
+  "baseline_reuse": "Hard and continuous samples repeat across bit depths and must not be pooled."
+}
