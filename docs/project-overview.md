@@ -8,7 +8,7 @@ A syndrome is a parity-check result. Its analog readout is a noisy value near ei
 
 Hard readout stores only the sign. Quantized readout also stores a bin for the magnitude. Two reliability bits allow up to four magnitude bins. They require three stored bits after including the sign. The legacy uniform grid uses fewer active bins.
 
-The decoder gives each bin a weight. A calibrated weight uses the bin's probability under each possible input bit. A large weight means stronger evidence. The uniform-magnitude quantizer uses evenly spaced thresholds and optimizes their spacing. The MI-optimal quantizer adjusts each threshold.
+The decoder gives each bin a weight. A calibrated weight uses the bin's probability under each possible input bit. These experiments use the known simulated channel. They do not estimate weights from a finite calibration sample. A large weight means stronger evidence. The uniform-magnitude quantizer uses evenly spaced thresholds and optimizes their spacing. The MI-optimal quantizer adjusts each threshold.
 
 Mutual information measures how much the quantized value tells us about the input bit. Maximizing it gives one design rule. It does not guarantee the lowest error rate for every code and decoder.
 

@@ -60,6 +60,15 @@ def plot_intervals(ax, x, y, intervals, *, color, marker='o', linestyle='-', lab
                    label='Interval unavailable')
 
 
+def combined_legend(axes, **kwargs):
+    entries = {}
+    for ax in axes:
+        handles, labels = ax.get_legend_handles_labels()
+        for handle, label in zip(handles, labels):
+            entries.setdefault(label, handle)
+    return axes[-1].legend(entries.values(), entries.keys(), **kwargs)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=ROOT / 'results/2026-11-23-surface-calibrated')
@@ -117,7 +126,7 @@ def main():
         ax.set_xlabel('Code distance d')
         ax.grid(alpha=.2)
     axes[0].set_ylabel('Logical error rate / continuous readout')
-    axes[-1].legend(fontsize=8, loc='upper left')
+    combined_legend(axes, fontsize=8, loc='upper left')
     fig.suptitle('Readout precision across distance, paired 95 percent intervals')
     fig.savefig(figdir / 'readout-target.png')
     plt.close(fig)
@@ -137,7 +146,7 @@ def main():
         ax.set_xticks(manifest['distances'])
         ax.grid(alpha=.2)
     axes[0].set_ylabel('Reduction in logical error, percentage points')
-    axes[-1].legend()
+    combined_legend(axes)
     fig.suptitle('Calibration with fixed bins, two reliability bits')
     fig.savefig(figdir / 'calibration.png')
     plt.close(fig)

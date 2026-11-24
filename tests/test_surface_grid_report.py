@@ -62,11 +62,14 @@ def test_export_rejects_missing_arm(tmp_path):
 
 
 def test_missing_interval_keeps_point_without_errorbar(tmp_path):
-    fig, ax = report.plt.subplots()
+    fig, axes = report.plt.subplots(1, 2)
+    ax = axes[0]
     report.plot_intervals(ax, [5, 7, 9], [1.02, 1.04, None],
                           [[1.01, 1.03], None, None], color='blue', label='Readout')
     labels = ax.get_legend_handles_labels()[1]
     assert 'Interval unavailable' in labels
     assert ax.lines[0].get_ydata()[1] == 1.04
+    legend = report.combined_legend(axes)
+    assert 'Interval unavailable' in [t.get_text() for t in legend.get_texts()]
     fig.savefig(tmp_path / 'unresolved.png')
     report.plt.close(fig)
