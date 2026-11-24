@@ -1,0 +1,26 @@
+{
+  "cells": 9,
+  "shots_per_cell": 400000,
+  "classification_counts": {
+    "us2": {
+      "within": 4,
+      "beyond": 4,
+      "unresolved": 1
+    },
+    "us3": {
+      "within": 9,
+      "beyond": 0,
+      "unresolved": 0
+    },
+    "mi2": {
+      "within": 4,
+      "beyond": 4,
+      "unresolved": 1
+    },
+    "mi3": {
+      "within": 9,
+      "beyond": 0,
+      "unresolved": 0
+    }
+  }
+}

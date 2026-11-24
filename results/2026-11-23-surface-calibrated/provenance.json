@@ -1,0 +1,13 @@
+{
+  "sampling_manifest_sha256": "caf677c659351dbf884b19bf8e21c711ede058ba2f2b21cbd10dc10ba1ceecbd",
+  "sampling_source_commit_recorded": "1267104d14b33104d4b20c5e8b4832ea9c34fb3b",
+  "sampling_driver_commit_recorded": "9ba92fc2573b58803da552f7b6adf5caf26c4a5c",
+  "equivalent_published_source_commit": "e28bdca37d31551835894c84d68c14b4f4efa77e",
+  "verified_source_sha256": {
+    "experiments/surface_calibrated_grid.py": "1c709d13f0801be04b4cff3feac99a055b20dd94eb2307e27934e3d2cd9b9847",
+    "experiments/calibrated_readout.py": "efa513564c326f96a3bddbbe5083c528ac87e0a7f1b3203af307e50f3dc2352f",
+    "feasibility/readout-bit-depth/common.py": "6414d5b04dac919abe81a25bc313d73e0f83e4aa8f0ded54147d975999fb7a8c",
+    "feasibility/readout-bit-depth/readout_quantization.py": "c23543937a62249042e4e775901bae06e9604f81aa56285b1bf5785a4c120e49"
+  },
+  "equivalence": "Every recorded source file is byte-identical at the published commit"
+}

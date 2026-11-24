@@ -2,7 +2,7 @@
 
 This ELEN E6887 project studies how quantized readout changes decoding errors. It compares calibration, bin placement and decoder choice on surface codes, repetition memory and classical LDPC codes.
 
-Start with [Project overview](docs/project-overview.md) for the question and the terms used in the results.
+[Project overview](docs/project-overview.md) explains the question and the terms used in the results. [Surface results](docs/package-b-surface.md) give the completed accuracy-target comparison.
 
 ## Files
 
@@ -17,6 +17,7 @@ Start with [Project overview](docs/project-overview.md) for the question and the
 | `results/2026-11-19-surface-distance-scaling/` | Earlier MI-optimal scan through code distance 11 |
 | `results/decoder-gap/` | Paired matching and exact-decoder results |
 | `results/2026-11-23-ldpc-classical/` | LDPC results and figures |
+| `results/2026-11-23-integration/manifest.json` | Source hashes, input and output hashes, environment and validation |
 | `docs/package-b-surface.md` | Surface model and findings |
 | `docs/package-d-ldpc.md` | Classical comparison and its limits |
 | `docs/paired-uncertainty.md` | Ratio uncertainty and the statistical correction |

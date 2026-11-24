@@ -8,6 +8,8 @@ The main code has 600 bits and rate one half. It uses the HW4 parity-check matri
 
 One sign bit is stored with the reliability bits. The main bit-depth experiment and paired decomposition use Package A's shared readout tables.
 
+An independent implementation checks the shared quantizer thresholds and decoder weights. These comparisons are included in `tests/test_classical_ldpc.py`.
+
 | Comparison | Measurement |
 |---|---|
 | Readout precision | Eb/N0 needed for a block error rate of 0.01 |

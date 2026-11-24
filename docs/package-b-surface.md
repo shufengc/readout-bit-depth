@@ -1,92 +1,80 @@
 # Package B, surface code
 
-Package B measures how much readout precision a surface-code decoder needs as code distance and noise change. Existing results show that two reliability bits do not meet the same accuracy target at every distance.
+Two reliability bits do not meet the 5 percent accuracy target across the tested surface-code settings. Calibrating the decoder weights reduces logical error with the bins held fixed.
 
 ## Model
 
-A syndrome is the outcome of a parity check. Its analog readout contains both a sign and information about that sign's reliability. A quantizer groups readout magnitudes into bins. Each bin supplies a weight to the decoder.
+A syndrome is the outcome of a parity check. Its analog readout contains a sign and information about that sign's reliability. A quantizer groups readout magnitudes into bins and supplies a weight for each bin.
 
-The decoder uses minimum-weight matching. Logical error rate is the probability that it returns the wrong logical state after one complete memory experiment.
+Minimum-weight matching decodes the resulting checks. Logical error rate is the probability that it returns the wrong logical state after one complete memory experiment.
 
 | Item | Setting |
 |---|---|
-| Code | Planar surface code, code distance d = 5, 7, 9, 11 |
-| Data noise | Independent bit flips, p = 0.025 or 0.030 |
-| Readout noise | Gaussian noise, with the hard-readout error probability equal to p |
-| Rounds | T = d noisy rounds, one further data-flip layer, then a perfect final syndrome |
-| Readouts | Hard, MI-optimal with 1 to 4 reliability bits, continuous |
-| Pairing | Every readout uses the same data errors and readout samples within a cell |
+| Code distance | d = 5, 7, 9 |
+| Data-flip probability | p = 0.025, 0.030, 0.035 |
+| Readout noise | Gaussian, with hard-readout error probability equal to p |
+| Rounds | T = d noisy rounds, another data-flip layer, then a perfect final syndrome |
+| Samples | 400,000 paired shots per cell |
+| Precision | Two or three reliability bits, plus the sign bit |
 
-One sign bit is stored in addition to the reliability bits. Two reliability bits therefore mean three stored bits and four magnitude bins. MI-optimal thresholds maximize mutual information, which measures how much information the bins retain about the measured bit.
+All arms use the same noise samples within a cell. The uniform-magnitude design optimizes one spacing between thresholds. The MI-optimal design adjusts individual thresholds to maximize mutual information. Both use all available magnitude bins and calibrated weights.
 
 ## Accuracy target
 
-Each quantized readout is compared with continuous readout under the same decoder and noise model. The ratio is its logical error rate divided by the continuous-readout logical error rate.
+The target allows a logical error rate at most 5 percent above continuous readout under the same decoder. Decisions use a paired 95 percent interval for their error-rate ratio.
 
-The target allows a relative increase of at most 5 percent. Classification uses a paired 95 percent confidence interval.
+An upper bound at most 1.05 gives within. A lower bound above 1.05 gives beyond. An interval crossing 1.05 leaves the decision unresolved.
 
-| Interval | Classification |
-|---|---|
-| Upper bound at most 1.05 | Within the target |
-| Lower bound above 1.05 | Beyond the target |
-| Interval crosses 1.05 | Unresolved |
+The table gives the decision for two reliability bits.
 
-An unresolved comparison does not establish that the readouts meet the target. These intervals apply to individual comparisons. They give no simultaneous guarantee across the scan.
-
-## Saved results
-
-Two reliability bits meet the target at d = 5. Their status is unresolved at d = 7. They exceed the target at d = 9 and d = 11 under both noise settings.
-
-The table uses the saved paired counts from `results/2026-11-19-surface-distance-scaling/raw.json`. Intervals use the log-ratio method in `experiments/calibrated_readout.py` at commit `799622c`.
-
-| Data-flip probability p | Code distance d | Ratio with paired 95 percent interval | Classification |
+| Code distance | Data-flip probability | Uniform magnitude | MI-optimal |
 |---|---|---|---|
-| 0.025 | 5 | 1.0255, 1.0135 to 1.0376 | Within |
-| 0.025 | 7 | 1.0579, 1.0440 to 1.0719 | Unresolved |
-| 0.025 | 9 | 1.0910, 1.0697 to 1.1128 | Beyond |
-| 0.025 | 11 | 1.1345, 1.1046 to 1.1652 | Beyond |
-| 0.030 | 5 | 1.0246, 1.0155 to 1.0339 | Within |
-| 0.030 | 7 | 1.0504, 1.0380 to 1.0629 | Unresolved |
-| 0.030 | 9 | 1.0717, 1.0555 to 1.0881 | Beyond |
-| 0.030 | 11 | 1.1249, 1.1027 to 1.1475 | Beyond |
+| 5 | 0.025 | Within | Within |
+| 5 | 0.030 | Within | Within |
+| 5 | 0.035 | Within | Within |
+| 7 | 0.025 | Beyond | Beyond |
+| 7 | 0.030 | Unresolved | Unresolved |
+| 7 | 0.035 | Within | Within |
+| 9 | 0.025 | Beyond | Beyond |
+| 9 | 0.030 | Beyond | Beyond |
+| 9 | 0.035 | Beyond | Beyond |
 
-The relative penalty grows with code distance in this scan. Absolute logical error can still decrease because continuous readout improves faster. The result covers this noise model and matching decoder.
+Three reliability bits meet the target for both designs in all 9 completed cells.
 
-Memory duration also grows because T = d. This scan measures distance and duration together.
+![Readout accuracy target](../results/2026-11-23-surface-calibrated/figures/readout-target.png)
 
-The earlier summary described a fitted crossing near d = 7. That crossing does not decide whether a measured cell meets the confidence-interval criterion. The table above gives the decision for each measured cell.
+Ratios compare each readout with continuous readout on the same shots. Bars are paired 95 percent intervals. These are individual comparisons, with no simultaneous coverage claim across the grid.
+
+## Calibration
+
+At d = 7 and p = 0.030, calibrating the legacy bins lowers logical error by about two percentage points. The partition stays fixed. A second control changes weights on the full probability grid while retaining all its bins.
+
+![Calibration with fixed bins](../results/2026-11-23-surface-calibrated/figures/calibration.png)
+
+The figure uses two reliability bits and paired 95 percent difference intervals. Both comparisons isolate the effect of decoder weights.
+
+## Bin placement
+
+Uniform magnitude and MI-optimal thresholds give similar logical error rates after calibration. Pointwise comparisons do not identify a consistent winner across the tested settings. Their measured differences are smaller than the calibration effects.
+
+Maximizing mutual information does not directly minimize a code's logical error rate. The placement comparison therefore remains a measured result for each code, noise setting and decoder.
+
+## Limits
+
+Memory duration increases with distance because T = d. Calibration uses the known simulated channel. The study excludes estimated calibration weights, faulty gates and hardware readout dynamics.
+
+The earlier MI-only scan reaches d = 11. Two reliability bits exceed the target at both tested noise levels. Three bits remain unresolved at p = 0.025. The new grid does not establish a universal bit requirement.
+
+The first 120,000 shots of the new d = 7, p = 0.030 cell reproduce the Package A anchor exactly. They are a subset of the cell total.
 
 ## Reproduction
 
-`experiments/surface_distance_scaling.py` generates and summarizes the saved scan. Its CSV now includes paired 95 percent ratio intervals and the target classification. The ratio figures use these intervals. Slope plots retain two-standard-error bars, as labeled.
-
-For quantized failures `ka`, continuous failures `kc`, and the count `x` of shots where their failure indicators differ:
-
-```python
-ratio = ka / kc
-half_width = 1.959963984540054 * sqrt(x / (ka * kc))
-lower = ratio * exp(-half_width)
-upper = ratio * exp(half_width)
-```
-
-This approximation requires positive failure counts. Sparse or zero-count results need a separate interval method.
+The saved [arm table](../results/2026-11-23-surface-calibrated/arms.csv) contains rates, intervals and decisions. The [contrast table](../results/2026-11-23-surface-calibrated/contrasts.csv) retains all calibration and placement differences.
 
 ```bash
-python -m pytest -q tests
-RBD_WORKERS=6 python experiments/surface_distance_scaling.py check
+python experiments/surface_calibrated_grid.py summarize --workers 8
+python experiments/report_surface_calibrated_grid.py
 python experiments/surface_distance_scaling.py analyze
 ```
 
-`analyze` regenerates summaries and figures from saved counts. A new simulation uses the `run` command and writes new outputs.
-
-## Remaining work
-
-| Item | Completion evidence |
-|---|---|
-| Shared quantizers | Package A arms used on identical surface-code shots |
-| Calibration | Same bins, changed decoder weights, paired error-rate difference |
-| Bin placement | Equal stored bits and calibrated weights for uniform and MI-optimal bins |
-| Wider comparison | Code distance d = 5, 7, 9 at p = 0.025, 0.030, 0.035 |
-| Reporting | One interval method in code, CSV files, figures and text |
-
-The added data-flip layer must be enabled for every new surface comparison. Results from the earlier round convention remain separate.
+The [result record](../results/2026-11-23-surface-calibrated/README.md) describes the seeds, source hashes and validation. The earlier d = 11 results remain in `results/2026-11-19-surface-distance-scaling/ratios.csv`.

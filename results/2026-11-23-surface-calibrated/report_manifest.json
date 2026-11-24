@@ -1,0 +1,12 @@
+{
+  "analysis_manifest_sha256": "7bab3c73b4600740651cba1d4f0f99f16d23b4381220ddfebd6767df95cc4134",
+  "report_source_sha256": "7aed1c3b9e41a2a36be31377d727d1c2cc2b41b4e48f4aa144fccd645a15ee58",
+  "matplotlib_version": "3.11.2",
+  "output_sha256": {
+    "arms.csv": "633df7915804d5be01ca936e5aa9d55e5414d1b2782b1dd1d26973758e427c15",
+    "contrasts.csv": "5f749a2d73c91f589d48dfebeace47d8056fe5548d38311c00c8360532e5ff42",
+    "summary.json": "95d18cdff2ef616a53e751bce9ba2bea7783c6c1e99876b555516b0a1cc41268",
+    "figures/calibration.png": "491a3b068346d4d3a85960b712f3e82749781e13122b31ffd72be01fa9e31667",
+    "figures/readout-target.png": "f649c088b2662fdb456c766d314a2f59f2d4a3359df024115695aa2c498fcf00"
+  }
+}
