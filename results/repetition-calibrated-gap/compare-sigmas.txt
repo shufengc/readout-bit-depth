@@ -1,0 +1,23 @@
+Hard readout and mi1 matching/ML across readout noise. p = 0.06, final flip on.
+Ratios are paired. Slopes are ln(matching/ML) per unit of d.
+ur, pg and pz stay out of this comparison.
+
+  sigma   d   hard matching/ML      mi1 matching/ML
+  0.5    5   1.0203+-0.0060   1.0012+-0.0024
+  0.5    7   1.0394+-0.0101   1.0166+-0.0070
+  0.5    9   1.0471+-0.0159   1.0269+-0.0158
+  0.6    5   1.1550+-0.0097   1.0201+-0.0044
+  0.6    7   1.1863+-0.0131   1.0294+-0.0088
+  0.6    9   1.2252+-0.0179   1.0303+-0.0138
+  0.7    5   1.0339+-0.0046   1.0260+-0.0049
+  0.7    7   1.0585+-0.0069   1.0500+-0.0079
+  0.7    9   1.0810+-0.0093   1.0633+-0.0118
+
+  sigma   hard slope                 mi1 slope                  mi1 span
+  0.5   +0.00732+-0.00357   +0.00702+-0.00272   1.001 to 1.027
+  0.6   +0.01447+-0.00401   +0.00314+-0.00302   1.020 to 1.030
+  0.7   +0.01127+-0.00228   +0.00964+-0.00273   1.026 to 1.063
+
+mi1 matching/ML spans 1.001 to 1.027. Hard-readout ln(matching/ML) slope +0.0073 +- 0.0036 per unit d. mi1 slope +0.0070 +- 0.0027. The hard-readout decoder gap rises with distance. sigma = 0.5.
+mi1 matching/ML spans 1.020 to 1.030. Hard-readout ln(matching/ML) slope +0.0145 +- 0.0040 per unit d. mi1 slope +0.0031 +- 0.0030. The hard-readout decoder gap rises with distance. sigma = 0.6.
+mi1 matching/ML spans 1.026 to 1.063. Hard-readout ln(matching/ML) slope +0.0113 +- 0.0023 per unit d. mi1 slope +0.0096 +- 0.0027. The hard-readout decoder gap rises with distance. sigma = 0.7.
