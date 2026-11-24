@@ -1,0 +1,11 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,backend
+1.25,1000,713,35893,0.713,0.05982166666666667,40.867,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+1.5,1000,508,23578,0.508,0.03929666666666667,33.547,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+1.75,1000,364,15646,0.364,0.026076666666666668,26.927,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+2.0,1000,184,7594,0.184,0.012656666666666667,18.926,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+2.25,2000,190,7065,0.095,0.0058875,13.934,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+2.5,4000,150,5187,0.0375,0.00216125,10.1575,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+2.75,11000,164,5345,0.014909090909090908,0.0008098484848484849,7.678909090909091,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+3.0,34000,150,4716,0.004411764705882353,0.0002311764705882353,6.177411764705882,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+3.25,60000,109,2967,0.0018166666666666667,8.241666666666667e-05,5.2251666666666665,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A
+3.5,60000,22,713,0.00036666666666666667,1.9805555555555557e-05,4.528866666666667,legacy_calib|3b|exact|spa|A,E1,3,legacy_calib,A

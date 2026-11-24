@@ -1,0 +1,21 @@
+{
+  "sampling_manifest_sha256": "caf677c659351dbf884b19bf8e21c711ede058ba2f2b21cbd10dc10ba1ceecbd",
+  "analysis_source_sha256": {
+    "experiments/surface_calibrated_grid.py": "7327551db1a52dc265e630a8c1067f3faccc32b6a8aab2b33c2349e7d78686be",
+    "experiments/paired_stats.py": "827cb69b0371a50ce803c7b9aade8c4c7510acfd908ace1b8c7fc33ee1a15bbc",
+    "experiments/surface_grid_validation.py": "1aabdac43654299bcb268bf7a7bae08dbe1cf7091eb14ab023b17d16db2f7007"
+  },
+  "summary_sha256": {
+    "surface-d7-p030.json": "367b6cbeba8665e379e1923c2af5521c561ea359bd4fbfde4c05f7272c76221f",
+    "surface-d5-p025.json": "f41bc0d9698d34a5ba7c933da7e7102a3b454dbd09ec45d36256b4b453a1212b",
+    "surface-d5-p030.json": "114511e1f8fa47e85bd2b961c086f23c644566870214b37a74372c101b68ab6f",
+    "surface-d5-p035.json": "2d86575fbe5040ccc018d45967663ca01e3984b969fadcc3b40c4a9cec654a65",
+    "surface-d7-p025.json": "51e1acd29b67e9d27dda57317ba0c1e25223c04628847bbc9f065f95fa4a8cc3",
+    "surface-d7-p035.json": "56b9fe7bb4f362b1ef686e2dc4b13f5ad9310b40af450f52c958409aea003bca",
+    "surface-d9-p025.json": "bc54def662b41bd7554c9f532f8bd223e23ed16fa070cf3d3626f26c586a82ca",
+    "surface-d9-p030.json": "1986b0efe0cb444f55d485864447f913822fb2b7bc4fd99570bcaa66c0db7cd1",
+    "surface-d9-p035.json": "88b3c2796e23094b65c8465750f0262e7e7c4f6e1624cdb2faf88628a70acd0b"
+  },
+  "python_version": "3.12.13",
+  "validation": "All chunks checked for cell, seed, arm order and valid paired counts"
+}

@@ -1,0 +1,9 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,backend
+1.25,1000,569,27667,0.569,0.04611166666666667,35.643,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A
+1.5,1000,342,15805,0.342,0.026341666666666666,26.998,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A
+1.75,1000,173,7372,0.173,0.012286666666666666,18.991,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A
+2.0,2000,163,6304,0.0815,0.005253333333333333,13.426,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A
+2.25,5000,166,5942,0.0332,0.0019806666666666666,9.978,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A
+2.5,16000,153,4967,0.0095625,0.0005173958333333334,7.4884375,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A
+2.75,47000,150,4577,0.0031914893617021275,0.0001623049645390071,6.052872340425532,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A
+3.0,60000,40,1181,0.0006666666666666666,3.2805555555555554e-05,5.0874,uniform_y|3b|exact|spa|A,E1,3,uniform_y,A

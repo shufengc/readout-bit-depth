@@ -1,0 +1,10 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,backend
+1.0,1000,670,34729,0.67,0.057881666666666665,39.657,continuous|cont|exact|spa|A,E1,,continuous,A
+1.25,1000,493,23623,0.493,0.039371666666666666,32.494,continuous|cont|exact|spa|A,E1,,continuous,A
+1.5,1000,285,12589,0.285,0.020981666666666666,23.711,continuous|cont|exact|spa|A,E1,,continuous,A
+1.75,2000,268,11203,0.134,0.009335833333333333,16.72,continuous|cont|exact|spa|A,E1,,continuous,A
+2.0,3000,156,6036,0.052,0.003353333333333333,11.484666666666667,continuous|cont|exact|spa|A,E1,,continuous,A
+2.25,9000,156,5784,0.017333333333333333,0.001071111111111111,8.538444444444444,continuous|cont|exact|spa|A,E1,,continuous,A
+2.5,26000,156,5337,0.006,0.0003421153846153846,6.704384615384615,continuous|cont|exact|spa|A,E1,,continuous,A
+2.75,60000,78,2412,0.0013,6.7e-05,5.536066666666667,continuous|cont|exact|spa|A,E1,,continuous,A
+3.0,60000,19,678,0.00031666666666666665,1.8833333333333335e-05,4.78005,continuous|cont|exact|spa|A,E1,,continuous,A

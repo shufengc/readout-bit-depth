@@ -1,0 +1,15 @@
+system,quantizer,n_bits_total,metric,value,soft_gain_recovered
+classical_LDPC_600_300,hard,1,ebn0_db_at_bler_1e-2,4.181508767512555,0.0
+classical_LDPC_600_300,continuous,inf,ebn0_db_at_bler_1e-2,2.384191960080656,1.0
+classical_LDPC_600_300,mi_opt,2,ebn0_db_at_bler_1e-2,2.8564451036192904,0.7372454641352769
+classical_LDPC_600_300,uniform_y,2,ebn0_db_at_bler_1e-2,2.833929647465054,0.7497727248058137
+classical_LDPC_600_300,uniform_p,2,ebn0_db_at_bler_1e-2,3.261989798319331,0.5116065044242707
+classical_LDPC_600_300,mi_opt,3,ebn0_db_at_bler_1e-2,2.493331870371479,0.9392761978080159
+classical_LDPC_600_300,uniform_y,3,ebn0_db_at_bler_1e-2,2.5072309172625733,0.9315429774688848
+classical_LDPC_600_300,uniform_p,3,ebn0_db_at_bler_1e-2,2.685948202235749,0.8321073719962269
+classical_LDPC_600_300,mi_opt,4,ebn0_db_at_bler_1e-2,2.375171177777149,1.0050190274002924
+classical_LDPC_600_300,uniform_y,4,ebn0_db_at_bler_1e-2,2.402635922835468,0.9897380569310059
+classical_LDPC_600_300,uniform_p,4,ebn0_db_at_bler_1e-2,2.4697873941188737,0.9523759897619156
+classical_LDPC_600_300,legacy_round,3,ebn0_db_at_bler_1e-2,2.834920835609607,0.749221242651719
+classical_LDPC_600_300,legacy_calib,3,ebn0_db_at_bler_1e-2,2.8253118250986065,0.7545675513666141
+classical_LDPC_600_300,released_round,3,ebn0_db_at_bler_1e-2,2.6801454769294915,0.8353359209544645

@@ -1,65 +1,73 @@
 # Readout bit depth
 
-Final project for ELEN E6887, Classical and Quantum Error Correction Codes, Fall 2026. The project measures how many bits of analog syndrome readout a decoder needs. Codes are the surface code under phenomenological noise, decoded by matching, and the repetition-code memory, decoded by matching and by an exact trellis decoder.
+This ELEN E6887 project studies how quantized readout changes decoding errors. It compares calibration, bin placement and decoder choice on surface codes, repetition memory and classical LDPC codes.
 
-## Layout
+[Project overview](docs/project-overview.md) explains the question and the terms used in the results. [Surface results](docs/package-b-surface.md) give the completed accuracy-target comparison.
+
+## Files
 
 | Path | Content |
 |---|---|
-| `feasibility/readout-bit-depth/` | The prototype as run on 2026-11-02, with its saved results and 84 passing checks. The code now takes the round convention, output folders and worker count from environment variables, and its defaults reproduce the saved results |
-| `experiments/distance_scaling.py` | Repetition memory with exact ML at d = 3 to 11: MI-optimal and Bhattacharyya-optimal quantizers and a scan of the 1-bit threshold |
-| `experiments/calibrated_readout.py` | Paired comparison of calibrated quantizers at a selected bit depth and noise setting |
-| `experiments/compare_results.py` | Compares two `results.json` files, number by number or by headline quantities |
-| `tests/` | Round convention and readout calibration tests, `pytest` from the repository root |
-| `results/2026-11-12-baseline-repro/` | The 2026-11-02 baseline rerun on Linux, with the comparison against the saved numbers |
-| `results/2026-11-12-final-flip/` | The full pipeline with a flip layer before the perfect final round, with the comparison against the baseline |
-| `results/2026-11-12-distance-scaling/` | Output of `experiments/distance_scaling.py` |
-| `docs/results-2026-11-12.md` | What the three runs of 2026-11-12 show |
-| `docs/review/2026-11-04-calibration/` | Review of the uniform truncation baseline against arXiv 2411.16228, with paired diagnostics |
-| `docs/spec-m1-baseline.md` | Milestone 1: audit, packaging, tests and reproduction of the baseline |
-| `docs/spec-m2-comparison.md` | Milestone 2: calibrated comparison of quantizers at equal storage |
-| `docs/member-a-readout.md` | Shared Gaussian readout tables, validation and handoff to the decoder experiments |
-| `PLAN.md` | Research question, experiment sequence, repository layout and work packages |
-| `requirements.txt` | Pinned Python packages |
+| `feasibility/readout-bit-depth/` | Shared channel model, quantizers and prototype decoders |
+| `experiments/surface_calibrated_grid.py` | Fixed-budget paired surface experiment |
+| `experiments/report_surface_calibrated_grid.py` | Tables and figures from the saved surface grid |
+| `experiments/decoder_gap.py` | Matching against exact repetition decoding |
+| `experiments/classical_ldpc/` | Classical code, channel and decoder implementation |
+| `results/2026-11-23-surface-calibrated/` | Surface grid and source manifest |
+| `results/2026-11-19-surface-distance-scaling/` | Earlier MI-optimal scan through code distance 11 |
+| `results/decoder-gap/` | Paired matching and exact-decoder results |
+| `results/2026-11-23-ldpc-classical/` | LDPC results and figures |
+| `results/2026-11-23-integration/manifest.json` | Source hashes, input and output hashes, environment and validation |
+| `docs/package-b-surface.md` | Surface model and findings |
+| `docs/package-d-ldpc.md` | Classical comparison and its limits |
+| `docs/paired-uncertainty.md` | Ratio uncertainty and the statistical correction |
+| `tests/` | Model, decoder, pairing and data-validation checks |
 
 ## Environment
 
-Python 3.12.
+Use Python 3.12 and the pinned dependencies.
 
 ```bash
-conda create -n rbd python=3.12 -y
-conda run -n rbd pip install -r requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q tests
 ```
 
-## Runs
+## Saved results
 
-`run.sh` runs the prototype pipeline. `PY` names the interpreter. `RBD_FINAL_FLIP=1` adds the flip layer before the perfect final round, `RBD_OUT` and `RBD_RESULTS` set the output folders, and `RBD_WORKERS` the worker count. Each `surface.py` worker needs about 1 GB at d = 11, so `RBD_SURFACE_WORKERS` sets a smaller pool for that step. Without the output variables the run writes over the saved baseline, so `git diff` shows any change.
+These commands rebuild outputs from saved counts. They do not run new Monte Carlo experiments.
 
 ```bash
-PY=$(conda run -n rbd which python) RBD_WORKERS=16 RBD_SURFACE_WORKERS=5 \
-  sh feasibility/readout-bit-depth/run.sh
-
-D=$PWD/results/2026-11-12-final-flip
-PY=$(conda run -n rbd which python) RBD_FINAL_FLIP=1 RBD_OUT=$D/out RBD_RESULTS=$D \
-  RBD_WORKERS=16 RBD_SURFACE_WORKERS=5 sh feasibility/readout-bit-depth/run.sh
-
-RBD_WORKERS=16 conda run -n rbd python experiments/distance_scaling.py run
-conda run -n rbd python experiments/distance_scaling.py analyze
-conda run -n rbd python -m pytest tests
+python experiments/surface_calibrated_grid.py summarize --workers 8
+python experiments/report_surface_calibrated_grid.py
+python experiments/surface_distance_scaling.py analyze
+python experiments/decoder_gap.py analyze
+python experiments/decompose_gap.py
+python experiments/ldpc_bit_depth.py --backend A --analyze-only
+python experiments/ldpc_length_scan.py analyze
+python experiments/surface_equivalent_noise.py
+python experiments/ldpc_figures.py
 ```
 
-The pipeline takes about 25 minutes on a 20-thread WSL machine with 8 GB. The distance scan takes about an hour with 10 workers.
+The LDPC summary command requires the shared readout backend used by the saved E1 runs. Missing files cause an error in analysis-only mode.
 
-## Status
+## New simulations
 
-| Milestone | State |
-|---|---|
-| Baseline prototype | Done |
-| Calibration review | Done. The prototype's uniform baseline is weaker than the released one, and the headline is restated in `PLAN.md` |
-| Baseline reproduction on Linux | Done, 2026-11-12. Every surface and repetition failure count is identical |
-| Round convention | Done, 2026-11-12. Ratios to continuous readout are unchanged within errors |
-| Distance scan, MI against Bhattacharyya | Done, 2026-11-12 |
-| Milestone 1, audit and packaging | Specified. The run script, output folders and round convention tests are in place |
-| Milestone 2, calibrated comparison | Specified |
-| Milestone 3, readout with T1 decay | Planned |
-| Report and slides | Planned |
+The surface grid uses 400,000 paired shots per cell. Its pilot records the environment, source hashes and runtime projection. Use a separate output directory to preserve the saved experiment.
+
+```bash
+python experiments/surface_calibrated_grid.py pilot --out results/new-surface-run --workers 8
+python experiments/surface_calibrated_grid.py run --out results/new-surface-run --workers 8
+python experiments/report_surface_calibrated_grid.py --out results/new-surface-run
+```
+
+A resumed run uses the declared environment and seeds. Summary and report commands validate saved cell identities and count tables. Completed chunks are reused once. Each cell includes a data-flip layer before the perfect final syndrome.
+
+The earlier prototype and the original-round results remain in the repository for comparison. Their absolute error rates use different round conventions.
+
+## Interpretation
+
+A readout meets the surface accuracy target when its paired 95 percent ratio interval lies at or below 1.05. Intervals crossing the target remain unresolved.
+
+The LDPC SNR conversion uses approximate intervals at the observed sample sizes. The length scan also changes code matrices. These limits are described with the package results.

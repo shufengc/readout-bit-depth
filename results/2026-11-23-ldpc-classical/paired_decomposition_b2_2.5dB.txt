@@ -1,0 +1,19 @@
+LDPC (600,300) HW4, spa, Eb/N0 = 2.5 dB, 2+1 stored bits, 60000 paired frames
+
+arm     failures      BLER levels       MI
+hard       46859   0.78098      1  0.55960
+cont         300   0.00500   None  0.68175
+ur2         2609   0.04348      3  0.65847
+uc2         2336   0.03893      3  0.65847
+pg2        23818   0.39697      4  0.66726
+pz2         1265   0.02108      4  0.66726
+pc2         1247   0.02078      4  0.66726
+us2          618   0.01030      4  0.67377
+mi2          582   0.00970      4  0.67436
+
+contrast                      left-right (pp)      95% interval (pp)
+legacy_calibration                     +0.455   [+0.350, +0.560]   (ur2 vs uc2)
+released_grid_calibration              +0.030   [-0.042, +0.102]   (pz2 vs pc2)
+domain_and_scale                       +1.048   [+0.950, +1.147]   (pc2 vs us2)
+level_placement                        +0.060   [-0.011, +0.131]   (us2 vs mi2)
+residual                               +0.470   [+0.402, +0.538]   (mi2 vs cont)

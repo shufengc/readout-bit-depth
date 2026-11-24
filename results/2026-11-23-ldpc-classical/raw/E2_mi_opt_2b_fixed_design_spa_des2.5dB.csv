@@ -1,0 +1,10 @@
+ebn0_db,frames,block_errors,bit_errors,bler,ber,avg_iter,config,exp,n_bits,method,decoder,llr_mode,design_db
+1.5,1000,637,31203,0.637,0.052005,37.783,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+1.75,1000,442,19810,0.442,0.033016666666666666,30.847,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+2.0,1000,251,10859,0.251,0.018098333333333334,22.482,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+2.25,2000,218,8515,0.109,0.007095833333333333,14.8215,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+2.5,4000,179,6523,0.04475,0.0027179166666666667,10.7035,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+2.75,11000,161,5615,0.014636363636363637,0.0008507575757575758,7.8522727272727275,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+3.0,38000,150,5211,0.003947368421052632,0.00022855263157894737,6.182605263157895,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+3.25,60000,66,2002,0.0011,5.561111111111111e-05,5.2020333333333335,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
+3.5,60000,18,497,0.0003,1.3805555555555555e-05,4.513533333333333,mi_opt|2b|fixed_design|spa|des2.5dB,E2,2,mi_opt,spa,fixed_design,2.5
