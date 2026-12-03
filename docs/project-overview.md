@@ -46,6 +46,20 @@ The distance scan also increases storage duration because the number of rounds e
 
 The contribution is a controlled comparison of precision, calibration and decoding. Published work already establishes the benefit of soft readout and studies finite precision.
 
+## Across the three systems
+
+The surface, repetition, and LDPC experiments use the same readout families. Each system keeps its own error metric, so a ratio from one system does not rank another.
+
+The first one or two reliability bits recover most of the gap between hard readout and continuous readout. Further bits add less. On the surface grid, two reliability bits meet the 5 percent target in some cells and miss it in others. Three reliability bits meet it in all nine cells through distance 9. On the HW4 code, two reliability bits recover about 94 percent of the hard-to-continuous SNR gain at a block error rate of 0.01. Those two reliability bits occupy three stored bits once the sign is included. The LDPC tables mark that budget `3b`.
+
+Holding the bins fixed and replacing crude weights with channel likelihoods lowers the error rate. After that calibration, uniform-magnitude thresholds and MI-optimal thresholds have no consistent winner.
+
+The repetition memory is the system that separates readout loss from decoder loss on the same samples. At sigma = 0.6 and d = 9, Matching with hard readout has about 23 percent more logical errors than hard-readout ML. With one-bit MI-optimal readout, that Matching penalty is about 3 percent. The same Matching result still has about 20 percent more logical errors than continuous-readout Matching. The surface target compares quantized Matching with continuous Matching. The LDPC study reports the SNR required for a block error rate of 0.01.
+
+Three comparisons remain unresolved. Both two-reliability-bit surface designs cross the target at d = 7 and p = 0.03. MI-optimal three-bit repetition readout crosses the target at sigma = 0.5 and d = 9 under both decoders. Uniform three-bit repetition readout crosses it under Matching at sigma = 0.6 and d = 9.
+
+The decomposition figure uses one setting from each system: the surface anchor at d = 7 and p = 0.03, the repetition cell at d = 7, p = 0.06, and sigma = 0.6, and the LDPC comparison at 2.5 dB. Its surface input is `results/2026-11-23-surface-calibrated/surface-d7-p030.json`. The package pages give the full grids: [surface](package-b-surface.md), [repetition](package-c-repetition.md), and [LDPC](package-d-ldpc.md).
+
 ## Sources
 
 Course topics include mutual information, soft-decision decoding, trellis inference, belief propagation and syndrome measurements. The numerical evidence is in the package result tables.
