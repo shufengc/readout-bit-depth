@@ -69,7 +69,7 @@ python experiments/ldpc_figures.py
 python -m pytest -q tests/test_classical_ldpc.py tests/test_paired_uncertainty.py
 ```
 
-The cross-system figures require Package B's `results/2026-11-19-surface-distance-scaling/ratios.csv`. The environment includes pandas from `requirements.txt`.
+The decomposition figure reads the completed surface anchor `results/2026-11-23-surface-calibrated/surface-d7-p030.json`, the final-flip repetition counts, and the saved LDPC paired counts. The readout-gain and code-size figures still read `results/2026-11-19-surface-distance-scaling/ratios.csv`. The environment includes pandas from `requirements.txt`.
 
 New simulations use the following commands and write to the result directory. Preserve a saved result set before replacing it.
 
