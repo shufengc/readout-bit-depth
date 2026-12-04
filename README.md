@@ -4,29 +4,6 @@ This ELEN E6887 project studies how quantized readout changes decoding errors. I
 
 [Project overview](docs/project-overview.md) explains the question and the terms used in the results. [Surface results](docs/package-b-surface.md) give the completed accuracy-target comparison. [Repetition results](docs/package-c-repetition.md) separate readout and decoder loss.
 
-## Files
-
-| Path | Content |
-|---|---|
-| `feasibility/readout-bit-depth/` | Shared channel model, quantizers and prototype decoders |
-| `experiments/surface_calibrated_grid.py` | Fixed-budget paired surface experiment |
-| `experiments/report_surface_calibrated_grid.py` | Tables and figures from the saved surface grid |
-| `experiments/decoder_gap.py` | Matching against exact repetition decoding |
-| `experiments/repetition_calibrated_gap.py` | Calibrated repetition grid and paired loss analysis |
-| `experiments/classical_ldpc/` | Classical code, channel and decoder implementation |
-| `results/2026-11-23-surface-calibrated/` | Surface grid and source manifest |
-| `results/2026-11-19-surface-distance-scaling/` | Earlier MI-optimal scan through code distance 11 |
-| `results/decoder-gap/` | Paired matching and exact-decoder results |
-| `results/repetition-calibrated-gap/` | Final-flip repetition results at readout noise 0.6 |
-| `results/repetition-calibrated-gap-s05/`, `results/repetition-calibrated-gap-s07/` | Repetition results at readout noise 0.5 and 0.7 |
-| `results/2026-11-23-ldpc-classical/` | LDPC results and figures |
-| `results/2026-11-23-integration/manifest.json` | Source hashes, input and output hashes, environment and validation |
-| `results/2026-11-24-integration/` | Repetition integration and current cross-system source record |
-| `docs/package-b-surface.md` | Surface model and findings |
-| `docs/package-d-ldpc.md` | Classical comparison and its limits |
-| `docs/paired-uncertainty.md` | Ratio uncertainty and the statistical correction |
-| `tests/` | Model, decoder, pairing and data-validation checks |
-
 ## Environment
 
 Use Python 3.12 and the pinned dependencies.
